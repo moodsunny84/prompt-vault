@@ -427,6 +427,17 @@ aside::-webkit-scrollbar-thumb{background:var(--border-strong);border-radius:99p
 }
 .sync-dot.ok{background:#22c55e;box-shadow:0 0 0 3px rgba(34,197,94,.14)}
 .sync-dot.bad{background:#ef4444;box-shadow:0 0 0 3px rgba(239,68,68,.14)}
+/* ================= 社群入口 ================= */
+.grp-mask{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;align-items:center;justify-content:center;z-index:200;padding:20px}
+.grp-mask.on{display:flex}
+.grp-card{background:var(--card,#fff);color:var(--fg,#111);border-radius:16px;padding:24px 22px 20px;max-width:340px;width:100%;text-align:center;box-shadow:0 24px 64px rgba(0,0,0,.3);position:relative}
+.grp-card h3{font-size:15.5px;margin:0 0 8px}
+.grp-card p{font-size:12.5px;line-height:1.65;color:var(--muted,#777);margin:0 0 14px}
+.grp-qr{width:200px;height:200px;margin:0 auto 12px;border-radius:12px;background:#f3f4f6;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.grp-qr img{width:100%;height:100%;object-fit:contain;display:block}
+.grp-qr span{font-size:12px;color:#9aa0a6;padding:0 14px;line-height:1.7}
+.grp-tip{font-size:11.5px;color:var(--muted,#888);line-height:1.6}
+.grp-close{position:absolute;top:8px;right:10px;border:0;background:none;font-size:20px;line-height:1;cursor:pointer;color:#a0a4a8;padding:4px}
 </style>
 </head>
 <body>
@@ -450,6 +461,7 @@ aside::-webkit-scrollbar-thumb{background:var(--border-strong);border-radius:99p
     </div>
 
     <div class="top-actions">
+      <button class="btn ghost" id="btnGroup" title="加入微信社群，第一时间收到新提示词" hidden><span class="lbl">加群</span></button>
       <button class="btn ghost filter-toggle" id="btnFilter" title="筛选与统计"><span class="lbl">筛选</span></button>
       <button class="btn" id="btnImport" title="从 JSON 备份导入"><span class="lbl">导入</span></button>
       <button class="btn" id="btnExport" title="导出 JSON 备份"><span class="lbl">导出</span></button>
@@ -458,6 +470,16 @@ aside::-webkit-scrollbar-thumb{background:var(--border-strong);border-radius:99p
     </div>
   </div>
 </header>
+
+<div class="grp-mask" id="grpMask">
+  <div class="grp-card">
+    <button class="grp-close" id="grpClose" aria-label="关闭">×</button>
+    <h3>加入微信社群</h3>
+    <p>群里同步更新提醒、新提示词首发，也可以直接说要什么提示词。</p>
+    <div class="grp-qr" id="grpQr"><span>群二维码待上传</span></div>
+    <div class="grp-tip">微信扫码加入 · 仅用于提示词更新分享</div>
+  </div>
+</div>
 
 <div class="wrap">
   <div class="layout">
@@ -4447,5 +4469,33 @@ function loadDiskData(cb){
 
 })();
 </script>
+/* ================= 社群入口：二维码文件 wechat-group.png ================= */
+(function () {
+  var btn = document.getElementById('btnGroup');
+  var mask = document.getElementById('grpMask');
+  var qrBox = document.getElementById('grpQr');
+  var closeBtn = document.getElementById('grpClose');
+  if (!btn || !mask) return;
+
+  var QR_SRC = 'wechat-group.png';
+
+  // 没有二维码图片时不显示入口，避免点了是空的
+  var probe = new Image();
+  probe.onload = function () {
+    btn.hidden = false;
+    qrBox.innerHTML = '<img src="' + QR_SRC + '" alt="微信群二维码">';
+  };
+  probe.onerror = function () { btn.hidden = true; };
+  probe.src = QR_SRC;
+
+  btn.addEventListener('click', function () { mask.classList.add('on'); });
+  mask.addEventListener('click', function (e) {
+    if (e.target === mask || e.target === closeBtn) mask.classList.remove('on');
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && mask.classList.contains('on')) mask.classList.remove('on');
+  });
+})();
+
 </body>
 </html>
