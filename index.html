@@ -1,0 +1,4451 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>提示词库 · 收集 · 统计 · 复用</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+:root{
+  --bg:#f4f5f7;
+  --surface:#ffffff;
+  --surface-2:#f8f9fb;
+  --border:#e3e6ec;
+  --border-strong:#cfd5e0;
+  --text:#15171c;
+  --muted:#6b7280;
+  --accent:#4f46e5;
+  --accent-2:#6366f1;
+  --accent-soft:#eceafe;
+  --danger:#dc2626;
+  --ok:#059669;
+  --bar:rgba(244,245,247,.84);
+  --shadow-sm:0 1px 2px rgba(17,24,39,.06);
+  --shadow:0 14px 34px -20px rgba(17,24,39,.4);
+  --radius:14px;
+}
+[data-theme="dark"]{
+  --bg:#0d0f13;
+  --surface:#15171d;
+  --surface-2:#1a1d24;
+  --border:#252932;
+  --border-strong:#38404f;
+  --text:#e8eaf0;
+  --muted:#98a1b0;
+  --accent:#818cf8;
+  --accent-2:#a5b4fc;
+  --accent-soft:#1e2033;
+  --danger:#f87171;
+  --ok:#34d399;
+  --bar:rgba(13,15,19,.84);
+  --shadow-sm:0 1px 2px rgba(0,0,0,.5);
+  --shadow:0 18px 44px -22px rgba(0,0,0,.85);
+}
+body{
+  background:var(--bg);
+  color:var(--text);
+  font:14px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  -webkit-font-smoothing:antialiased;
+  -webkit-tap-highlight-color:transparent;
+}
+svg.i{display:block}
+[hidden]{display:none !important}
+a{color:inherit}
+button{font-family:inherit}
+mark{background:rgba(250,204,21,.42);color:inherit;border-radius:3px;padding:0 1px}
+
+/* ---------- 顶栏 ---------- */
+.topbar{
+  position:sticky;top:0;z-index:40;
+  background:var(--bar);
+  backdrop-filter:saturate(180%) blur(16px);
+  -webkit-backdrop-filter:saturate(180%) blur(16px);
+  border-bottom:1px solid var(--border);
+}
+.topbar-in{
+  max-width:1320px;margin:0 auto;padding:11px 20px;
+  display:flex;align-items:center;gap:12px;flex-wrap:wrap;
+}
+.brand{display:flex;align-items:center;gap:9px;font-weight:700;font-size:15px;letter-spacing:-.2px;flex:none}
+.logo{
+  width:31px;height:31px;border-radius:9px;display:grid;place-items:center;color:#fff;
+  background:linear-gradient(135deg,var(--accent),var(--accent-2));
+  box-shadow:0 6px 16px -8px var(--accent);
+}
+.search{position:relative;flex:1 1 280px;min-width:180px;display:flex;align-items:center}
+.search .s-ico{position:absolute;left:11px;color:var(--muted);pointer-events:none;display:flex}
+.search input{
+  width:100%;height:38px;padding:0 100px 0 36px;border-radius:11px;
+  background:var(--surface);border:1px solid var(--border);color:var(--text);
+  font:inherit;outline:none;transition:.16s;
+}
+.search input:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.search input::-webkit-search-cancel-button{display:none}
+.search .s-clear{
+  position:absolute;right:62px;width:26px;height:26px;border:none;border-radius:8px;
+  background:transparent;color:var(--muted);cursor:pointer;display:grid;place-items:center;
+}
+.search .s-clear:hover{background:var(--surface-2);color:var(--text)}
+/* 搜索模式切换（关键词 / 智能理解） */
+.search .s-mode{
+  position:absolute;right:5px;height:28px;padding:0 9px;border:1px solid transparent;
+  border-radius:8px;background:var(--surface-2);color:var(--muted);
+  font:inherit;font-size:11.5px;font-weight:700;letter-spacing:.02em;
+  cursor:pointer;display:flex;align-items:center;gap:4px;transition:.15s;
+}
+.search .s-mode:hover{color:var(--text);border-color:var(--border)}
+.search .s-mode.on{background:var(--accent-soft);color:var(--accent);border-color:var(--accent)}
+.top-actions{display:flex;align-items:center;gap:8px;flex:none;margin-left:auto}
+
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  height:36px;padding:0 13px;border-radius:10px;border:1px solid var(--border);
+  background:var(--surface);color:var(--text);font-size:13px;font-weight:500;
+  cursor:pointer;transition:.16s;white-space:nowrap;text-decoration:none;
+}
+.btn:hover{border-color:var(--accent);color:var(--accent);background:var(--surface)}
+.btn:active{transform:translateY(1px)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.primary:hover{color:#fff;filter:brightness(1.07)}
+.btn.ghost{background:transparent}
+.btn.icon{width:36px;padding:0}
+.btn.sm{height:30px;padding:0 10px;font-size:12px;border-radius:8px}
+
+/* ---------- 主体 ---------- */
+.wrap{max-width:1320px;margin:0 auto;padding:18px 20px 90px}
+.layout{display:grid;grid-template-columns:264px minmax(0,1fr);gap:18px;align-items:start}
+aside{position:sticky;top:72px;display:flex;flex-direction:column;gap:14px;max-height:calc(100vh - 90px);overflow-y:auto;padding-bottom:4px}
+aside::-webkit-scrollbar{width:6px}
+aside::-webkit-scrollbar-thumb{background:var(--border-strong);border-radius:99px}
+
+.panel{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:14px;box-shadow:var(--shadow-sm)}
+.panel-title{
+  display:flex;align-items:center;justify-content:space-between;
+  font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--muted);margin:0 0 10px;
+}
+.sub-label{font-size:11.5px;color:var(--muted);margin:14px 0 7px;font-weight:600}
+
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{
+  border:1px solid var(--border);background:var(--surface-2);color:var(--text);
+  border-radius:999px;padding:4px 10px;font-size:12px;line-height:1.5;cursor:pointer;
+  display:inline-flex;align-items:center;gap:5px;transition:.15s;
+}
+.chip:hover{border-color:var(--border-strong);background:var(--surface)}
+.chip.on{background:var(--accent-soft);border-color:var(--accent);color:var(--accent);font-weight:600}
+.chip .n{opacity:.5;font-size:11px;font-variant-numeric:tabular-nums}
+.chip.on .n{opacity:.8}
+
+/* 标签折叠区：三列网格，折叠时正好 3+3 两行 */
+.tag-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.tag-grid .chip{min-width:0;justify-content:center;gap:4px;padding:5px 8px}
+.tag-grid .chip .t{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.tag-grid .chip .n{flex:none}
+.tag-grid .tag-empty{grid-column:1 / -1;font-size:12px;color:var(--muted)}
+.tag-grid.expanded{max-height:44vh;overflow-y:auto;padding-right:3px;align-content:start}
+.tag-grid.expanded::-webkit-scrollbar{width:6px}
+.tag-grid.expanded::-webkit-scrollbar-thumb{background:var(--border-strong);border-radius:99px}
+.tag-clear{margin-top:10px;width:100%;height:32px;font-size:12.5px}
+.tag-clear:disabled{opacity:.42;cursor:default}
+.tag-clear:disabled:hover{border-color:var(--border);background:transparent}
+
+.switch{display:flex;align-items:center;gap:9px;cursor:pointer;font-size:13px;color:var(--muted);user-select:none;margin-top:12px}
+/* 并排的两个开关：取消各自的上间距，靠容器统一控制 */
+.switches{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-top:12px}
+.switches .switch{margin-top:0}
+.switch input{
+  appearance:none;-webkit-appearance:none;width:36px;height:20px;border-radius:99px;
+  background:var(--border-strong);position:relative;transition:.18s;flex:none;cursor:pointer;
+  padding:0;border:none;outline:none;
+}
+.switch input:checked{background:var(--accent)}
+.switch input::after{content:'';position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#fff;transition:.18s}
+.switch input:checked::after{transform:translateX(16px)}
+
+.sel{
+  width:100%;height:34px;padding:0 10px;border-radius:9px;font:inherit;font-size:13px;
+  background:var(--surface-2);border:1px solid var(--border);color:var(--text);outline:none;cursor:pointer;
+}
+.sel:focus{border-color:var(--accent)}
+
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.kpi{background:var(--surface-2);border:1px solid var(--border);border-radius:10px;padding:9px 10px;display:flex;flex-direction:column;gap:1px}
+.kpi b{font-size:19px;line-height:1.2;font-variant-numeric:tabular-nums;letter-spacing:-.4px}
+.kpi span{font-size:11px;color:var(--muted)}
+.dist-title{font-size:11.5px;color:var(--muted);font-weight:600;margin:14px 0 8px}
+.dist{display:flex;flex-direction:column;gap:7px}
+.dist-row{display:flex;align-items:center;gap:8px;background:none;border:none;padding:2px 0;cursor:pointer;width:100%;text-align:left;font:inherit;color:inherit;border-radius:6px}
+.dist-row:hover{background:var(--surface-2)}
+.dist-name{font-size:12px;color:var(--muted);width:56px;flex:none;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dist-bar{flex:1;height:6px;background:var(--surface-2);border-radius:99px;overflow:hidden;border:1px solid var(--border)}
+.dist-bar i{display:block;height:100%;border-radius:99px;background:hsl(var(--h) 70% 55%)}
+.dist-n{font-size:11px;color:var(--muted);width:22px;text-align:right;flex:none;font-variant-numeric:tabular-nums}
+.top-used{font-size:11.5px;color:var(--muted);margin-top:12px;padding-top:10px;border-top:1px dashed var(--border);line-height:1.5}
+.top-used b{color:var(--text);font-weight:600}
+
+.listhead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+.res-meta{font-size:13px;color:var(--muted)}
+.res-meta b{color:var(--text);font-weight:600;font-variant-numeric:tabular-nums}
+
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(308px,1fr));gap:14px}
+.card{
+  background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
+  padding:14px;display:flex;flex-direction:column;gap:8px;box-shadow:var(--shadow-sm);
+  cursor:pointer;transition:transform .18s,border-color .18s,box-shadow .18s;position:relative;overflow:hidden;
+}
+.card:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media (hover:hover){
+  .card:hover{transform:translateY(-2px);box-shadow:var(--shadow);border-color:var(--border-strong)}
+}
+.card.is-fav::before{
+  content:'';position:absolute;top:0;left:0;width:100%;height:2px;
+  background:linear-gradient(90deg,hsl(var(--h,45) 75% 60%),transparent 70%);
+}
+.card-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.cat{
+  font-size:11.5px;font-weight:600;padding:2px 9px;border-radius:999px;flex:none;
+  color:hsl(var(--h,255) 62% 40%);background:hsl(var(--h,255) 80% 95%);
+}
+[data-theme="dark"] .cat{color:hsl(var(--h,255) 78% 78%);background:hsl(var(--h,255) 40% 18%)}
+.star{
+  border:none;background:transparent;cursor:pointer;color:var(--muted);padding:2px;border-radius:7px;
+  display:grid;place-items:center;transition:.15s;line-height:0;
+}
+.star:hover{color:#f59e0b;background:var(--surface-2)}
+.star.on{color:#f59e0b}
+.card h3{
+  margin:0;font-size:15px;line-height:1.45;font-weight:650;letter-spacing:-.2px;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+}
+.scenario{
+  margin:0;font-size:12.5px;color:var(--muted);
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+}
+.excerpt{
+  margin:0;font-family:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,monospace;
+  font-size:12px;line-height:1.6;color:var(--muted);white-space:pre-wrap;word-break:break-word;
+  background:var(--surface-2);border:1px solid var(--border);border-radius:9px;padding:8px 9px;
+  display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;
+}
+.mini-tags{display:flex;flex-wrap:wrap;gap:5px}
+.tag{font-size:11px;color:var(--muted);background:var(--surface-2);border:1px solid var(--border);border-radius:6px;padding:1px 6px}
+.card-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto;padding-top:8px;border-top:1px dashed var(--border)}
+.time{font-size:11.5px;color:var(--muted);font-variant-numeric:tabular-nums;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.acts{display:flex;align-items:center;gap:2px;flex:none}
+.ibtn{
+  width:28px;height:28px;border-radius:7px;border:none;background:transparent;color:var(--muted);
+  cursor:pointer;display:grid;place-items:center;transition:.15s;
+}
+.ibtn:hover{background:var(--surface-2);color:var(--text)}
+.ibtn.danger:hover{color:var(--danger)}
+
+.empty{
+  grid-column:1/-1;text-align:center;padding:56px 20px;border:1px dashed var(--border-strong);
+  border-radius:var(--radius);background:var(--surface);color:var(--muted);
+}
+.empty h3{margin:10px 0 4px;font-size:15px;color:var(--text);font-weight:650}
+.empty p{margin:0 0 16px;font-size:13px}
+.empty .empty-ico{font-size:26px;opacity:.8;line-height:1}
+.empty .row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+
+/* ---------- 智能搜索：匹配说明条 / 引导 ---------- */
+.match{
+  margin:0 0 2px;padding:8px 9px;border-radius:9px;
+  background:var(--surface-2);border:1px solid var(--border);
+  display:flex;flex-direction:column;gap:5px;
+}
+.match-line{display:flex;align-items:center;gap:8px;font-size:11.5px;color:var(--muted);min-width:0}
+.match-line .sbar{flex:none;width:44px;height:5px;border-radius:99px;background:var(--border);overflow:hidden}
+.match-line .sbar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--accent),#8b7cf6)}
+.match-line .txt{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.match-line .pct{flex:none;font-variant-numeric:tabular-nums;color:var(--text);font-weight:600}
+.match .why{display:flex;flex-wrap:wrap;gap:5px}
+.match .k{
+  font-size:10.5px;color:var(--accent);background:var(--accent-soft);
+  border-radius:5px;padding:1px 5px;white-space:nowrap;
+}
+.smart-hint .ex{
+  display:flex;flex-wrap:wrap;gap:7px;justify-content:center;margin:0 0 4px;
+}
+.smart-hint .ex button{
+  border:1px solid var(--border);background:var(--surface-2);color:var(--text);
+  font:inherit;font-size:12.5px;padding:7px 12px;border-radius:999px;cursor:pointer;transition:.15s;
+  text-align:left;line-height:1.5;
+}
+.smart-hint .ex button:hover{border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}
+.smart-note{
+  grid-column:1/-1;display:flex;align-items:center;gap:8px;flex-wrap:wrap;
+  padding:9px 12px;border-radius:10px;background:var(--surface-2);
+  border:1px solid var(--border);font-size:12.5px;color:var(--muted);
+}
+.smart-note b{color:var(--text);font-weight:600}
+.smart-note .ex-pill{
+  border:1px solid var(--border);background:var(--surface);color:var(--text);
+  font:inherit;font-size:12px;padding:4px 10px;border-radius:999px;cursor:pointer;transition:.15s;
+}
+.smart-note .ex-pill:hover{border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}
+
+/* ---------- 弹层 ---------- */
+.overlay{
+  position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;
+  padding:18px;background:rgba(8,10,14,.5);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);
+  opacity:0;transition:opacity .18s;
+}
+.overlay.show{opacity:1}
+.overlay[hidden]{display:none}
+.modal{
+  background:var(--surface);border:1px solid var(--border);border-radius:18px;
+  width:min(780px,100%);max-height:calc(100vh - 36px);display:flex;flex-direction:column;
+  box-shadow:0 30px 70px -24px rgba(0,0,0,.55);
+  transform:translateY(10px) scale(.99);transition:transform .18s;
+}
+.overlay.show .modal{transform:none}
+.modal-head{
+  padding:15px 18px;border-bottom:1px solid var(--border);
+  display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex:none;
+}
+.modal-head h2{margin:0;font-size:16px;font-weight:650;letter-spacing:-.2px;line-height:1.4}
+.modal-head .sub{font-size:12px;color:var(--muted);margin-top:3px}
+.modal-body{padding:16px 18px;overflow-y:auto;flex:1;display:flex;flex-direction:column;gap:13px}
+.modal-foot{
+  padding:12px 18px;border-top:1px solid var(--border);display:flex;justify-content:flex-end;
+  gap:8px;flex:none;background:var(--surface-2);border-radius:0 0 18px 18px;flex-wrap:wrap;
+}
+
+.field{display:flex;flex-direction:column;gap:6px}
+.field label{font-size:12px;font-weight:600;color:var(--muted)}
+.field label .req{color:var(--danger);margin-left:2px}
+.field .hint{font-size:11.5px;color:var(--muted)}
+.f-input,.f-textarea{
+  width:100%;font:inherit;font-size:13.5px;color:var(--text);
+  background:var(--surface-2);border:1px solid var(--border);border-radius:10px;
+  padding:9px 11px;outline:none;transition:.15s;
+}
+.f-input:focus,.f-textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft);background:var(--surface)}
+.f-textarea{resize:vertical;line-height:1.7}
+.f-mono{font-family:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,monospace;font-size:13px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tag-preview{display:flex;flex-wrap:wrap;gap:5px;min-height:0}
+
+.detail-sec h4{margin:0 0 6px;font-size:12px;font-weight:700;color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
+.detail-sec .txt{margin:0;font-size:13.5px;line-height:1.75;color:var(--text);white-space:pre-wrap;word-break:break-word}
+.promptbox{
+  margin:0;padding:13px 14px;border-radius:11px;border:1px solid var(--border);
+  background:var(--surface-2);font-family:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,monospace;
+  font-size:13px;line-height:1.75;white-space:pre-wrap;word-break:break-word;
+  max-height:44vh;overflow-y:auto;
+}
+.meta-row{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.meta-line{display:flex;flex-wrap:wrap;gap:14px;font-size:12px;color:var(--muted);border-top:1px dashed var(--border);padding-top:11px}
+.meta-line span b{color:var(--text);font-weight:600;font-variant-numeric:tabular-nums}
+
+/* ---------- 分类 / 标签管理 ---------- */
+.linkbtn{
+  border:none;background:none;color:var(--accent);font:inherit;font-size:11.5px;font-weight:600;
+  letter-spacing:0;text-transform:none;cursor:pointer;padding:2px 6px;border-radius:6px;
+}
+.linkbtn:hover{background:var(--accent-soft)}
+.mng-sec h3{
+  margin:0;font-size:12px;font-weight:700;color:var(--muted);letter-spacing:.06em;
+  text-transform:uppercase;display:flex;justify-content:space-between;align-items:baseline;
+}
+.mng-sec h3 span{font-size:11.5px;font-weight:500;letter-spacing:0;text-transform:none;opacity:.85}
+.mng-tip{font-size:12px;color:var(--muted);line-height:1.7;margin:6px 0 10px}
+.mng-list{display:flex;flex-direction:column;gap:7px}
+.mng-row{display:flex;align-items:center;gap:7px}
+.mng-input{flex:1;min-width:0;height:34px;padding:6px 10px;font-size:13px;border-radius:9px}
+.mng-n{
+  font-size:11.5px;color:var(--muted);min-width:34px;text-align:right;flex:none;
+  font-variant-numeric:tabular-nums;
+}
+.mng-row .btn.sm{flex:none;height:30px;padding:0 10px}
+.mng-row .mng-del{color:var(--muted)}
+.mng-row .mng-del:hover{color:var(--danger);border-color:var(--danger)}
+.mng-empty{font-size:12.5px;color:var(--muted);margin:2px 0 0}
+
+.toast-wrap{
+  position:fixed;left:50%;bottom:26px;transform:translateX(-50%);z-index:90;
+  display:flex;flex-direction:column;gap:8px;align-items:center;pointer-events:none;width:max-content;max-width:92vw;
+}
+.toast{
+  pointer-events:auto;background:#1f2531;color:#f3f4f6;padding:10px 14px;border-radius:12px;
+  font-size:13px;display:flex;align-items:center;gap:12px;
+  box-shadow:0 12px 34px -12px rgba(0,0,0,.6);animation:tin .2s ease;
+  max-width:92vw;
+}
+.toast span{overflow:hidden;text-overflow:ellipsis}
+.toast.out{opacity:0;transform:translateY(8px);transition:.2s}
+.toast-btn{
+  border:none;background:rgba(255,255,255,.1);color:#c7d2fe;font:inherit;font-size:12.5px;font-weight:600;
+  padding:4px 10px;border-radius:8px;cursor:pointer;flex:none;
+}
+.toast-btn:hover{background:rgba(255,255,255,.18)}
+@keyframes tin{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+.filter-toggle{display:none}
+
+/* ---------- 响应式 ---------- */
+@media (max-width:980px){
+  .layout{grid-template-columns:1fr}
+  aside{position:static;max-height:none;overflow:visible;display:none}
+  aside.open{display:flex;max-height:72vh;overflow-y:auto}
+  .filter-toggle{display:inline-flex}
+  .cards{grid-template-columns:repeat(auto-fill,minmax(270px,1fr))}
+}
+@media (max-width:720px){
+  .topbar-in{padding:10px 14px;gap:9px}
+  .brand{font-size:14px}
+  .search{order:5;flex:1 1 100%}
+  .btn .lbl{display:none}
+  .btn{padding:0;width:36px}
+  .btn.primary{width:36px}
+  .wrap{padding:14px 14px 80px}
+  .grid2{grid-template-columns:1fr}
+  .cards{grid-template-columns:1fr;gap:11px}
+  .overlay{padding:0;align-items:flex-end}
+  .modal{width:100%;max-height:93vh;border-radius:18px 18px 0 0}
+  .modal-foot{border-radius:0;padding-bottom:calc(12px + env(safe-area-inset-bottom))}
+  .promptbox{max-height:38vh}
+  .kpis{grid-template-columns:1fr 1fr}
+  .btn.mng-btn{width:auto;padding:0 10px;font-size:12px}
+}
+@media (max-width:380px){
+  .kpis{grid-template-columns:1fr}
+}
+/* ---------- 只读（对外分享）模式 ---------- */
+.ro-badge{
+  font-size:10.5px;font-weight:700;letter-spacing:.04em;color:var(--accent);
+  background:var(--accent-soft);border:1px solid var(--accent);border-radius:6px;
+  padding:1px 6px;margin-left:8px;white-space:nowrap;
+}
+.sync-dot{
+  width:8px;height:8px;border-radius:50%;background:#c7c7cc;display:inline-block;
+  flex:none;margin-left:8px;transition:background .25s;
+}
+.sync-dot.ok{background:#22c55e;box-shadow:0 0 0 3px rgba(34,197,94,.14)}
+.sync-dot.bad{background:#ef4444;box-shadow:0 0 0 3px rgba(239,68,68,.14)}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <div class="brand">
+      <span class="logo">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5l1.9 4.4 4.4 1.9-4.4 1.9L12 16l-1.9-4.3L5.7 9.8l4.4-1.9z"/><path d="M18.5 15.5l.8 1.9 1.9.8-1.9.8-.8 1.9-.8-1.9-1.9-.8 1.9-.8z"/></svg>
+      </span>
+      <span>提示词库</span>
+      <span class="ro-badge" id="roBadge" hidden>只读浏览</span>
+      <span class="sync-dot" id="syncDot" hidden title="已保存到磁盘"></span>
+    </div>
+
+    <div class="search">
+      <span class="s-ico" id="sIco"></span>
+      <input id="q" type="search" placeholder="搜索标题、正文、标签、场景……" autocomplete="off" spellcheck="false">
+      <button class="s-clear" id="qClear" hidden aria-label="清空搜索"></button>
+      <button class="s-mode" id="btnMode" title="开启后可用一句话描述你要做的事，按相关度匹配">智能</button>
+    </div>
+
+    <div class="top-actions">
+      <button class="btn ghost filter-toggle" id="btnFilter" title="筛选与统计"><span class="lbl">筛选</span></button>
+      <button class="btn" id="btnImport" title="从 JSON 备份导入"><span class="lbl">导入</span></button>
+      <button class="btn" id="btnExport" title="导出 JSON 备份"><span class="lbl">导出</span></button>
+      <button class="btn icon ghost" id="btnTheme" title="切换深色/浅色"></button>
+      <button class="btn primary" id="btnNew" title="新增提示词 (Ctrl+N)"><span class="lbl">新增</span></button>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="layout">
+    <aside id="aside">
+      <section class="panel">
+        <div class="panel-title">提示词分类 <button class="linkbtn" id="btnManage">管理</button></div>
+        <div class="chips" id="catChips"></div>
+        <div class="switches">
+          <label class="switch">
+            <input type="checkbox" id="favOnly">
+            <span>只看收藏</span>
+          </label>
+          <label class="switch">
+            <input type="checkbox" id="pinFav">
+            <span>收藏置顶</span>
+          </label>
+        </div>
+        <div class="sub-label">排序</div>
+        <select class="sel" id="sortSel">
+          <option value="updated_desc">最近更新</option>
+          <option value="created_desc">最新创建</option>
+          <option value="created_asc">最早创建</option>
+          <option value="used">最常复用</option>
+          <option value="title">标题排序</option>
+          <option value="category">按分类排序</option>
+        </select>
+      </section>
+
+      <section class="panel">
+        <div class="panel-title">统计</div>
+        <div id="statsBox"></div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-title">标签 <button class="linkbtn" id="btnTagToggle" title="展开 / 收起全部标签">全部</button></div>
+        <div class="chips tag-grid" id="tagChips"></div>
+        <button class="btn sm ghost tag-clear" id="btnReset" title="清除所有已选标签">清空标签筛选</button>
+      </section>
+    </aside>
+
+    <main>
+      <div class="listhead">
+        <div class="res-meta">共 <b id="totalNum">0</b> 条 · 当前显示 <b id="shownNum">0</b> 条</div>
+        <div class="res-meta" id="sortHint"></div>
+      </div>
+      <div class="cards" id="cards"></div>
+    </main>
+  </div>
+</div>
+
+<div class="overlay" id="overlay" hidden>
+  <div class="modal" id="modal" role="dialog" aria-modal="true"></div>
+</div>
+
+<div class="toast-wrap" id="toastWrap"></div>
+<input type="file" id="fileInput" accept="application/json,.json" hidden>
+
+<script>
+(function(){
+'use strict';
+
+/* ================= 基础工具 ================= */
+var KEY = 'promptVault.v1';
+var THEME_KEY = 'promptVault.theme';
+
+/* 只读判定：
+   本机以 file:// 打开 → 编辑模式（自己维护用）
+   部署到 http(s) 后 → 默认只读浏览（对外分享用），加 ?edit=1 可进入编辑 */
+var IS_HTTP = /^https?:/i.test(location.protocol);
+var IS_LOCALHOST = /^(localhost|127\.0\.0\.1|\[::1\])$/i.test(location.hostname || '');
+var LOCAL_STORE = IS_HTTP && IS_LOCALHOST;   // 由本地服务托管：数据落磁盘，不是浏览器
+var READONLY = IS_HTTP && !IS_LOCALHOST && !(function(){
+  try { return String(new URLSearchParams(location.search).get('edit') || '') === '1'; }
+  catch(e){ return false; }
+})();
+var DEFAULT_CATS = ['AI 写作','AI 图像','AI 视频','AI 音乐','AI 小说','电商文案','电商图片','小程序开发','游戏开发','其他'];
+
+/* 旧分类归一：第一版的默认分类（写作 / 办公 / 教学 / 分析 / 营销 / 编程）
+   按内容语义并入实际的九大类，条目本身不做任何改动 */
+var CAT_MERGE = {
+  '写作': 'AI 写作',
+  '办公': 'AI 写作',
+  '教学': 'AI 写作',
+  '分析': 'AI 写作',
+  '营销': '电商文案',
+  '编程': '小程序开发'
+};
+
+/* 幂等：每次加载都跑，已经归过的不再重复处理；返回本次归并的条数 */
+function mergeLegacyCategories(){
+  var n = 0;
+  state.prompts.forEach(function(p){
+    var to = CAT_MERGE[p.category];
+    if (to && to !== p.category){ p.category = to; n++; }
+  });
+  if (n){
+    if (CAT_MERGE[state.filters.category]) state.filters.category = CAT_MERGE[state.filters.category];
+    save();
+  }
+  return n;
+}
+
+function escHTML(s){
+  return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){
+    return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+  });
+}
+function uid(){
+  try {
+    if (window.crypto && crypto.randomUUID) return crypto.randomUUID().replace(/-/g,'');
+  } catch(e){}
+  return 'p' + Date.now().toString(36) + Math.random().toString(36).slice(2,9);
+}
+function safeId(v){
+  return (typeof v === 'string' && /^[A-Za-z0-9_-]{1,64}$/.test(v)) ? v : uid();
+}
+function pad2(n){ return n < 10 ? '0'+n : ''+n; }
+function fmtTime(iso){
+  var d = new Date(iso);
+  if (isNaN(d.getTime())) return '—';
+  var diff = (Date.now() - d.getTime()) / 1000;
+  if (diff < 60) return '刚刚';
+  if (diff < 3600) return Math.floor(diff/60) + ' 分钟前';
+  if (diff < 86400) return Math.floor(diff/3600) + ' 小时前';
+  if (diff < 86400*7) return Math.floor(diff/86400) + ' 天前';
+  return d.getFullYear() + '-' + pad2(d.getMonth()+1) + '-' + pad2(d.getDate());
+}
+function fmtFull(iso){
+  var d = new Date(iso);
+  if (isNaN(d.getTime())) return '—';
+  return d.getFullYear() + '-' + pad2(d.getMonth()+1) + '-' + pad2(d.getDate()) + ' ' + pad2(d.getHours()) + ':' + pad2(d.getMinutes());
+}
+function hue(str){
+  var h = 0, s = String(str || '其他');
+  for (var i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) % 360;
+  return h;
+}
+function parseTags(s){
+  if (Array.isArray(s)) {
+    var arr = s.map(function(t){ return String(t).trim().replace(/^#/, ''); });
+  } else {
+    arr = String(s || '').split(/[,，、;；\s]+/).map(function(t){ return t.trim().replace(/^#/, ''); });
+  }
+  var out = [], seen = {};
+  arr.forEach(function(t){
+    if (!t) return;
+    var k = t.toLowerCase();
+    if (seen[k]) return;
+    seen[k] = 1;
+    out.push(t.slice(0, 20));
+  });
+  return out.slice(0, 12);
+}
+function hl(text, q){
+  var s = String(text == null ? '' : text);
+  if (!q) return escHTML(s);
+  var safe;
+  try { safe = q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); } catch(e){ return escHTML(s); }
+  var re;
+  try { re = new RegExp('(' + safe + ')', 'gi'); } catch(e){ return escHTML(s); }
+  return s.split(re).map(function(part, i){
+    return i % 2 ? '<mark>' + escHTML(part) + '</mark>' : escHTML(part);
+  }).join('');
+}
+function truncate(s, n){
+  s = String(s || '');
+  return s.length > n ? s.slice(0, n) + '…' : s;
+}
+
+/* ================= 图标 ================= */
+function I(d, w){
+  w = w || 16;
+  return '<svg class="i" viewBox="0 0 24 24" width="'+w+'" height="'+w+'" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+d+'</svg>';
+}
+var ICON = {
+  search: I('<circle cx="11" cy="11" r="7"/><path d="M20.5 20.5 16 16"/>'),
+  x: I('<path d="M6 6l12 12M18 6l-12 12"/>'),
+  plus: I('<path d="M12 5v14M5 12h14"/>'),
+  star: I('<path d="M12 4l2.45 5.1 5.55.8-4 4 .95 5.6L12 17l-4.95 2.5.95-5.6-4-4 5.55-.8z"/>'),
+  starFill: '<svg class="i" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" stroke="currentColor" stroke-width="1.2"><path d="M12 4l2.45 5.1 5.55.8-4 4 .95 5.6L12 17l-4.95 2.5.95-5.6-4-4 5.55-.8z"/></svg>',
+  copy: I('<rect x="9" y="9" width="11" height="11" rx="2.2"/><path d="M15 9V6.2A2.2 2.2 0 0 0 12.8 4H6.2A2.2 2.2 0 0 0 4 6.2v6.6A2.2 2.2 0 0 0 6.2 15H9"/>'),
+  edit: I('<path d="M4 20h4l9.5-9.5a2.83 2.83 0 0 0-4-4L4 16z"/><path d="M14 6l4 4"/>'),
+  trash: I('<path d="M4 7h16"/><path d="M9 7V4.5h6V7"/><path d="M6.5 7l.9 12.5h9.2l.9-12.5"/>'),
+  download: I('<path d="M12 4v11"/><path d="M7.5 10.5 12 15l4.5-4.5"/><path d="M4.5 19.5h15"/>'),
+  upload: I('<path d="M12 15V4"/><path d="M7.5 8.5 12 4l4.5 4.5"/><path d="M4.5 19.5h15"/>'),
+  sun: I('<circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M18.4 5.6 17 7M7 17 5.6 18.4"/>'),
+  moon: I('<path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/>'),
+  filter: I('<path d="M4 6h16M7 12h10M10.5 18h3"/>'),
+  md: I('<path d="M4 6h16M4 12h9M4 18h6"/>')
+};
+
+/* ================= 状态 ================= */
+var state = {
+  prompts: [],
+  deleted: [],            // 墓碑：记下被删条目的编号与指纹，避免下次同步时又被补回来
+  filters: { q:'', category:'all', tags:[], favOnly:false },
+  sort: 'updated_desc',
+  pinFav: false,
+  tagExpand: false,
+  smart: true
+};
+
+/* ================= DOM ================= */
+var el = {
+  q: document.getElementById('q'),
+  qClear: document.getElementById('qClear'),
+  btnMode: document.getElementById('btnMode'),
+  sIco: document.getElementById('sIco'),
+  catChips: document.getElementById('catChips'),
+  tagChips: document.getElementById('tagChips'),
+  btnTagToggle: document.getElementById('btnTagToggle'),
+  favOnly: document.getElementById('favOnly'),
+  sortSel: document.getElementById('sortSel'),
+  pinFav: document.getElementById('pinFav'),
+  statsBox: document.getElementById('statsBox'),
+  btnReset: document.getElementById('btnReset'),
+  cards: document.getElementById('cards'),
+  totalNum: document.getElementById('totalNum'),
+  shownNum: document.getElementById('shownNum'),
+  sortHint: document.getElementById('sortHint'),
+  overlay: document.getElementById('overlay'),
+  modal: document.getElementById('modal'),
+  toastWrap: document.getElementById('toastWrap'),
+  fileInput: document.getElementById('fileInput'),
+  aside: document.getElementById('aside'),
+  btnFilter: document.getElementById('btnFilter'),
+  btnTheme: document.getElementById('btnTheme')
+};
+
+/* ================= 数据存取 ================= */
+function normalize(p){
+  p = p || {};
+  var tags = Array.isArray(p.tags) ? parseTags(p.tags) : parseTags(p.tags || '');
+  var createdAt = p.createdAt || p.updatedAt || new Date().toISOString();
+  return {
+    id: safeId(p.id),
+    title: String(p.title || '未命名提示词').slice(0, 120),
+    category: String(p.category || '其他').trim().slice(0, 24) || '其他',
+    tags: tags,
+    scenario: String(p.scenario || p.usage || '').slice(0, 400),
+    body: String(p.body || p.content || p.prompt || ''),
+    note: String(p.note || '').slice(0, 800),
+    favorite: !!p.favorite,
+    copyCount: Number(p.copyCount) > 0 ? Math.floor(Number(p.copyCount)) : 0,
+    lastUsedAt: p.lastUsedAt || '',
+    createdAt: createdAt,
+    updatedAt: p.updatedAt || createdAt
+  };
+}
+/* 指纹：标题前 20 字 + 正文前 40 字，用于识别「同一条内容」而不依赖 id */
+function fpOf(p){
+  return String(p.title || '').slice(0, 20) + '|' + String(p.body || '').replace(/\s+/g, '').slice(0, 40);
+}
+
+/* 墓碑：删掉的条目记一笔，之后同步时不会被重新补回来 */
+function markDeleted(p){
+  state.deleted.push({ id: p.id, fp: fpOf(p), title: String(p.title || '').slice(0, 40), at: new Date().toISOString() });
+  if (state.deleted.length > 3000) state.deleted = state.deleted.slice(-3000);
+}
+function unmarkDeleted(id){
+  for (var i = state.deleted.length - 1; i >= 0; i--){
+    if (state.deleted[i].id === id) state.deleted.splice(i, 1);
+  }
+}
+/* 加载后按墓碑剔除，防止旧数据把删过的条目复活 */
+function applyTombstones(){
+  if (!state.deleted.length) return 0;
+  var byId = {}, byFp = {};
+  state.deleted.forEach(function(d){
+    if (!d) return;
+    if (d.id) byId[d.id] = 1;
+    if (d.fp) byFp[d.fp] = 1;
+  });
+  var keep = state.prompts.filter(function(p){
+    return !byId[p.id] && !byFp[fpOf(p)];
+  });
+  var n = state.prompts.length - keep.length;
+  state.prompts = keep;
+  return n;
+}
+
+function packData(){
+  return {
+    version: 1,
+    updatedAt: new Date().toISOString(),
+    prompts: state.prompts,
+    deleted: state.deleted,
+    settings: { sort: state.sort, pinFav: state.pinFav }
+  };
+}
+
+var saveTimer = null, savePending = null;
+function save(){
+  if (READONLY) return false;   // 只读模式不落盘，避免访客浏览器里留下副本
+  var pack = packData();
+  var ok = true;
+  try {
+    localStorage.setItem(KEY, JSON.stringify(pack));
+  } catch(e){
+    ok = false;
+  }
+  if (LOCAL_STORE) pushToDisk(pack);
+  if (!ok && !LOCAL_STORE) toast('保存失败：本地存储不可用或空间已满');
+  return ok;
+}
+
+/* 写磁盘：300ms 内的连续改动合并成一次请求，避免频繁触发 */
+function pushToDisk(pack){
+  savePending = pack;
+  if (saveTimer) return;
+  saveTimer = setTimeout(function(){
+    saveTimer = null;
+    var body = savePending;
+    savePending = null;
+    try {
+      fetch('/api/data', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(body)
+      }).then(function(r){
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        setSyncState(true);
+      }).catch(function(){
+        setSyncState(false);
+      });
+    } catch(e){ setSyncState(false); }
+  }, 300);
+}
+
+/* 右上角小圆点：绿=已写盘，红=写盘失败只在浏览器里 */
+function setSyncState(ok){
+  var dot = document.getElementById('syncDot');
+  if (!dot) return;
+  dot.className = 'sync-dot ' + (ok ? 'ok' : 'bad');
+  dot.title = ok ? '已保存到磁盘' : '写盘失败：改动只存在浏览器里，请检查本地服务是否在运行';
+}
+
+function load(){
+  try {
+    var raw = localStorage.getItem(KEY);
+    if (!raw) return null;
+    var data = JSON.parse(raw);
+    var arr = Array.isArray(data) ? data : (data && data.prompts);
+    if (!Array.isArray(arr)) return null;
+    if (data && data.settings){
+      if (data.settings.sort) state.sort = data.settings.sort;
+      state.pinFav = !!data.settings.pinFav;
+    }
+    if (data && Array.isArray(data.deleted)) state.deleted = data.deleted;
+    return arr.map(normalize);
+  } catch(e){
+    return null;
+  }
+}
+
+/* 浏览器里可能残留的草稿（服务没开时编辑产生的改动） */
+function loadRawDraft(){
+  try {
+    var raw = localStorage.getItem(KEY);
+    if (!raw) return null;
+    var d = JSON.parse(raw);
+    var arr = Array.isArray(d) ? d : (d && d.prompts);
+    if (!Array.isArray(arr)) return null;
+    return {
+      prompts: arr.map(normalize),
+      deleted: (d && Array.isArray(d.deleted)) ? d.deleted : []
+    };
+  } catch(e){ return null; }
+}
+
+/* 把离线草稿并回磁盘：只收「磁盘没有的」和「草稿时间更新的」，其余以磁盘为准 */
+function mergeDraftInto(diskPrompts, diskDeleted, draft){
+  var out = diskPrompts.slice();
+  var byId = {}, i;
+  for (i = 0; i < out.length; i++) byId[out[i].id] = i;
+  var addedCount = 0, editedCount = 0;
+  draft.prompts.forEach(function(p){
+    var idx = byId[p.id];
+    if (idx === undefined){
+      out.push(p); byId[p.id] = out.length - 1; addedCount++;
+      return;
+    }
+    var cur = out[idx];
+    if (p.updatedAt && (!cur.updatedAt || String(p.updatedAt) > String(cur.updatedAt))){
+      p.favorite = !!(cur.favorite || p.favorite);
+      p.copyCount = Math.max(Number(cur.copyCount) || 0, Number(p.copyCount) || 0);
+      out[idx] = p; editedCount++;
+    }
+  });
+  var seen = {}, del = [];
+  (diskDeleted || []).concat(draft.deleted || []).forEach(function(d){
+    if (!d) return;
+    var k = (d.id || '') + '|' + (d.fp || '');
+    if (seen[k]) return;
+    seen[k] = 1; del.push(d);
+  });
+  return { prompts: out, deleted: del, addedCount: addedCount, editedCount: editedCount };
+}
+
+/* ================= 示例数据 ================= */
+var SEED = [
+  {
+    "id": "pv2-img-01",
+    "title": "风格词库速查（写实 / 插画 / 3D / 胶片）",
+    "category": "AI 图像",
+    "tags": [
+      "风格",
+      "词库",
+      "速查"
+    ],
+    "scenario": "只会写「好看」「高级」，不知道用什么词锁定画风",
+    "body": "写实类：\nphotorealistic, editorial photography, 35mm film, Kodak Portra 400, cinematic still, documentary style, natural skin texture\n\n插画类：\nflat illustration, vector art, line art, watercolor wash, gouache, risograph print, storybook illustration, ink outline\n\n3D 类：\n3D render, octane render, clay material, soft matte surface, isometric view, low poly, blender style, subsurface scattering\n\n风格化：\n赛博朋克 / 国潮插画 / 废土 / 蒸汽波 / 孟菲斯 / 极简主义 / 复古像素 / 浮世绘\n\n用法：一条提示词只选一个主风格 + 一个质感修饰，例如「editorial photography + natural skin texture」，堆三个以上风格会互相稀释。",
+    "note": "风格词放中后段更稳，主体描述永远在前。",
+    "favorite": false,
+    "copyCount": 0,
+    "createdAt": "2026-12-01T02:00:00.000Z",
+    "updatedAt": "2026-12-01T02:00:00.000Z"
+  },
+  {
+    "id": "pv2-vid-01",
+    "title": "15 秒产品广告分镜（可批量生成）",
+    "category": "AI 视频",
+    "tags": [
+      "广告",
+      "分镜",
+      "产品"
+    ],
+    "scenario": "电商主图视频、信息流投放素材，15 秒要有完整起承转合",
+    "body": "请为产品「{产品}」设计一支 15 秒短视频，拆成 4 个镜头（3-4 秒/镜），每个镜头写出可直接用于 AI 生成的描述。\n\n镜 1（0-3s）钩子：极特写，产品最关键的一处细节，浅景深，动作感强\n镜 2（3-7s）场景：产品在真实使用场景中被拿起/打开/倒入，中景，手部入画\n镜 3（7-11s）卖点：功能演示，微距或特写，镜头轻微推近，展示效果对比\n镜 4（11-15s）收束：产品完整形态置于干净背景，镜头缓慢拉远，留出片尾文字位\n\n统一要求：\n- 竖屏 9:16\n- 每个镜头只一个动作、一个运镜\n- 光位一致：侧逆光为主，高光通透\n- 色彩统一：产品主色 + 中性底色\n- 不出现文字与水印，文案后期加\n\n最后给一句建议：哪一镜最适合做封面首帧。",
+    "note": "15 秒做四镜比做一镜到底稳，每镜单独生成再剪辑，失败只废一段。",
+    "favorite": true,
+    "copyCount": 0,
+    "createdAt": "2026-11-30T23:30:00.000Z",
+    "updatedAt": "2026-11-30T23:30:00.000Z"
+  },
+  {
+    "id": "pv2-mus-01",
+    "title": "纯音乐 / BGM（instrumental, no vocals）",
+    "category": "AI 音乐",
+    "tags": [
+      "纯音乐",
+      "BGM",
+      "instrumental"
+    ],
+    "scenario": "视频配乐、播客垫乐，不需要人声",
+    "body": "在 Custom 模式下使用，歌词框完全留空，风格栏写：\n\ninstrumental, no vocals, {曲风}, {BPM}, {主奏乐器}, {情绪}, {质感}\n\n示例：\ninstrumental, no vocals, cinematic ambient, 70 BPM, solo piano and soft strings, calm and contemplative, warm analog texture\n\n要点：\n1. 只在风格栏写 instrumental 有时会被忽略，「歌词留空 + no vocals」组合最可靠。\n2. 结构用括号标注每段在演什么：\n[Intro]（钢琴单音，4 小节铺垫）\n[Main]（弦乐进入，主题旋律展开）\n[Break]（减薄配器，只留钢琴）\n[Outro]（渐弱收尾）\n3. 一段 BGM 控制在 30-90 秒，太长容易重复空洞。",
+    "note": "纯音乐别在歌词框里写段落标记，会被人声念出来。",
+    "favorite": true,
+    "copyCount": 0,
+    "createdAt": "2026-11-30T21:00:00.000Z",
+    "updatedAt": "2026-11-30T21:00:00.000Z"
+  },
+  {
+    "id": "pv2-nov-01",
+    "title": "开篇黄金三章",
+    "category": "AI 小说",
+    "tags": [
+      "开篇",
+      "留存",
+      "网文"
+    ],
+    "scenario": "新书前 3 章写不出钩子，读者点开就走",
+    "body": "请写前三章，每章完成一个明确的任务：\n\n第 1 章：抛冲突\n- 前 200 字内出现具体困境（被退婚 / 被赶出家门 / 系统绑定失败）\n- 主角在压力下做第一个选择，展示性格\n- 结尾：一个让读者想知道后续的信息（身份、秘密、危机）\n\n第 2 章：给能力\n- 主角获得改变处境的手段（金手指 / 关键人物 / 关键线索）\n- 立刻使用一次，让读者看到效果\n- 结尾：小爽点兑现 + 更大麻烦浮现\n\n第 3 章：立爽感\n- 打第一个脸，对手是被明确轻视过主角的人\n- 爽感来自\"对方的预期落空\"，不是主角变强\n- 结尾：抛出一个悬念，进入主线\n\n禁止：大段世界观介绍、主角自述身世、超过两人同时登场。",
+    "note": "前三章不要\"写得好\"，要\"停不下来\"。",
+    "favorite": true,
+    "copyCount": 0,
+    "createdAt": "2026-11-30T18:30:00.000Z",
+    "updatedAt": "2026-11-30T18:30:00.000Z"
+  },
+  {
+    "id": "pv2-wri-01",
+    "title": "周报 / 工作总结（结果导向）",
+    "category": "AI 写作",
+    "tags": [
+      "周报",
+      "总结",
+      "职场"
+    ],
+    "scenario": "每周写周报，写成流水账没人看",
+    "body": "请把我的零散记录整理成一份周报，要求结果导向：\n\n结构：\n1. 本周核心结果（3 条以内，每条一句话，带数据）\n2. 关键进展（做了什么 → 带来什么变化）\n3. 问题与风险（只写需要别人知道的，附上我已有的应对）\n4. 下周计划（3 条，每条可交付、可验证）\n5. 需要的支持（明确到人和时间，不写\"希望得到支持\"）\n\n改写要求：\n- 删掉\"参与了\"\"协助了\"这类无结果动词，换成具体产出\n- 每个成果后面加一个量化或可验证的标记\n- 不写过程细节，除非它解释了一个结果\n- 全文控制在 400 字内，领导只读前 5 行\n\n我的原始记录：\n{粘贴} ",
+    "note": "周报的价值不在\"我都干了什么\"，而在\"因为你我这边发生了什么变化\"。",
+    "favorite": true,
+    "copyCount": 0,
+    "createdAt": "2026-11-30T16:00:00.000Z",
+    "updatedAt": "2026-11-30T16:00:00.000Z"
+  },
+  {
+    "id": "pv2-mp-01",
+    "title": "登录授权：静默 + 主动两步",
+    "category": "小程序开发",
+    "tags": [
+      "登录",
+      "授权",
+      "openid"
+    ],
+    "scenario": "一进小程序就要授权，用户直接退出",
+    "body": "请设计小程序的登录授权流程，要求：\n\n1. 静默登录（首屏即做，不弹窗）\n   - 调用 wx.login 获取 code\n   - 后端换取 openid，建立匿名会话\n   - 此时用户已可浏览、加购、看内容\n\n2. 主动授权（仅在需要时触发）\n   - 触发点：下单、收藏、领券、看订单\n   - 弹窗文案说明用途，不写\"为了更好的体验\"\n   - 获取手机号需用户点击按钮，不能自动触发\n\n3. 拒绝后的降级方案\n   - 拒绝授权仍可浏览和加购\n   - 下单时再次提示，并给出\"游客下单\"或\"稍后再说\"\n\n技术要点：\n- session 有效期与刷新机制\n- openid 与手机号分离存储，不合并成同一字段\n- 不要在本地缓存明文手机号\n\n请给出流程图 + 每个环节的异常处理。",
+    "note": "小程序审核对\"强制授权\"很敏感，首屏弹窗容易被驳回。",
+    "favorite": false,
+    "copyCount": 0,
+    "createdAt": "2026-11-30T13:30:00.000Z",
+    "updatedAt": "2026-11-30T13:30:00.000Z"
+  },
+  {
+    "id": "pv2-ec-01",
+    "title": "商品标题（搜索词布局）",
+    "category": "电商文案",
+    "tags": [
+      "标题",
+      "搜索词",
+      "SEO"
+    ],
+    "scenario": "标题全靠形容词，搜不到也点不进",
+    "body": "请为商品「{商品}」写 5 个标题，要求兼顾搜索与点击：\n\n标题结构（60 字符内）：\n品牌（可选）+ 核心品类词 + 关键属性（材质/规格/适用人群）+ 场景词 + 差异化卖点\n\n示例骨架：\n{品类} {核心功能} {规格} {适用人群} {场景}\n\n规则：\n1. 核心品类词必须放前 10 个字内，这是搜索权重区\n2. 属性词用买家真实搜索的说法（\"大容量\"而不是\"海量收纳\"）\n3. 不堆无关热词，相关性差会拉低转化\n4. 不用绝对化用语（最、第一、顶级）\n5. 不用特殊符号、不用重复词\n\n请同时给：\n- 5 个标题的差异点说明\n- 建议的主推标题及理由\n- 3 个可测试的备选关键词",
+    "note": "标题是给搜索看的，卖点是给详情页看的，别混在一起。",
+    "favorite": true,
+    "copyCount": 0,
+    "createdAt": "2026-11-30T11:00:00.000Z",
+    "updatedAt": "2026-11-30T11:00:00.000Z"
+  },
+  {
+    "id": "pv2-eci-01",
+    "title": "模特上身图（服饰类）",
+    "category": "电商图片",
+    "tags": [
+      "模特",
+      "服饰",
+      "上身"
+    ],
+    "scenario": "衣服拍不出型，或者模特脸抢了产品",
+    "body": "生成一张服饰上身图：\n\n服装：{款式}，{颜色}，{材质}（棉麻 / 针织 / 真丝）\n模特：{身高体型}，{年龄感}，自然妆容，发型简洁\n姿态：{正面站立 / 侧身行走 / 坐姿}，手臂自然摆动，衣摆有轻微动感\n场景：{纯色影棚 / 街景 / 室内}，背景简洁，不抢主体\n光：侧前方柔光，衣料褶皱有明暗层次\n镜头：全身或七分身，50-85mm，浅景深\n\n要求：\n- 服装版型准确，肩线、腰线、衣长符合实际尺寸\n- 面料质感可辨（针织有纹路、真丝有光泽）\n- 模特表情克制，视线不必看镜头\n- 不出现多余配饰\n\n不要：过度修容、夸张姿势、背景杂乱、身材比例失真。",
+    "note": "服饰图的重点永远是版型和面料，模特只是载体。",
+    "favorite": false,
+    "copyCount": 0,
+    "createdAt": "2026-11-30T08:30:00.000Z",
+    "updatedAt": "2026-11-30T08:30:00.000Z"
+  },
+  {
+    "id": "pv2-gam-01",
+    "title": "剧情与任务设计",
+    "category": "游戏开发",
+    "tags": [
+      "剧情",
+      "任务",
+      "叙事"
+    ],
+    "scenario": "任务全是\"去杀 10 只怪\"，玩家跳过对话",
+    "body": "请设计一条 30 分钟的主线任务链：\n\n任务结构（5 个任务）：\n1. 引子：用一次意外事件把玩家拉进冲突（不靠 NPC 长篇介绍）\n2. 探索：让玩家用核心玩法解决一个问题，展示世界规则\n3. 转折：出现一个道德或利益选择，产生分支后果\n4. 高压：一个有时间压力或资源限制的挑战\n5. 收束：给一个结果，并留下通向下一章的信息\n\n每个任务要写明：\n- 触发条件\n- 目标（一句话，可判定）\n- 玩家要做的动作（用核心玩法，不新增机制）\n- 奖励与反馈\n- 失败后的处理（不惩罚过重）\n\n写作要求：\n- 对话单人单次不超过 4 句\n- 关键信息通过\"做\"而不是\"说\"传达\n- 至少一处让玩家的选择产生可见差异\n\n禁忌：连续三段对话、无意义的跑腿、目标任务与剧情无关。",
+    "note": "任务设计的检验标准：玩家能不能一句话说出\"我为什么在做这件事\"。",
+    "favorite": false,
+    "copyCount": 0,
+    "createdAt": "2026-11-30T06:00:00.000Z",
+    "updatedAt": "2026-11-30T06:00:00.000Z"
+  },
+  {
+    "id": "pv2-img-02",
+    "title": "光影控制：七种布光写法",
+    "category": "AI 图像",
+    "tags": [
+      "光影",
+      "布光",
+      "质感"
+    ],
+    "scenario": "画面发平、没有体积感，需要明确光源",
+    "body": "按用途选一种，写清「光源位置 + 光质 + 色温」：\n\n1. 柔光箱人像：large softbox from upper left, soft shadows, neutral white balance\n2. 侧逆光轮廓：backlight from behind right, rim light on hair, slight lens flare\n3. 伦勃朗光：Rembrandt lighting, triangle highlight on cheek, dark background\n4. 顶光压抑：harsh overhead light, deep eye sockets shadow, cold tone\n5. 黄金时刻：golden hour sunlight, long warm shadows, dust in the air\n6. 霓虹夜景：neon practical lights, magenta and cyan, wet reflective ground\n7. 丁达尔光束：volumetric light rays through window, dust particles visible\n\n通用后缀：natural light direction consistent, realistic shadow contact, no flat lighting\n\n要点：光源必须写方位（左上 / 右后 / 顶部），只写「好看的光」模型会给你一片均匀的亮。",
+    "note": "",
+    "favorite": false,
+    "copyCount": 0,
+    "createdAt": "2026-11-30T03:30:00.000Z",
+    "updatedAt": "2026-11-30T03:30:00.000Z"
+  },
+  {
+    "id": "pv2-vid-02",
+    "title": "口播数字人：台词与口型对齐",
+    "category": "AI 视频",
+    "tags": [
+      "口播",
+      "数字人",
+      "台词"
+    ],
+    "scenario": "用数字人做知识口播、产品讲解，需要神态自然不僵硬",
+    "body": "人物：{年龄/性别/着装}，正面半身，固定机位，视线看镜头\n场景：{纯色背景 / 简约办公室}，柔和正面光 + 轻微轮廓光\n动作：自然说话状态，轻微点头与手势，幅度小，不夸张\n口型：与台词严格同步，音节清晰，不出现嘴型漂移\n节奏：语速中等，每句结尾有 0.3 秒停顿\n\n台词（逐句）：\n1. ……\n2. ……\n3. ……\n\n要求：\n- 表情随语义变化（提及时微微挑眉，讲重点时注视镜头）\n- 不出现换脸、五官漂移、手指变形\n- 单条不超过 30 秒，超过就分段生成再拼接\n\n提示：把台词按句子拆开标注停顿，口型对齐会明显更准。",
+    "note": "数字人最大的坑是「念稿感」。台词写口语短句，别写书面长句。",
+    "favorite": false,
+    "copyCount": 0,
+    "createdAt": "2026-11-30T01:00:00.000Z",
+    "updatedAt": "2026-11-30T01:00:00.000Z"
+  },
+  {
+    "id": "pv2-mus-02",
+    "title": "15 秒广告 Jingle",
+    "category": "AI 音乐",
+    "tags": [
+      "广告",
+      "Jingle",
+      "短曲"
+    ],
+    "scenario": "品牌短片、电商视频的开头音效音乐",
+    "body": "写一段 15 秒广告配乐：\n\n曲风：{uplifting pop / 轻电子 / 国风}\n情绪：明快、有推进感，结尾上扬\n结构：\n- 0-3s 引人：一个短促的音效 + 节奏进入\n- 3-10s 主体：旋律重复两遍，鼓点稳定\n- 10-13s 上扬：音高抬升，配器加厚\n- 13-15s 收尾：短促收束，落在主音上\n\n要素：{主奏乐器} 一到两件，避免堆叠\n人声：无，或只有一句口号式短句\n\n要求：15 秒内完成完整情绪弧，不要渐变式开头，第一秒就要有声音事件。",
+    "note": "广告配乐第一秒必须有信息，静默开场在信息流里等于被划走。",
+    "favorite": false,
+    "copyCount": 0,
+    "createdAt": "2026-11-29T22:30:00.000Z",
+    "updatedAt": "2026-11-29T22:30:00.000Z"
+  },
+  {
+    "id": "pv2-nov-02",
+    "title": "对话戏：去掉说明腔",
+    "category": "AI 小说",
+    "tags": [
+      "对话",
+      "自然",
+      "人物"
+    ],
+    "scenario": "人物对话像念说明书，一开口就在交代信息",
+    "body": "重写这段对话，要求：\n\n1. 每句话都在回应上一句，不要各自说各自的\n2. 删掉所有\"解释设定\"的台词，信息让读者自己拼\n3. 每句话不超过 25 字，多用短句和打断\n4. 用动作替代情绪说明：不写\"他很生气\"，写\"他把杯子往桌上一放\"\n5. 允许说半句话、抢话、答非所问\n6. 至少有一处潜台词：嘴上说的是 A，心里想的是 B\n\n结构建议：\n开场用一句不相干的话切入 → 中段出现分歧 → 结尾留一句没说完的话\n\n自查：把台词逐句读出来，像不像真人在说话。",
+    "note": "对话里出现\"因为……所以……\"这种句式，基本就是说明腔。",
+    "favorite": false,
+    "copyCount": 0,
+    "createdAt": "2026-11-29T20:00:00.000Z",
+    "updatedAt": "2026-11-29T20:00:00.000Z"
+  },
+  {
+    "id": "pv2-wri-02",
+    "title": "向上汇报材料（结论先行）",
+    "category": "AI 写作",
+    "tags": [
+      "汇报",
+      "汇报材料",
+      "决策"
+    ],
+    "scenario": "要在会上汇报，需要一页纸讲清楚并拿到同意",
+    "body": "请把以下信息整理成一份汇报材料，按金字塔结构：\n\n第一层：一句话结论（我需要对方做什么决定）\n第二层：三个支撑要点（每个要点一句话 + 一个数据）\n第三层：必要的背景与风险（只写会影响决策的）\n\n格式要求：\n1. 开头 30 字内出现核心诉求（要钱 / 要人 / 要批 / 要延期）\n2. 每个要点用\"因为…所以…建议…\"的句式，不写铺垫\n3. 数据必须带口径（什么时间、什么范围、怎么算的）\n4. 风险写 2 条，每条附应对方案，不制造恐慌\n5. 结尾给三个选项：方案 A / B / 建议选哪个 + 理由\n\n禁忌：\n- 不在开头讲背景故事\n- 不用\"我们一直在努力\"这类无信息句\n- 不把问题抛给对方而不给方案\n\n我的材料：\n{粘贴}",
+    "note": "汇报的第一句话决定对方是否认真听后面的话。",
+    "favorite": false,
+    "copyCount": 0,
+    "createdAt": "2026-11-29T17:30:00.000Z",
+    "updatedAt": "2026-11-29T17:30:00.000Z"
+  },
+  {
+    "id": "pv2-mp-02",
+    "title": "支付接入与合规提醒",
+    "category": "小程序开发",
+    "tags": [
+      "支付",
+      "微信支付",
+      "合规"
+    ],
+    "scenario": "要做支付，不清楚哪些能卖、哪些要走虚拟支付",
+    "body": "请梳理小程序的支付方案，注意以下合规边界：\n\n实体商品 / 线下服务：\n- 可接入微信支付（wx.requestPayment）\n- 需要商户号、下单接口、支付回调校验、订单状态机\n\n虚拟商品（代币、解锁内容、会员订阅、打赏、虚拟礼物）：\n- 必须使用小程序虚拟支付能力\n- 不得引导用户到 App、公众号、H5、个人号、网站完成支付\n- iOS 端不得出现任何虚拟支付入口或引导文案\n- 违规可能导致支付接口、搜索、打开能力被阶梯处置\n\n代码要求：\n- 下单参数由后端签名，前端不参与签名\n- 支付回调必须验签 + 幂等处理\n- 订单状态以服务端为准，前端不自行置为已支付\n\n请输出：支付流程图、订单状态机、异常场景（重复支付、掉单、超时）处理方案。",
+    "note": "虚拟支付的坑最多，类目和支付方式在开发前就要定死。",
+    "favorite": true,
+    "copyCount": 0,
+    "createdAt": "2026-11-29T15:00:00.000Z",
+    "updatedAt": "2026-11-29T15:00:00.000Z"
+  },
+  {
+    "id": "pv2-ec-02",
+    "title": "主图角标文案（留字位）",
+    "category": "电商文案",
+    "tags": [
+      "主图",
+      "角标",
+      "卖点"
+    ],
+    "scenario": "主图上要放文字，但字要么太多要么看不清",
+    "body": "请为主图设计文案，并给出可用的版式建议：\n\n张数规划（5 张）：\n- 图 1：核心卖点 1 条（不超过 8 字）+ 场景氛围\n- 图 2：功能/材质（不超过 10 字）\n- 图 3：使用场景或人群\n- 图 4：规格/尺寸/套装内容\n- 图 5：纯白底产品图（不放任何文字）\n\n排版要求：\n- 主文案 1 条，最多 2 行\n- 字号：主文案占画面宽度的 1/4 以上，保证手机端可读\n- 文字放在留白区，不压在产品主体上\n- 一图只说一件事\n\n生成图时提示词里写明：\nclear empty area on the {位置} for text overlay, no text in the image\n\n请输出：5 张图的文案 + 每张的字数 + 建议放置位置。",
+    "note": "主图上是\"让人停下\"，不是\"让人读完\"。",
+    "favorite": false,
+    "copyCount": 0,
+    "createdAt": "2026-11-29T12:30:00.000Z",
+    "updatedAt": "2026-11-29T12:30:00.000Z"
+  },
+  {
+    "id": "pv2-eci-02",
+    "title": "平铺图（俯拍陈列）",
+    "category": "电商图片",
+    "tags": [
+      "平铺",
+      "俯拍",
+      "陈列"
+    ],
+    "scenario": "需要展示全套商品，又不想用模特",
+    "body": "生成一张俯拍平铺图（flat lay）：\n\n商品：{商品}，完整展开，形态自然不僵硬\n排布：主体居中偏上，配件分散在四周，间距均匀，有节奏感\n背景：{浅米色亚麻 / 白色石材 / 原木}，质感细腻，无杂乱纹理\n光：顶部大面积柔光，阴影轻，四个角略暗形成自然暗角\n镜头：正俯视，垂直向下，无透视变形\n构图：正方形 1:1，四周留 8% 安全边距\n\n要求：\n- 每件物品完整可见，不被遮挡\n- 材质差异要看得出来（布、木、金属、纸）\n- 颜色搭配克制，不超过三个主色\n\n不要：道具过多、投影过硬、倾斜拍摄、出现文字。",
+    "note": "平铺图好看的关键是\"间距均匀\"和\"光够柔\"。",
+    "favorite": false,
+    "copyCount": 0,
+    "createdAt": "2026-11-29T10:00:00.000Z",
+    "updatedAt": "2026-11-29T10:00:00.000Z"
+  },
+  {
+    "id": "pv2-gam-02",
+    "title": "角色技能设计",
+    "category": "游戏开发",
+    "tags": [
+      "技能",
+      "战斗",
+      "平衡"
+    ],
+    "scenario": "技能都是\"造成 X 点伤害\"，没有辨识度",
+    "body": "请为角色「{角色}」设计 4 个技能（1 普攻 + 2 主动 + 1 大招）：\n\n每个技能给出：\n- 名称（2-4 字，体现角色性格）\n- 定位（输出 / 控制 / 位移 / 增益 / 减益）\n- 机制描述（一句话说清\"做了什么\"）\n- 数值：冷却、消耗、效果量\n- 使用场景（什么时候用最合适）\n- 与其他技能的联动\n\n设计要求：\n1. 四个技能各自解决不同问题，不重复\n2. 至少一个技能有\"风险回报\"（高风险高收益）\n3. 至少一个技能能改变站位或节奏\n4. 大招要有一个可被看见的\"仪式感\"\n5. 每个技能在 8 字内能说清干什么\n\n平衡参考：\n- 单技能 DPS 不超过普攻的 3 倍\n- 控制时长不超过 2 秒（PVP）\n- 冷却与收益成正比\n\n请附：一句话角色定位 + 三个克制关系。",
+    "note": "技能设计的辨识度来自\"能改变局面\"，不是数值大小。",
+    "favorite": true,
+    "copyCount": 0,
+    "createdAt": "2026-11-29T07:30:00.000Z",
+    "updatedAt": "2026-11-29T07:30:00.000Z"
+  },
+  {
+    "id": "pv2-vid-03",
+    "title": "一镜到底（one-take）写法",
+    "category": "AI 视频",
+    "tags": [
+      "一镜到底",
+      "长镜头",
+      "运镜"
+    ],
+    "scenario": "要一个不切镜的连续镜头，从 A 场景走到 B 场景",
+    "body": "一个连续镜头，全程不切镜：\n\n起点：{人物}在{场景 A}，{动作}\n镜头运动：一个连续的运镜动词，例如「镜头持续向前推进并跟随人物」\n路径：穿过{门 / 走廊 / 窗}进入{场景 B}\n终点：停在{人物特写 / 空镜}，{收束方式}\n\n锚点（必须逐字保留，防止漂移）：\n- 人物：{完整外观描述，每次原样复制}\n- 光线：单一光源方向，随时间单调变化（白天→黄昏），不要忽明忽暗\n- 环境：A 到 B 之间有明确的衔接元素（同一盏灯、同一件物品）\n\n禁止：切镜、跳帧、人物中途换装、场景突变、镜头方向来回切换。\n\n要点：一镜到底最容易在「中段」崩，路径上的衔接物写得越具体越稳。",
+    "note": "超过 10 秒建议拆成两段生成，用动作接动作衔接。",
+    "favorite": false,
+    "copyCount": 0,
+    "createdAt": "2026-11-29T02:30:00.000Z",
+    "updatedAt": "2026-11-29T02:30:00.000Z"
+  },
+  {
+    "id": "pv2-mus-03",
+    "title": "翻唱改编：换曲风保旋律",
+    "category": "AI 音乐",
+    "tags": [
+      "翻唱",
+      "改编",
+      "remix"
+    ],
+    "scenario": "想用同一首歌的旋律，换一种完全不同的听感",
+    "body": "基于这首原曲做曲风改编，保留旋律与歌词，改变整体听感。\n\n保留：\n- 主旋律走向与歌词内容\n- 段落结构（主歌 / 副歌的位置）\n\n改变：\n- 曲风：{原曲流行} → {city pop / 国风 / 摇滚}\n- 速度：{放慢到 70 BPM / 加快到 120 BPM}\n- 配器：{换成电钢琴 + 萨克斯}\n- 人声：{换成女声气声 / 加和声}\n- 混音：{干净现代 / 复古磁带}\n\n要求：旋律骨架不变，听感焕然一新；副歌的钩子句必须完整保留。\n\n提示：先只改曲风和速度试一版，满意后再叠加配器改动。",
+    "note": "改编一次改太多维度，容易听不出原来是哪首歌。",
+    "favorite": false,
+    "copyCount": 0,
+    "createdAt": "2026-11-29T00:00:00.000Z",
+    "updatedAt": "2026-11-29T00:00:00.000Z"
+  },
+  {
+    "id": "pv2-nov-03",
+    "title": "场景描写：五感落地",
+    "category": "AI 小说",
+    "tags": [
+      "描写",
+      "场景",
+      "氛围"
+    ],
+    "scenario": "场景写得空，只有视觉，读者进不去",
+    "body": "描写这个场景，要求五感至少覆盖三种，且每种只写一个细节：\n\n视觉：一个光源 + 一个色彩（例如\"走廊尽头的安全灯把墙照成一片发黄的绿\"）\n听觉：一个持续音 + 一个突发音（\"空调的低鸣里，突然有一声金属碰撞\"）\n触觉：温度或质地（\"门把手凉得发涩\"）\n嗅觉：一个具体的气味（\"旧报纸和消毒水混在一起\"）\n味觉：可选，不强行加\n\n规则：\n1. 每个感官细节必须服务于情绪，不为写而写\n2. 不用形容词堆叠，用一个动词或一个比喻让画面立起来\n3. 场景描写不超过 150 字，超过就砍\n4. 不要写\"很美\"\"很安静\"这类结论，只写让人得出这个结论的东西\n\n自查：遮住形容词，场景是否还成立。",
+    "note": "好场景的标准不是\"美\"，是\"有信息\"和\"有情绪\"。",
+    "favorite": false,
+    "copyCount": 0,
+    "createdAt": "2026-11-28T21:30:00.000Z",
+    "updatedAt": "2026-11-28T21:30:00.000Z"
+  },
+  {
+    "id": "pv2-wri-03",
+    "title": "演讲稿（口语 + 节奏）",
+    "category": "AI 写作",
+    "tags": [
+      "演讲稿",
+      "口语",
+      "节奏"
+    ],
+    "scenario": "要在会场上讲 5-10 分钟，写出来一念就很假",
+    "body": "请写一篇 {时长} 分钟的演讲稿，主题「{主题}」，听众是 {听众}。\n\n要求：\n1. 全篇按口语写，每句不超过 25 字，念出来不绕口\n2. 开头 30 秒用一个具体场景或一个问题抓注意力，不要问候语开场\n3. 主体三个观点，每个观点配一个具体故事或数字，不用抽象论述\n4. 每 2 分钟设置一个节奏变化：提问 / 停顿 / 转折 / 短句连打\n5. 结尾落到一句可被记住的话，不超过 15 字\n\n标注方式：\n在需要停顿、加重、互动的地方用【停】【重】【问】标出。\n\n自查：\n- 通读一遍，有没有念着别扭的长句\n- 有没有\"众所周知\"\"众所周知\"这类空话\n- 删掉任何一段，是否影响理解（不影响就删）",
+    "note": "演讲稿不是文章，写的时候要出声念，念不顺就改。",
+    "favorite": false,
+    "copyCount": 0,
+    "createdAt": "2026-11-28T19:00:00.000Z",
+    "updatedAt": "2026-11-28T19:00:00.000Z"
+  },
+  {
+    "id": "pv2-mp-03",
+    "title": "订阅消息：一次说清触发时机",
+    "category": "小程序开发",
+    "tags": [
+      "订阅消息",
+      "推送",
+      "模板"
+    ],
+    "scenario": "用户收不到提醒，或者申请模板总被拒",
+    "body": "请设计订阅消息方案：\n\n1. 模板选择\n   - 选与服务直接相关的模板（订单状态、预约提醒、到期提醒）\n   - 不选泛营销类模板（活动推荐、优惠通知）\n\n2. 授权时机\n   - 在用户主动完成某个动作后申请（下单成功、预约提交）\n   - 一次申请不超过 3 个模板，且必须与当前动作相关\n   - 说明文案写清\"什么时候会收到什么消息\"\n\n3. 触发场景表\n   场景 | 触发条件 | 模板 | 字段 | 发送时间\n\n4. 失败处理\n   - 用户拒收：在页面内提供站内提醒替代\n   - 发送失败：记录原因，不重复骚扰\n   - 一次性订阅：每次都需要用户重新授权，注意引导\n\n请输出完整场景表 + 授权引导文案。",
+    "note": "一次订阅只能发一条，别把它当长期推送通道用。",
+    "favorite": false,
+    "copyCount": 0,
+    "createdAt": "2026-11-28T16:30:00.000Z",
+    "updatedAt": "2026-11-28T16:30:00.000Z"
+  },
+  {
+    "id": "pv2-ec-03",
+    "title": "短视频带货脚本（30 秒）",
+    "category": "电商文案",
+    "tags": [
+      "带货",
+      "脚本",
+      "短视频"
+    ],
+    "scenario": "做带货视频，讲了 30 秒没人下单",
+    "body": "请写一个 30 秒带货脚本，产品「{产品}」，目标人群「{人群}」。\n\n时间轴：\n0-3s 钩子：说一个对方的痛，或展示结果反差（不介绍产品）\n3-8s 场景：产品在真实使用中被拿起，配合一句\"我之前也是这样\"\n8-18s 演示：一个可被看见的效果，边做边说，说人话\n18-25s 对比：用前 vs 用后，或与常见方案的差别\n25-30s 行动：价格 + 一句明确的下一步\n\n写作要求：\n- 全篇口语，一句不超过 15 字\n- 不说参数，只说\"能带来什么\"\n- 痛点必须是目标人群真实说过的原话\n- 价格出现时给一个参照（\"一杯奶茶钱\"）\n- 结尾只给一个动作，不要三个选项\n\n请标注：每句对应的画面（镜头、动作、字幕）。",
+    "note": "带货视频的第一个 3 秒不卖货，只负责让人不划走。",
+    "favorite": false,
+    "copyCount": 0,
+    "createdAt": "2026-11-28T14:00:00.000Z",
+    "updatedAt": "2026-11-28T14:00:00.000Z"
+  },
+  {
+    "id": "pv2-eci-03",
+    "title": "材质细节特写",
+    "category": "电商图片",
+    "tags": [
+      "细节",
+      "材质",
+      "特写"
+    ],
+    "scenario": "用户担心质量，需要让人看到工艺",
+    "body": "生成一张材质细节特写：\n\n对象：{商品局部}，例如面料纹理、缝线、木纹、金属拉丝、茶叶条索\n镜头：微距，极近距离，浅景深，焦点落在最关键的一处\n光：侧光掠过表面，让纹理产生明暗层次；必要时加一点点逆光勾边\n背景：虚化，与主体形成对比色\n比例：1:1 或 4:3\n\n要求：\n- 纹理清晰可辨，能看出工艺水平\n- 有真实瑕疵感（不完美的细节更可信）\n- 色彩接近实物，不偏色\n\n不要：过度锐化、塑料质感、加装饰性光斑、出现文字水印。\n\n提示：局部特写最适合做详情页第 2-3 屏，用来承接主图之后的\"为什么值得买\"。",
+    "note": "",
+    "favorite": false,
+    "copyCount": 0,
+    "createdAt": "2026-11-28T11:30:00.000Z",
+    "updatedAt": "2026-11-28T11:30:00.000Z"
+  },
+  {
+    "id": "pv2-gam-03",
+    "title": "UI 布局与信息层级",
+    "category": "游戏开发",
+    "tags": [
+      "UI",
+      "布局",
+      "信息"
+    ],
+    "scenario": "界面信息太多，玩家看不到重点",
+    "body": "请为「{界面}」设计布局，说明每个区域放什么、为什么：\n\n信息优先级（从高到低）：\n1. 玩家此刻必须知道的（血量、倒计时、当前目标）\n2. 玩家下一步要点的（主按钮）\n3. 决策参考（资源、技能冷却）\n4. 次要信息（等级、货币、设置）\n\n布局原则：\n- 主操作区放在拇指可达区域（移动端右下或中下）\n- 关键状态放视野边缘但不遮挡战斗区\n- 同屏主按钮不超过 1 个，次按钮不超过 3 个\n- 信息分三级：常驻 / 折叠 / 弹窗\n\n视觉规范：\n- 字号三阶，最小不低于 24px（移动端）\n- 颜色：状态色（红黄绿）语义固定，不用作品牌色\n- 动效服务于状态变化，不做无意义动画\n\n请输出：区域划分图（文字描述）+ 每个区域的信息清单 + 三种状态（默认/警报/禁用）的表现。",
+    "note": "战斗界面的信息设计原则：永远不遮挡玩家要看的地方。",
+    "favorite": false,
+    "copyCount": 0,
+    "createdAt": "2026-11-28T09:00:00.000Z",
+    "updatedAt": "2026-11-28T09:00:00.000Z"
+  },
+  {
+    "id": "pv2-vid-04",
+    "title": "多镜头连贯：同一角色跨镜不崩",
+    "category": "AI 视频",
+    "tags": [
+      "连贯",
+      "角色",
+      "一致性"
+    ],
+    "scenario": "短剧、故事片，同一人物出现在多个镜头里",
+    "body": "第一步：先做角色设定图（正面特写 + 三视图），作为所有镜头的参考图。\n\n第二步：每个镜头提示词开头固定一段「角色锚点」，逐字复制不改：\n{姓名}，{年龄}，{脸型}，{发型}，{服装}，{身高体型}\n\n第三步：再写这一镜独有的内容：\n- 景别与机位\n- 动作（一个主要动作）\n- 场景与光线\n- 运镜\n\n第四步：统一约束（每镜都带）：\nsame face structure as reference, consistent hairstyle and outfit, identical lighting direction, no face morphing\n\n失败排查：\n- 脸变了 → 参考图权重不足，换更清晰的正脸图\n- 衣服变了 → 服装描述被省略，补回锚点段\n- 光位不一致 → 每镜的光线方向写死，不要留给模型自由发挥",
+    "note": "一致性靠「锚点原文复制」，不是靠模型记住。",
+    "favorite": true,
+    "copyCount": 0,
+    "createdAt": "2026-11-28T04:00:00.000Z",
+    "updatedAt": "2026-11-28T04:00:00.000Z"
+  },
+  {
+    "id": "pv2-mus-04",
+    "title": "说唱 Flow 控制",
+    "category": "AI 音乐",
+    "tags": [
+      "说唱",
+      "flow",
+      "节奏"
+    ],
+    "scenario": "生成说唱段落，控制咬字密度和押韵",
+    "body": "写一段 16 小节说唱：\n\n主题：{主题}\n情绪：{克制叙述 / 强硬 / 自嘲}\nFlow：{平稳叙述型 / 密集押韵型 / 慢速重音型}\nBPM：{85 / 95 / 110}\nBeat：{boom bap / trap / 808 + 钢琴}\n\n歌词要求：\n- 每句 8-12 字，句尾押韵，两到三句换一次韵\n- 多用具体名词和动作，少用形容词\n- 副歌（hook）重复一句，不超过 10 字\n- 避免书面语，用口语节奏写\n\n标注方式：\n[Verse] 8 句\n[Hook] 2 句重复\n[Verse] 8 句\n[Outro] 1 句\n\n要点：说唱的咬字密度由字数决定，先定每句字数再写内容。",
+    "note": "中文说唱押韵用「同韵母 + 不同声调」最自然，强行同音会像顺口溜。",
+    "favorite": false,
+    "copyCount": 0,
+    "createdAt": "2026-11-28T01:30:00.000Z",
+    "updatedAt": "2026-11-28T01:30:00.000Z"
+  },
+  {
+    "id": "pv2-nov-04",
+    "title": "爽点设计：打脸与逆袭",
+    "category": "AI 小说",
+    "tags": [
+      "爽点",
+      "打脸",
+      "节奏"
+    ],
+    "scenario": "读者说\"不爽\"，章节平淡没有情绪起伏",
+    "body": "设计一个完整的爽点段落，按四拍写：\n\n拍 1 铺垫压抑（30% 篇幅）\n- 对手明确轻视、公开贬低、当众设局\n- 主角处于弱势，且这个弱势是读者能共情的（能力被质疑、身份被看低）\n- 关键：让读者憋一口气\n\n拍 2 反击（40%）\n- 主角用已有的能力或信息反击，不做无准备的爆发\n- 反击要\"精准打脸\"：打对方最在乎的那一点\n- 围观者反应要写，爽感一半来自他人的反应\n\n拍 3 升级危机（20%）\n- 打脸成功后立刻引出更大的对手或规则\n- 让爽感不至于提前结束\n\n拍 4 悬念（10%）\n- 章末抛一个新问题\n\n要点：\n- 每章至少一个小爽点，每 3-5 章一个大爽点\n- 爽点之间要有压抑，全程爽会腻\n- 打脸的对象必须在前文被明确立起来过",
+    "note": "AI 写爽点最大的问题是节奏太均匀，必须显式标注\"这里要快、这里要慢\"。",
+    "favorite": true,
+    "copyCount": 0,
+    "createdAt": "2026-11-27T23:00:00.000Z",
+    "updatedAt": "2026-11-27T23:00:00.000Z"
+  },
+  {
+    "id": "pv2-wri-04",
+    "title": "简历优化（成果量化）",
+    "category": "AI 写作",
+    "tags": [
+      "简历",
+      "求职",
+      "量化"
+    ],
+    "scenario": "简历写成了岗位职责列表，投出去没回应",
+    "body": "请优化我的简历，目标是 {岗位}。\n\n改写规则：\n1. 每条经历用「动词 + 做了什么 + 带来什么结果（带数字）」的结构\n2. 删掉所有职责描述，只留成果\n3. 每个岗位 3-4 条，最重要的放第一条\n4. 数字必须真实，没有精确数字就用区间或相对值（如\"效率提升约 30%\"）\n5. 技能栏只写与目标岗位相关的，其余删除\n\n格式：\n- 一页以内\n- 时间倒序\n- 每条不超过两行\n- 不用\"精通\"\"熟练掌握\"，用具体场景证明（如\"独立完成 X 类项目 12 个\"）\n\n投递适配：\n针对这个 JD 的关键词，把我已有的对应经历提到前面，不编造没有的经验。\n\n我的简历：\n{粘贴}",
+    "note": "HR 平均看简历 8 秒，前 3 行决定是否继续。",
+    "favorite": false,
+    "copyCount": 0,
+    "createdAt": "2026-11-27T20:30:00.000Z",
+    "updatedAt": "2026-11-27T20:30:00.000Z"
+  },
+  {
+    "id": "pv2-mp-04",
+    "title": "云开发数据模型设计",
+    "category": "小程序开发",
+    "tags": [
+      "云开发",
+      "数据库",
+      "建模"
+    ],
+    "scenario": "用云开发做小程序，数据表越建越乱",
+    "body": "请为「{业务}」小程序设计云数据库集合结构：\n\n对每个集合给出：\n- 集合名（小写，下划线分隔）\n- 字段名 / 类型 / 是否必填 / 默认值 / 说明\n- 索引设计（哪些字段建索引、为什么）\n- 权限设置（仅创建者可读写 / 所有人可读 / 仅管理端）\n\n设计原则：\n1. 一个集合只存一类实体，不做宽表\n2. 关联关系用 id 引用，不嵌套大对象\n3. 列表展示需要的字段与详情字段分开存（避免一次读全量）\n4. 时间字段统一用服务端时间戳\n5. 状态字段用数字枚举，不用中文\n\n请额外输出：\n- 三个高频查询的写法（含索引命中说明）\n- 数据量增长后的分表或归档策略",
+    "note": "云开发权限一旦设成\"所有人可写\"，数据被改是迟早的事。",
+    "favorite": false,
+    "copyCount": 0,
+    "createdAt": "2026-11-27T18:00:00.000Z",
+    "updatedAt": "2026-11-27T18:00:00.000Z"
+  },
+  {
+    "id": "pv2-ec-04",
+    "title": "直播开场 5 分钟留人话术",
+    "category": "电商文案",
+    "tags": [
+      "直播",
+      "开场",
+      "留人"
+    ],
+    "scenario": "开播人少，讲了五分钟还是没人停",
+    "body": "请写直播开场 5 分钟话术，品类「{品类}」。\n\n开场核心是留人，不是卖货。按分钟排：\n\n第 1 分钟（拉新停留）\n- 一句话说清今天播什么、有什么好处\n- 立刻抛福利动作（\"先别走，等下有个只在这个直播间的东西\"）\n\n第 2-3 分钟（讲干货）\n- 讲一个与品类相关的实用知识，让停留有价值\n- 不卖货，只建立专业感\n\n第 4 分钟（互动筛人）\n- 提问确认人群（\"有没有跟我一样…的，扣个 1\"）\n- 用回答筛出目标用户\n\n第 5 分钟（植入产品）\n- 把产品放进刚才讲的问题里\n- 第一次报价，但先不催单\n\n钩子类型（选一个作为开场）：\n福利型 / 反常识型 / 点名互动型 / 身份共情型\n\n要求：\n- 口语短句，每句 15 字内\n- 不写\"全网最低\"，改说\"这个价格只在这一波\"\n- 标注哪里停顿、哪里提问",
+    "note": "开场前 5 分钟决定推流，讲产品太早等于劝退。",
+    "favorite": true,
+    "copyCount": 0,
+    "createdAt": "2026-11-27T15:30:00.000Z",
+    "updatedAt": "2026-11-27T15:30:00.000Z"
+  },
+  {
+    "id": "pv2-eci-04",
+    "title": "使用前后对比图",
+    "category": "电商图片",
+    "tags": [
+      "对比",
+      "效果",
+      "证明"
+    ],
+    "scenario": "要证明产品有效果，但怕做得太假",
+    "body": "生成一张左右对比图（before / after）：\n\n画面结构：同一构图、同一机位、同一光线，左\"使用前\"右\"使用后\"\n差异点：{具体变化}，只表现一个变化，不叠加多个效果\n真实感要求：\n- 光线与色温两侧完全一致\n- 背景、角度、距离不变\n- 变化幅度克制，不做戏剧化处理\n- 保留真实质感，不磨皮到失真\n\n后期加字位：两侧顶部各有留白区域，用于标注\"使用前 / 使用后\"\n\n注意：\n- 涉及功效的对比图需与实际效果相符，不得夸大\n- 不使用\"根治\"\"彻底\"\"永久\"等表述\n- 化妆品、食品、保健类要格外谨慎，按类目规则执行\n\n提示：对比图的信任度来自\"其他条件都不变，只有一个变量\"。",
+    "note": "对比图最容易翻车的是光线变了，读者一眼看出不是同一场景。",
+    "favorite": true,
+    "copyCount": 0,
+    "createdAt": "2026-11-27T13:00:00.000Z",
+    "updatedAt": "2026-11-27T13:00:00.000Z"
+  },
+  {
+    "id": "pv2-gam-04",
+    "title": "音效与音乐清单",
+    "category": "游戏开发",
+    "tags": [
+      "音效",
+      "音频",
+      "氛围"
+    ],
+    "scenario": "游戏没声音，或者音效乱堆",
+    "body": "请为「{游戏}」列出音频清单：\n\n一、音乐（BGM）\n场景 | 情绪 | 时长 | 循环方式 | 触发条件\n（例：主城 / 舒缓 / 90 秒 / 无缝循环 / 进入主城）\n\n二、音效（SFX）按优先级\nP0（必须有）：点击、主操作、成功、失败、奖励获得\nP1（重要）：技能释放、受击、敌人出现、升级\nP2（氛围）：脚步、环境音、UI 悬停\n\n三、音频规则\n- 同一音效 0.1 秒内不重复播放\n- 关键反馈音优先于氛围音\n- 战斗音乐与探索音乐淡入淡出过渡 0.5 秒\n- 提供音量分组设置（音乐 / 音效 / 环境）\n\n四、生成提示（AI 音频）\nBGM 用 instrumental, no vocals，按情绪与 BPM 描述\n短音效用 \"short SFX, 0.5s, punchy\" 这类描述\n\n请输出完整表格 + 每个音效的使用场景。",
+    "note": "音效优先做 P0 五个，其他都可以后补，缺 P0 手感会很差。",
+    "favorite": false,
+    "copyCount": 0,
+    "createdAt": "2026-11-27T10:30:00.000Z",
+    "updatedAt": "2026-11-27T10:30:00.000Z"
+  },
+  {
+    "id": "pv2-img-05",
+    "title": "换背景保主体（商品 / 人像通用）",
+    "category": "AI 图像",
+    "tags": [
+      "换背景",
+      "图生图",
+      "编辑"
+    ],
+    "scenario": "主体已经拍好了，只想换环境，不能改动主体本身",
+    "body": "编辑指令五段式：操作 + 对象 + 目标效果 + 保留要求 + 禁止项\n\n示例：\n把背景替换为明亮的现代办公室，左侧有大窗、柔和日光。\n严格保留人物的面部、发型、表情、姿态和服装完全不变。\n不要改变脸型、不要加人物、不要美化皮肤、不要改衣服颜色。\n\n要点：\n1. 只描述「掩码区域内要变成什么」，不要重新描述主体，否则模型会重画。\n2. 保留要求写具体到部位，不要只写「保持不变」。\n3. 新背景的光线方向要与人物的原光位一致，否则会出现贴图感。",
+    "note": "换背景后常见问题是边缘发亮，可用局部重绘在交界处补一遍。",
+    "favorite": true,
+    "copyCount": 0,
+    "createdAt": "2026-11-27T08:00:00.000Z",
+    "updatedAt": "2026-11-27T08:00:00.000Z"
+  },
+  {
+    "id": "pv2-vid-05",
+    "title": "视频延长 / 续写镜头",
+    "category": "AI 视频",
+    "tags": [
+      "延长",
+      "续写",
+      "连续"
+    ],
+    "scenario": "已有 5 秒不错的素材，想延长到 10-15 秒",
+    "body": "以原视频结尾为起点，继续生成后续 5 秒：\n\n衔接要求：\n- 从原片最后一帧的姿态、位置、光线无缝接续\n- 人物服装、发型、场景不变\n- 镜头运动方向与速度延续，不突然反向\n\n新增内容：\n动作：{例如 人物继续向前走两步，停在窗前}\n镜头：{延续缓慢推进 / 改为固定}\n光线：保持原片色温与光位\n\n结束状态：{例如 停在人物侧脸特写，留 0.5 秒静止}\n\n禁止：画面重置、人物重新入画、色调跳变、动作回退。\n\n提示：续写前先确认原片最后一帧的构图，新内容要「接着这一帧往下走」。",
+    "note": "多段延长会累积漂移，通常 2-3 段后就该换新素材。",
+    "favorite": false,
+    "copyCount": 0,
+    "createdAt": "2026-11-27T05:30:00.000Z",
+    "updatedAt": "2026-11-27T05:30:00.000Z"
+  },
+  {
+    "id": "pv2-mus-05",
+    "title": "副歌爆发：情绪曲线设计",
+    "category": "AI 音乐",
+    "tags": [
+      "副歌",
+      "情绪",
+      "结构"
+    ],
+    "scenario": "歌听着平，副歌没有记忆点",
+    "body": "设计一首歌的情绪曲线，明确每一段的能量值（1-10）：\n\nIntro：能量 3，氛围铺垫，配器最少\nVerse 1：能量 4，叙事，节奏稳定\nPre-Chorus：能量 6，逐步加速，和声进入\nChorus：能量 9，全配器，旋律最高点\nVerse 2：能量 5，略微回落，加入新元素\nChorus：能量 9，重复但加一层和声\nBridge：能量 4，突然减薄，只留人声\nFinal Chorus：能量 10，升半音，和声铺满\nOutro：能量 2，渐弱收尾\n\n要求：\n- 副歌与主歌的音高差至少三度\n- 副歌第一句必须是钩子句，短、好记、能重复\n- 每次副歌都比上一次多一层元素，不要原样重复\n\n提示：把能量值写进提示词，模型对「强弱变化」的响应比抽象形容词好。",
+    "note": "歌平的常见原因是每段配器一样厚，副歌没有\"变厚\"的动作。",
+    "favorite": false,
+    "copyCount": 0,
+    "createdAt": "2026-11-27T03:00:00.000Z",
+    "updatedAt": "2026-11-27T03:00:00.000Z"
+  },
+  {
+    "id": "pv2-nov-05",
+    "title": "反转设计：认知重构",
+    "category": "AI 小说",
+    "tags": [
+      "反转",
+      "悬疑",
+      "结构"
+    ],
+    "scenario": "想要一个让人\"回头再看一遍\"的反转",
+    "body": "设计一个反转，要求回看时所有细节都成立。\n\n三层结构：\n1. 表层（读者以为的）：交代一个合理解释 A\n2. 线索层：埋 3 个细节，每个单独看都指向 A，组合起来指向 B\n3. 真相层：揭示解释 B，并让 A 的每个细节获得新含义\n\n写作要求：\n- 线索必须在前文出现过，不能事后补\n- 反转前后的因果链都要完整闭合\n- 反转后人物动机要更合理，而不是更离奇\n- 不要在反转处堆解释，用一个动作或一句话点破\n\n自查清单：\n□ 反转后重读前文，有没有解释不通的地方\n□ 线索是否过于明显（读者提前猜到）\n□ 线索是否过于隐蔽（读者觉得被骗）\n\n提示：好的反转是\"原来如此\"，不是\"怎么会这样\"。",
+    "note": "",
+    "favorite": false,
+    "copyCount": 0,
+    "createdAt": "2026-11-27T00:30:00.000Z",
+    "updatedAt": "2026-11-27T00:30:00.000Z"
+  },
+  {
+    "id": "pv2-wri-05",
+    "title": "通知 / 公告（一次说清）",
+    "category": "AI 写作",
+    "tags": [
+      "通知",
+      "公告",
+      "公文"
+    ],
+    "scenario": "发通知总要来回追问\"到底什么时候、找谁\"",
+    "body": "请写一份通知，确保读者看完不需要再问任何问题。\n\n必含五要素（缺一不可）：\n1. 做什么（一句话说清事项）\n2. 谁需要做（明确到范围，不用\"相关人员\"）\n3. 什么时候（截止时间精确到日，必要时到小时）\n4. 怎么做（步骤，超过三步就分条）\n5. 找谁（联系人 + 联系方式 + 可咨询时段）\n\n格式：\n- 标题：关于{事项}的通知\n- 正文：分条列点，每条一段\n- 结尾：一句执行要求 + 落款与日期\n\n禁忌：\n- \"尽快\"\"及时\"\"另行通知\"\n- 大段背景说明放在最前面\n- 附件不带说明\n\n事项：\n{粘贴}",
+    "note": "判断通知写得好不好：发出去后有没有人私聊问你细节。",
+    "favorite": false,
+    "copyCount": 0,
+    "createdAt": "2026-11-26T22:00:00.000Z",
+    "updatedAt": "2026-11-26T22:00:00.000Z"
+  },
+  {
+    "id": "pv2-mp-05",
+    "title": "列表分页与性能优化",
+    "category": "小程序开发",
+    "tags": [
+      "性能",
+      "分页",
+      "列表"
+    ],
+    "scenario": "列表滑动卡顿、加载慢、白屏",
+    "body": "请检查并优化这个列表页的性能：\n\n加载层：\n- 首屏只加载 10-20 条，触底再加载下一页\n- 分页用游标（上次最后一条的 id 或时间），不用 offset\n- 有缓存时先渲染缓存，再静默请求更新\n\n渲染层：\n- 图片统一走 CDN + 按尺寸裁剪，使用懒加载\n- 长列表超过 50 条时考虑分页容器或虚拟列表\n- setData 只更新变化的字段，不整对象替换\n- 避免在滚动事件里频繁 setData\n\n交互层：\n- 骨架屏替代空白加载\n- 加载中、空状态、失败重试三种状态都要有\n- 下拉刷新与触底加载不能互相触发\n\n请输出：优化前后的关键代码差异 + 需要监控的指标（首屏时间、滑动帧率、接口耗时）。",
+    "note": "小程序卡顿八成是 setData 传了整页数据。",
+    "favorite": false,
+    "copyCount": 0,
+    "createdAt": "2026-11-26T19:30:00.000Z",
+    "updatedAt": "2026-11-26T19:30:00.000Z"
+  },
+  {
+    "id": "pv2-ec-05",
+    "title": "逼单话术（三招组合）",
+    "category": "电商文案",
+    "tags": [
+      "直播",
+      "逼单",
+      "转化"
+    ],
+    "scenario": "直播间人不走但不下单，缺临门一脚",
+    "body": "请写三段逼单话术，每段对应一种紧迫感来源：\n\n1. 限时\n   \"这个价只到 {时间}，过了我改回来。\"\n   要点：给具体时间点，且事后真的改回去\n\n2. 限量\n   \"这批只有 {数量} 份，卖完这批就没有了。\"\n   要点：数量必须真实，不能每场都说\"最后 10 单\"\n\n3. 即时赠予\n   \"现在拍的，我额外给你加 {赠品}，就这一会儿。\"\n   要点：赠品与产品相关，且确实只有当下有\n\n组合顺序：\n先讲价值 → 再给紧迫感 → 最后给明确动作指令\n\n话术要求：\n- 每段不超过 40 字\n- 不用\"绝对\"\"最便宜\"\"保证全网最低\"\n- 不制造虚假稀缺（库存、名额必须是真的）\n- 每个逼单后给 3-5 秒空白，让用户操作\n\n请标注：哪句说，哪个时间点说，说完画面做什么。",
+    "note": "逼单靠的是\"这个理由成立\"，而不是\"喊得大声\"。",
+    "favorite": false,
+    "copyCount": 0,
+    "createdAt": "2026-11-26T17:00:00.000Z",
+    "updatedAt": "2026-11-26T17:00:00.000Z"
+  },
+  {
+    "id": "pv2-eci-05",
+    "title": "礼盒与包装图",
+    "category": "电商图片",
+    "tags": [
+      "礼盒",
+      "包装",
+      "礼品"
+    ],
+    "scenario": "节日礼盒、伴手礼，需要显质感",
+    "body": "生成一张礼盒产品图：\n\n产品：{礼盒}，{尺寸}，{主色}，{材质}（哑光纸 / 烫金 / 布纹）\n形态：{闭合正放 / 半开展示内容物 / 完全展开}\n配件：丝带、卡片、手提袋（选 1-2 件，不要都放）\n场景：{浅色台面 + 干燥花枝 / 纯色背景 + 柔和投影}\n光：侧上方柔光，让烫金或纹理有反光层次\n镜头：45 度俯拍，能同时看到正面与顶部\n比例：1:1 或 4:3\n\n要求：\n- 盒型结构清晰，透视正确\n- 材质高级感（哑光不反光、烫金有金属光泽）\n- 留白充足，适合做节日主视觉\n\n不要：塞满道具、颜色超过三种、出现品牌 logo（后期加）。",
+    "note": "礼盒图靠\"材质对比\"取胜，哑光打底 + 一处金属反光最有效。",
+    "favorite": false,
+    "copyCount": 0,
+    "createdAt": "2026-11-26T14:30:00.000Z",
+    "updatedAt": "2026-11-26T14:30:00.000Z"
+  },
+  {
+    "id": "pv2-gam-05",
+    "title": "数值成长曲线（XP 公式）",
+    "category": "游戏开发",
+    "tags": [
+      "数值",
+      "成长",
+      "曲线"
+    ],
+    "scenario": "升级太快或太慢，玩家前期爽后期疲",
+    "body": "请设计等级成长曲线：\n\n基础公式：\nxp_required(level) = base * level^exponent\n\n指数选择即表达：\n- 1.0 线性：可预测、稳定，容易腻\n- 1.5 温和：RPG 常用起点，成长感清晰\n- 2.0 标准：MMO 常见，中后期需要投入\n- 2.5 硬核：长期目标，适合核心向\n- 指数型：放置类核心，需严格控制 ratio\n- 对数型：递减收益，用于软上限\n- S 曲线（logistic）：慢起 - 中快 - 平台，适合长线\n- 阶梯型：清晰的\"时代感\"，但过渡突兀\n\n设计要求：\n- 前 10 级 15 分钟内完成（首日体验）\n- 每级所需经验增幅控制在 1.1-1.3 倍\n- 玩家感知的是\"相邻等级差值\"，不是累计总量\n- 关键节点（10/30/50 级）设计里程碑奖励\n\n请输出：\n1. 前 50 级的经验表\n2. 一条曲线图说明\n3. 三个需要警惕的断点（玩家会在这里流失）",
+    "note": "曲线选择本身就是设计语言，先想清楚\"要多快让玩家感到变强\"。",
+    "favorite": true,
+    "copyCount": 0,
+    "createdAt": "2026-11-26T12:00:00.000Z",
+    "updatedAt": "2026-11-26T12:00:00.000Z"
+  },
+  {
+    "id": "pv2-vid-06",
+    "title": "竖屏短剧开场 3 秒",
+    "category": "AI 视频",
+    "tags": [
+      "短剧",
+      "开场",
+      "竖屏"
+    ],
+    "scenario": "短剧、剧情号，前 3 秒决定完播率",
+    "body": "设计一个 3 秒竖屏开场镜头，要求第一眼就有信息量和情绪：\n\n可选钩子类型（选一个）：\n1. 冲突前置：两个人正在争执，镜头从第三人视角切入\n2. 异常画面：不合常理的场景（雨中出现一把干伞）\n3. 结果先行：先给结局画面，再倒回原因\n4. 强特写：面部或手部极特写，眼神直视镜头\n\n本片选择：{类型}\n主体：{人物}，{表情与动作}\n场景：{地点}，{时间}，{光线}\n镜头：{手持近景 / 突然推近}，轻微晃动增加临场感\n比例：9:16，人物居中偏上，下方留字幕位\n\n要求：3 秒内只给一个信息，不铺垫、不交代背景。",
+    "note": "竖屏开场别用大远景，手机屏幕上什么都看不清。",
+    "favorite": false,
+    "copyCount": 0,
+    "createdAt": "2026-11-26T07:00:00.000Z",
+    "updatedAt": "2026-11-26T07:00:00.000Z"
+  },
+  {
+    "id": "pv2-mus-06",
+    "title": "歌词押韵与字数控制",
+    "category": "AI 音乐",
+    "tags": [
+      "歌词",
+      "押韵",
+      "字数"
+    ],
+    "scenario": "AI 写的歌词念起来别扭、唱着不顺",
+    "body": "请按以下规则写歌词，确保可唱：\n\n字数：每句 8-12 字，副歌可缩到 6-9 字\n押韵：偶数句押韵，韵母相同、声调可不同；一段内不换韵\n断句：每句最多一个逗号停顿，方便换气\n重音：每句的最后一个字落在实词上，不要以「的」「了」结尾\n口语：不用生僻词和四字成语堆砌\n\n主题：{主题}\n情绪：{情绪}\n结构：[Verse] 4 句 / [Chorus] 4 句 / [Verse] 4 句 / [Chorus] 4 句\n\n写完后自查：\n1. 逐句朗读，是否有绕口的地方\n2. 副歌四句是否结构相近\n3. 有没有为了押韵而语义不通的句子，有就改掉",
+    "note": "AI 最容易为了押韵牺牲语义，写完必须逐句念一遍。",
+    "favorite": false,
+    "copyCount": 0,
+    "createdAt": "2026-11-26T04:30:00.000Z",
+    "updatedAt": "2026-11-26T04:30:00.000Z"
+  },
+  {
+    "id": "pv2-nov-06",
+    "title": "章末钩子：四种收尾方式",
+    "category": "AI 小说",
+    "tags": [
+      "钩子",
+      "章末",
+      "留存"
+    ],
+    "scenario": "章节结尾平，读者看完不想点下一章",
+    "body": "为这一章设计章末钩子，从四种里选一种：\n\n1. 悬念式：抛出未解的问题\n   \"门开了，站在外面的那个人，他认识。\"\n2. 反转式：推翻本章的一个认知\n   \"她终于明白，那封信从来不是写给她的。\"\n3. 情绪炸弹式：给一个强烈情绪落点\n   \"他笑着说没关系，然后把手机屏幕按灭了。\"\n4. 信息投放式：给一条改变局势的新信息\n   \"名单最后一行，写着他自己的名字。\"\n\n写法要求：\n- 钩子放在最后 1-2 句，前面不要提前泄压\n- 一句话完成，不展开解释\n- 每 3-4 章换一种类型，避免读者形成预期\n\n自查：读完最后一句，读者会不会产生\"然后呢\"的冲动。",
+    "note": "章末钩子最忌\"总结式收尾\"，那等于告诉读者可以睡了。",
+    "favorite": false,
+    "copyCount": 0,
+    "createdAt": "2026-11-26T02:00:00.000Z",
+    "updatedAt": "2026-11-26T02:00:00.000Z"
+  },
+  {
+    "id": "pv2-wri-06",
+    "title": "课程 / 培训大纲",
+    "category": "AI 写作",
+    "tags": [
+      "课程",
+      "大纲",
+      "培训"
+    ],
+    "scenario": "要做一场培训，不知道怎么排内容顺序",
+    "body": "请设计一个「{主题}」的培训大纲，总时长 {X} 小时，学员是 {人群}，他们的基础是 {水平}。\n\n结构：\n1. 学习目标（3 条，用\"能够 + 可观察的行为\"表述）\n2. 内容模块（3-5 个，每个标注时长）\n   - 模块名\n   - 核心知识点（不超过 3 个）\n   - 配套练习或案例\n   - 学员产出物\n3. 时间分配表\n4. 考核方式（怎么判断学会了）\n5. 课后延伸（一份材料 + 一个练习）\n\n设计原则：\n- 每 25 分钟有一次互动或练习\n- 先给场景再给方法，不要先讲定义\n- 至少一个\"学员自己动手\"的环节\n- 内容量按\"学员能记住 3 个点\"来砍，不按\"我想讲多少\"来排",
+    "note": "培训效果取决于练习设计，不取决于讲得多全。",
+    "favorite": false,
+    "copyCount": 0,
+    "createdAt": "2026-11-25T23:30:00.000Z",
+    "updatedAt": "2026-11-25T23:30:00.000Z"
+  },
+  {
+    "id": "pv2-mp-06",
+    "title": "审核驳回自查清单",
+    "category": "小程序开发",
+    "tags": [
+      "审核",
+      "合规",
+      "上线"
+    ],
+    "scenario": "提交审核总被驳回，不知道哪里不对",
+    "body": "请按以下清单逐项自查，输出\"符合 / 不符合 / 待确认\"：\n\n主体与信息：\n□ 名称、简介不含\"国家级\"\"最高级\"\"第一\"等广告法禁用词\n□ 名称不使用通用归纳词（如\"商城\"\"工具\"）单独命名\n□ 简介写清具体功能点，不写模糊描述\n□ 服务类目与实际功能一致\n\n功能完整性：\n□ 提交审核的版本功能完整，无空白页、无\"敬请期待\"\n□ 所有按钮可点击且有响应\n□ 无未完成的占位内容\n\n支付与虚拟商品：\n□ 虚拟商品未引导至 App / 公众号 / H5 / 个人号\n□ iOS 端无虚拟支付入口与引导\n\n内容与权限：\n□ 无未授权的用户信息收集\n□ 有用户生成内容的，具备审核与举报机制\n□ 涉及位置、相机的权限在需要时才申请，并说明用途\n\n其他：\n□ 测试账号可用，且权限完整\n□ 隐私协议可访问\n□ 无外链跳转违规内容",
+    "note": "驳回最常见的三个原因：功能不完整、类目不符、虚拟支付引导。",
+    "favorite": true,
+    "copyCount": 0,
+    "createdAt": "2026-11-25T21:00:00.000Z",
+    "updatedAt": "2026-11-25T21:00:00.000Z"
+  },
+  {
+    "id": "pv2-ec-06",
+    "title": "评价回复（差评与好评都覆盖）",
+    "category": "电商文案",
+    "tags": [
+      "评价",
+      "客服",
+      "口碑"
+    ],
+    "scenario": "评价区回复要么模板化，要么越解释越糟",
+    "body": "请针对以下评价写回复，分三类：\n\n1. 好评（带图）\n   - 感谢要具体，提到对方说的那个点\n   - 不复制粘贴\"感谢亲的支持\"\n   - 可加一句使用小提示，增加价值\n\n2. 中评（有疑虑）\n   - 先确认对方的具体问题\n   - 给一个可执行的解决方式\n   - 不辩解，不甩锅物流或天气\n\n3. 差评（情绪激烈）\n   - 第一句先接住情绪，不接住就全输\n   - 第二句给具体处理方案和时间\n   - 第三句留联系入口\n   - 全程不出现\"但是\"\"其实\"\n\n通用禁忌：\n- 不追问\"您是不是用错了\"\n- 不用感叹号堆情绪\n- 不在公开回复里争论对错\n\n原评价：\n{粘贴}",
+    "note": "差评回复是写给\"下一个潜在买家\"看的，不是写给差评的人看的。",
+    "favorite": false,
+    "copyCount": 0,
+    "createdAt": "2026-11-25T18:30:00.000Z",
+    "updatedAt": "2026-11-25T18:30:00.000Z"
+  },
+  {
+    "id": "pv2-eci-06",
+    "title": "赠品 / 套装组合图",
+    "category": "电商图片",
+    "tags": [
+      "套装",
+      "赠品",
+      "组合"
+    ],
+    "scenario": "要让人一眼看出\"买了能得到这么多\"",
+    "body": "生成一张套装组合图：\n\n主商品：{主体}，居中，占画面 40-50%，最大最醒目\n赠品：{2-4 件}，围绕主体呈扇形或环形排布，体量明显小于主商品\n数量标识：如有多件同款，用\"堆叠\"或\"重复排列\"表现，不要只画一个\n背景：统一浅色，主次分明\n光：整体柔和，主商品高光更强，赠品略暗形成层次\n比例：1:1\n\n要求：\n- 每件物品都能辨认是什么\n- 数量关系准确（买 1 送 3 就画 3 件赠品）\n- 构图有中心，不散乱\n\n后期留位：画面下方留一条横带用于\"买 X 赠 Y\"文字。\n\n不要：赠品比主商品还大、数量与文案不符、堆叠遮挡。",
+    "note": "套装图的信任点是\"数量对得上\"，画少了会被投诉。",
+    "favorite": false,
+    "copyCount": 0,
+    "createdAt": "2026-11-25T16:00:00.000Z",
+    "updatedAt": "2026-11-25T16:00:00.000Z"
+  },
+  {
+    "id": "pv2-gam-06",
+    "title": "新手引导与首日留存",
+    "category": "游戏开发",
+    "tags": [
+      "新手",
+      "引导",
+      "留存"
+    ],
+    "scenario": "新手教程太长，玩家没到核心玩法就走了",
+    "body": "请设计新手引导，目标：3 分钟内让玩家完成一次\"爽\"的体验。\n\n阶段划分：\n0-30 秒：只教一个操作（移动或核心点击），立刻给反馈\n30-90 秒：让玩家用这个操作解决第一个小问题，获得第一次奖励\n90-180 秒：引入第二个机制，制造一个小高潮（打一场、赢一次）\n3 分钟后：放开自由探索，保留提示但不强制\n\n设计原则：\n1. 边做边教，不用弹窗读文字\n2. 一次只教一件事，教完立刻用\n3. 强制引导不超过 5 步，超过就改成可选\n4. 允许跳过，跳过者走简化路径\n5. 首日必须让玩家看到\"变强\"的具体证据（升级、解锁、新装备）\n\n请输出：\n- 分步引导脚本（每步：操作、提示文案、反馈）\n- 跳过逻辑\n- 首日目标清单（3 个，可完成）\n- 需要埋点的关键节点",
+    "note": "新手引导的唯一目标：让玩家在离开前体验一次核心乐趣。",
+    "favorite": false,
+    "copyCount": 0,
+    "createdAt": "2026-11-25T13:30:00.000Z",
+    "updatedAt": "2026-11-25T13:30:00.000Z"
+  },
+  {
+    "id": "pv2-mus-07",
+    "title": "编曲层次：前奏 / 间奏 / 尾奏",
+    "category": "AI 音乐",
+    "tags": [
+      "编曲",
+      "层次",
+      "配器"
+    ],
+    "scenario": "歌有旋律但编曲单薄，需要设计配器进出",
+    "body": "为这首歌设计编曲层次，用括号标注每段的配器动作：\n\n[Intro]（4 小节）只留 {乐器 A}，节奏留白，建立氛围\n[Verse] 加入 {乐器 B} 与轻柔鼓点，人声为主\n[Pre-Chorus] 鼓点加密，弦乐铺底，能量上行\n[Chorus] 全配器进入，加入和声，低频加厚\n[Interlude]（2 小节）撤掉鼓，只留 {乐器 A} 与混响\n[Verse 2] 配器比第一段多一层，避免重复感\n[Bridge] 突然减薄，只留人声 + 单件乐器\n[Final Chorus] 最厚，加第三层和声与打击乐\n[Outro] 逐层撤掉乐器，最后只剩 {乐器 A} 收尾\n\n原则：\n1. 每次进入副歌都要\"变厚\"，每次进入主歌都要\"变薄\"\n2. 单件乐器不超过三件同时主导\n3. 间奏是呼吸点，不要塞满",
+    "note": "配器\"进出\"比\"堆叠\"更显专业，撤掉比加上更有效。",
+    "favorite": false,
+    "copyCount": 0,
+    "createdAt": "2026-11-25T06:00:00.000Z",
+    "updatedAt": "2026-11-25T06:00:00.000Z"
+  },
+  {
+    "id": "pv2-nov-07",
+    "title": "人物弧光：让角色真的变了",
+    "category": "AI 小说",
+    "tags": [
+      "人物",
+      "成长",
+      "弧光"
+    ],
+    "scenario": "人物从头到尾一个样，读者记不住",
+    "body": "为这个角色设计一条完整弧光：\n\n起点信念：{他相信什么}（例如\"只要够努力就能被认可\"）\n触发事件：{什么打破了这个信念}\n抵抗阶段：{他如何试图维持旧信念}，2-3 个具体情节\n崩塌时刻：{旧信念彻底失效的具体场景}\n重构：{他形成了什么新信念}，且新信念必须与旧信念形成对照\n代价：{改变让他失去了什么}，弧光必须有代价\n终点行为：{在关键选择上，他做了与开头相反的选择}\n\n写作要求：\n1. 每个阶段都要有一个\"可被看见\"的动作，不能只有内心独白\n2. 转变要在具体事件中发生，不要靠时间流逝\n3. 配角要有人指出他的变化，让读者确认\n\n自查：把开头和结尾的同一个场景对比，行为是否不同。",
+    "note": "没有代价的成长是假的，读者能感觉到。",
+    "favorite": false,
+    "copyCount": 0,
+    "createdAt": "2026-11-25T03:30:00.000Z",
+    "updatedAt": "2026-11-25T03:30:00.000Z"
+  },
+  {
+    "id": "pv2-wri-07",
+    "title": "小红书笔记（口语 + 结构）",
+    "category": "AI 写作",
+    "tags": [
+      "小红书",
+      "种草",
+      "口语"
+    ],
+    "scenario": "内容发出去没互动，像广告不像分享",
+    "body": "请写一篇小红书笔记，主题「{主题}」，目标读者是 {人群}。\n\n结构：\n1. 标题：用具体结果或反差，不超过 20 字，带一个情绪词\n2. 开头两句：直接进入场景，第一人称，不写\"大家好\"\n3. 主体：3-5 个短段，每段一个点，段间空行\n4. 结尾：一句经验总结 + 一个开放式提问引导评论\n\n语言要求：\n- 口语化，允许不完整句\n- 多用具体数字和场景细节（价格、时长、地点、感受）\n- 不堆形容词，用对比制造感知（\"以前…现在…\"）\n- 适度使用 emoji 分点，不超过 6 个\n\n禁忌：\n- 不用\"种草\"\"绝绝子\"这类过时词\n- 不写绝对化用语（最好、第一、100%）\n- 不在正文堆关键词\n\n产品/体验信息：\n{粘贴}",
+    "note": "小红书的第一句要像朋友发消息，不像品牌发稿。",
+    "favorite": false,
+    "copyCount": 0,
+    "createdAt": "2026-11-25T01:00:00.000Z",
+    "updatedAt": "2026-11-25T01:00:00.000Z"
+  },
+  {
+    "id": "pv2-mp-07",
+    "title": "分享卡片与裂变路径",
+    "category": "小程序开发",
+    "tags": [
+      "分享",
+      "裂变",
+      "增长"
+    ],
+    "scenario": "分享出去没有回流，或者分享被限制",
+    "body": "请设计小程序的分享方案：\n\n1. 分享卡片\n   - 标题：不超过 20 字，写清\"点开能得到什么\"\n   - 图片：5:4 比例，主体清晰，含少量文字\n   - 路径：带分享者标识参数（inviter id），用于归因\n\n2. 分享场景\n   - 商品/内容详情：分享具体对象\n   - 结果页：分享成果（如测试结果、生成的海报）\n   - 邀请：仅在用户主动点击时触发\n\n3. 合规边界\n   - 不诱导分享（不写\"分享后解锁\"\"分享得奖励\"作为强制条件）\n   - 不强制关注后才能使用\n   - 奖励只做\"邀请成功后的感谢\"，不做层级返利\n\n4. 归因与统计\n   - 记录 inviter、scene、来源渠道\n   - 统计分享打开率、回流率、二次分享率\n\n请输出：分享参数设计表 + 三种场景的卡片文案。",
+    "note": "诱导分享是小程序被封的高频原因，奖励设计要克制。",
+    "favorite": false,
+    "copyCount": 0,
+    "createdAt": "2026-11-24T22:30:00.000Z",
+    "updatedAt": "2026-11-24T22:30:00.000Z"
+  },
+  {
+    "id": "pv2-ec-07",
+    "title": "客服售前话术（问一句答三句）",
+    "category": "电商文案",
+    "tags": [
+      "客服",
+      "售前",
+      "转化"
+    ],
+    "scenario": "客服只会回答，不会推进成交",
+    "body": "请写售前话术库，覆盖高频问题，每个问题答完要往前推一步：\n\n问题类型：\n1. 有没有货 / 什么时候发 → 答库存 + 发货时间 + 一句\"现在拍今天就能出\"\n2. 尺寸怎么选 → 答判断方法 + 常见身高体重对应 + \"您方便说下身高体重吗\"\n3. 质量怎么样 → 答具体材质/工艺 + 一个可验证的细节 + 售后保障\n4. 和别家比有什么区别 → 答一个关键差异 + 适用场景，不贬低同行\n5. 能不能便宜 → 答当前活动 + 一个替代方案（赠品/满减），不直接降价\n\n通用原则：\n- 先答问题，再补信息，最后给下一步\n- 每条不超过 3 句，手机端一次能读完\n- 不用\"亲\"\"在的呢\"开头\n- 结论在前，不铺垫\n\n请输出：问题 → 标准回复 → 推进话术。",
+    "note": "客服的目标不是\"答对\"，是\"让用户敢下单\"。",
+    "favorite": false,
+    "copyCount": 0,
+    "createdAt": "2026-11-24T20:00:00.000Z",
+    "updatedAt": "2026-11-24T20:00:00.000Z"
+  },
+  {
+    "id": "pv2-eci-07",
+    "title": "尺寸对照图（给人参照物）",
+    "category": "电商图片",
+    "tags": [
+      "尺寸",
+      "比例",
+      "信息图"
+    ],
+    "scenario": "用户总问\"多大\"，退货因为尺寸不符",
+    "body": "生成一张尺寸参照图：\n\n商品：{商品}，正面平视，比例真实\n参照物：{人手 / A4 纸 / 常见水杯 / 硬币}，与商品同框且比例正确\n标注区：商品旁边留白，用于后期标注长宽高数值\n视角：正视图，无透视变形（不要用广角）\n背景：纯色，无干扰\n比例：1:1 或 4:3\n\n要求：\n- 商品与参照物的相对大小必须符合真实尺寸\n- 商品占画面 65-75%，留出标注空间\n- 光线均匀，不产生误导性阴影\n\n后期：\n- 标注长宽高的具体数值（单位统一）\n- 可加\"手工测量，误差 1-2cm\"的说明\n- 可加身高体重对照表（服饰类）\n\n不要：夸张透视、参照物与商品比例失真。",
+    "note": "尺寸图能显著降低退货率，比任何文案都管用。",
+    "favorite": false,
+    "copyCount": 0,
+    "createdAt": "2026-11-24T17:30:00.000Z",
+    "updatedAt": "2026-11-24T17:30:00.000Z"
+  },
+  {
+    "id": "pv2-gam-07",
+    "title": "商业化设计（合规优先）",
+    "category": "游戏开发",
+    "tags": [
+      "商业化",
+      "付费",
+      "合规"
+    ],
+    "scenario": "想设计付费点，又怕触碰合规红线",
+    "body": "请设计商业化方案，遵循合规原则：\n\n可考虑的付费点：\n1. 外观类（皮肤、特效、头像框）——不影响数值，最安全\n2. 便利类（背包扩容、加速、跳过）——不破坏公平\n3. 内容类（剧情章节、关卡包）——一次性买断\n4. 订阅（月卡）——明确权益与期限\n\n设计要求：\n- 付费不改变竞技公平性（PVP 中不卖数值）\n- 价格梯度清晰：首充 / 小额 / 中额，避免只推大额\n- 每个付费点写清\"买到什么、用多久、有没有限制\"\n- 抽奖类必须公示概率，并提供保底机制\n- 未成年人保护：实名、时长与充值限制\n\n必须避免：\n- 诱导性充值提示\n- 隐藏概率、虚假中奖\n- 强制观看广告才能继续核心流程\n\n请输出：\n- 付费点清单（名称 / 价格 / 权益 / 限制）\n- 首周付费路径\n- 合规自查项",
+    "note": "外观付费是最稳的商业化，卖数值必然带来公平争议。",
+    "favorite": false,
+    "copyCount": 0,
+    "createdAt": "2026-11-24T15:00:00.000Z",
+    "updatedAt": "2026-11-24T15:00:00.000Z"
+  },
+  {
+    "id": "pv2-img-08",
+    "title": "老照片修复与上色",
+    "category": "AI 图像",
+    "tags": [
+      "修复",
+      "上色",
+      "老照片"
+    ],
+    "scenario": "家里老照片、翻拍件，划痕多、偏色、模糊",
+    "body": "修复指令：\n修复这张老照片：去除划痕、折痕、污渍和噪点，恢复人物面部细节与衣物质感，保持原始构图、人物特征和年代感，不要改变人物长相与身材比例。\n\n上色指令（另一次操作）：\n为这张黑白照片自然上色：肤色偏暖，衣物用低饱和度的年代色（藏蓝、米色、砖红），背景保持柔和，整体色调统一，不要出现艳丽或塑料感的颜色。\n\n参数提示：\n- 修复重绘幅度控制在 0.3-0.5，过高会「换脸」\n- 脸部单独再用一次局部重绘，幅度 0.4\n- 上色后如果颜色跳，降低饱和度重跑一次\n\n禁止：美化、磨皮到失真、加滤镜、改变原照片的年代氛围。",
+    "note": "修复和上色分两次做，一次做完容易既改脸又偏色。",
+    "favorite": false,
+    "copyCount": 0,
+    "createdAt": "2026-11-24T12:30:00.000Z",
+    "updatedAt": "2026-11-24T12:30:00.000Z"
+  },
+  {
+    "id": "pv2-vid-08",
+    "title": "动作戏镜头（打斗 / 追逐）",
+    "category": "AI 视频",
+    "tags": [
+      "动作",
+      "打斗",
+      "节奏"
+    ],
+    "scenario": "短剧里的冲突场面、游戏宣传片的动作段落",
+    "body": "一个 5 秒动作镜头：\n\n动作设计：\n- 起：{人物 A} 抬手{出拳 / 挥刀}，身体前倾\n- 中：{人物 B} 侧身闪避，衣摆扬起\n- 收：镜头短暂定格在两人交错的位置\n\n镜头：\n- 中景跟拍，镜头随动作横向平移\n- 速度：中段加速，收尾减速\n- 轻微手持晃动，增强冲击力\n\n物理真实感：\n- 衣物质感随动作变形\n- 脚步与地面有接触反馈\n- 无慢动作拉伸变形\n\n禁止：肢体穿模、多手多脚、动作违反重力、模糊拖影过度。\n\n要点：一个镜头只做一个攻防回合。写两三个回合，模型会糊成一团。",
+    "note": "动作戏宁可拆成 3 个 3 秒镜头，也不要塞一个 8 秒复合动作。",
+    "favorite": false,
+    "copyCount": 0,
+    "createdAt": "2026-11-24T10:00:00.000Z",
+    "updatedAt": "2026-11-24T10:00:00.000Z"
+  },
+  {
+    "id": "pv2-nov-08",
+    "title": "伏笔埋设与回收",
+    "category": "AI 小说",
+    "tags": [
+      "伏笔",
+      "结构",
+      "长线"
+    ],
+    "scenario": "长篇写到后面接不上前面，或者伏笔太明显",
+    "body": "规划一条伏笔线：\n\n埋设（第 {N} 章）：\n- 用一个\"顺带提到\"的方式呈现，不超过两句话\n- 放在读者注意力被其他事件吸引的位置\n- 表面功能要服务于当下情节（例如作为一件普通道具出场）\n\n强化（第 {N+5} 章）：\n- 再提一次，但换一个角度，加深印象但不解释\n- 让读者产生\"这个东西有点意思\"的感觉，而不是\"这是伏笔\"\n\n回收（第 {N+20} 章）：\n- 在关键抉择处发挥决定作用\n- 回收时给读者\"原来如此\"的确认感\n\n记录表格式：\n伏笔名 | 埋设章节 | 强化章节 | 回收章节 | 当前状态\n\n要点：一个伏笔最多埋两次，第三次就该回收，否则读者会忘。",
+    "note": "长篇一定要有一张伏笔台账，靠记忆一定会漏。",
+    "favorite": false,
+    "copyCount": 0,
+    "createdAt": "2026-11-24T05:00:00.000Z",
+    "updatedAt": "2026-11-24T05:00:00.000Z"
+  },
+  {
+    "id": "pv2-wri-08",
+    "title": "知乎回答（先给结论）",
+    "category": "AI 写作",
+    "tags": [
+      "知乎",
+      "长回答",
+      "论证"
+    ],
+    "scenario": "写回答写得像论文，读者看不到三行就退出",
+    "body": "请针对问题「{问题}」写一篇回答。\n\n结构：\n1. 第一段：直接给结论（一到两句，明确立场）\n2. 第二段：给出结论成立的三个前提（让读者知道适用范围）\n3. 主体：分点论证，每点配一个具体案例或数据\n4. 反驳：主动提出一个最强反方观点，然后回应\n5. 结尾：一句可执行的建议\n\n要求：\n- 每段不超过 5 行，长段落拆开\n- 关键结论加粗，全文加粗不超过 5 处\n- 用\"我见过的一个情况是…\"这类具体叙述替代抽象论证\n- 数据要给来源和时间，没来源就说\"我的观察是\"\n- 不写\"以上\"\"综上所述\"这类收尾套话\n\n篇幅：1200-2000 字。",
+    "note": "知乎读者先判断\"你说得对不对\"，再决定要不要看理由。",
+    "favorite": false,
+    "copyCount": 0,
+    "createdAt": "2026-11-24T02:30:00.000Z",
+    "updatedAt": "2026-11-24T02:30:00.000Z"
+  },
+  {
+    "id": "pv2-mp-08",
+    "title": "定位与地图功能",
+    "category": "小程序开发",
+    "tags": [
+      "定位",
+      "地图",
+      "地理位置"
+    ],
+    "scenario": "要做门店导航、附近推荐、打卡",
+    "body": "请设计定位与地图相关功能：\n\n权限流程：\n1. 首屏不主动申请定位权限\n2. 用户点击\"附近门店\"时才申请，并说明用途\n3. 拒绝后提供手动选择城市的方案\n\n功能点：\n- 获取当前位置：wx.getLocation（需在 app.json 声明用途）\n- 展示附近结果：按距离排序，显示距离与预计步行时间\n- 导航：wx.openLocation 打开地图导航\n- 地址选择：wx.chooseLocation\n\n技术要点：\n- 坐标系统一（gcj02），前后端一致\n- 距离计算用服务端或本地 haversine，不要用直线差值\n- 位置信息不落库明文，只存脱敏后的区域\n\n请输出：权限申请文案 + 附近推荐的数据结构与查询逻辑 + 拒绝授权后的降级方案。",
+    "note": "定位权限必须在 app.json 里声明用途，否则调用直接失败。",
+    "favorite": false,
+    "copyCount": 0,
+    "createdAt": "2026-11-24T00:00:00.000Z",
+    "updatedAt": "2026-11-24T00:00:00.000Z"
+  },
+  {
+    "id": "pv2-ec-08",
+    "title": "售后安抚话术",
+    "category": "电商文案",
+    "tags": [
+      "售后",
+      "安抚",
+      "纠纷"
+    ],
+    "scenario": "用户收到货不满意，情绪上来就要退款",
+    "body": "请写售后处理话术，按\"接情绪 → 给方案 → 定时间\"三步：\n\n第一步 接情绪（1 句）\n\"这事换我也会不舒服，我先帮您处理。\"\n不解释、不辩解、不说\"这是正常的\"。\n\n第二步 给方案（给两个，让用户选）\n- 方案 A：补发/换货，运费我承担\n- 方案 B：部分退款，商品您留着\n让用户做选择，而不是接受通知。\n\n第三步 定时间\n\"我现在就提交，{具体时间}前给您结果。\"\n\n分级处理：\n- 轻微瑕疵 → 补偿 + 保留商品\n- 功能问题 → 换货 + 补偿\n- 严重问题 → 全额退款 + 承担运费\n\n禁忌：\n- \"您先别生气\"\n- \"这是快递的问题\"\n- \"按规定不能……\"\n- 让用户反复描述同一个问题\n\n场景：\n{粘贴}",
+    "note": "售后的第一句话决定这件事是\"解决\"还是\"升级\"。",
+    "favorite": false,
+    "copyCount": 0,
+    "createdAt": "2026-11-23T21:30:00.000Z",
+    "updatedAt": "2026-11-23T21:30:00.000Z"
+  },
+  {
+    "id": "pv2-eci-08",
+    "title": "多姿势模特一致性",
+    "category": "电商图片",
+    "tags": [
+      "一致性",
+      "模特",
+      "系列"
+    ],
+    "scenario": "同一套衣服要出 4 个姿势，结果像四个人",
+    "body": "请基于参考图生成同一模特的多个姿势：\n\n第一步：生成一张基准图（正面、半身、清晰正脸），确认后作为唯一参考。\n\n第二步：每个姿势的提示词开头固定一段\"人物锚点\"，逐字复制：\n{年龄感}，{脸型}，{发型与发色}，{肤色}，{妆容程度}，{身高体型}\n\n第三步：只改变姿势与机位：\n- 姿 1：正面站立，双手自然下垂\n- 姿 2：侧身 45 度，一手插兜\n- 姿 3：行走中，衣摆扬起\n- 姿 4：坐姿，腿部交叠\n\n统一约束（每条都加）：\nsame face structure as reference image, identical hairstyle and makeup, consistent outfit details, identical lighting setup, no face morphing\n\n排查：\n- 脸变了 → 参考图不够清晰，换正脸高清图\n- 衣服细节变了 → 锚点里把领口、袖口、纽扣写具体\n- 光位不一致 → 把光源方向写死",
+    "note": "一致性本质是\"锚点原文复制 + 参考图锁定\"，不是靠模型记性。",
+    "favorite": false,
+    "copyCount": 0,
+    "createdAt": "2026-11-23T19:00:00.000Z",
+    "updatedAt": "2026-11-23T19:00:00.000Z"
+  },
+  {
+    "id": "pv2-gam-08",
+    "title": "玩法验证清单（最小可玩）",
+    "category": "游戏开发",
+    "tags": [
+      "验证",
+      "原型",
+      "玩法"
+    ],
+    "scenario": "做了很多系统，但玩起来不好玩",
+    "body": "请为「{核心玩法}」设计验证方案，判断它是否成立：\n\n先做最小可玩版本（MVP）：\n- 一个角色、一个敌人、一个关卡\n- 只保留核心循环：做决策 → 得到反馈 → 状态变化\n- 用色块代替美术，用简单音效代替音频\n\n验证四问（让 5 个没玩过的人试玩后回答）：\n1. 你能用一句话说出这个游戏在玩什么吗\n2. 你什么时候觉得\"有意思\"？什么时候觉得\"无聊\"？\n3. 你下一次想做什么？（有没有主动目标）\n4. 输了之后你想再来一次吗？为什么？\n\n判定标准：\n- 3/5 的人能说出核心乐趣 → 玩法成立\n- 2/5 的人在 10 分钟内主动重开 → 循环成立\n- 大多数人卡在同一处 → 难度或引导问题\n\n请输出：MVP 范围、试玩脚本、观察记录表、判定规则。",
+    "note": "玩法验证千万别等美术做完，色块阶段就能验证 90% 的问题。",
+    "favorite": false,
+    "copyCount": 0,
+    "createdAt": "2026-11-23T16:30:00.000Z",
+    "updatedAt": "2026-11-23T16:30:00.000Z"
+  },
+  {
+    "id": "pv2-img-09",
+    "title": "LOGO 与图标生成",
+    "category": "AI 图像",
+    "tags": [
+      "LOGO",
+      "图标",
+      "品牌"
+    ],
+    "scenario": "需要一个简洁的标识或 App 图标，能直接看方向",
+    "body": "请设计一个极简品牌标识：\n\n品牌名：{名称}\n行业：{行业}\n调性：{专业 / 亲和 / 科技 / 手作}\n核心意象：{例如：茶叶 + 水波}\n\n要求：\n- 单一符号，几何化处理，线条粗细统一\n- 纯色使用（最多两色），可单色反白使用\n- 居中构图，留白充足，四周至少留 15% 安全边距\n- 纯白背景，无渐变、无投影、无纹理\n- 图形在 32px 尺寸下仍可辨认\n\n输出 4 个方向：字形变形 / 具象简化 / 几何抽象 / 字母组合。\n\n不要：文字说明、样机、多余装饰、复杂细节。\n\n注意：AI 生成的是位图，只能作为方向稿，正式使用需要矢量重绘。",
+    "note": "让 AI 出「单色、几何、少细节」的方向稿，转矢量时最省事。",
+    "favorite": false,
+    "copyCount": 0,
+    "createdAt": "2026-11-23T14:00:00.000Z",
+    "updatedAt": "2026-11-23T14:00:00.000Z"
+  },
+  {
+    "id": "pv2-vid-09",
+    "title": "五种转场手法（可写进提示词）",
+    "category": "AI 视频",
+    "tags": [
+      "转场",
+      "剪辑",
+      "衔接"
+    ],
+    "scenario": "多段素材拼接生硬，需要设计过渡",
+    "body": "1. 遮挡转场：镜头被物体（手、门、路人）完全遮住，再出现时已是新场景\n2. 相似形转场：上一个镜头的圆形（杯口）与下一个镜头的圆形（月亮）对齐切换\n3. 运动接运动：上一镜人物向右跑出画，下一镜从左侧跑入，方向一致\n4. 光影转场：强光闪白 / 暗场过渡，用亮度变化掩盖切换\n5. 声音先行：下一镜的声音提前 0.5 秒进入，画面随后跟上\n\n写进提示词的方式：\n在上一镜结尾注明「镜头被{物体}遮挡至全黑」，在下一镜开头注明「从全黑中显现，{新场景}」。\n\n要点：转场靠两段素材的「接口设计」，不是靠后期硬切。生成时就留好接口。",
+    "note": "",
+    "favorite": false,
+    "copyCount": 0,
+    "createdAt": "2026-11-23T11:30:00.000Z",
+    "updatedAt": "2026-11-23T11:30:00.000Z"
+  },
+  {
+    "id": "pv2-nov-09",
+    "title": "悬疑推理：线索公平性",
+    "category": "AI 小说",
+    "tags": [
+      "悬疑",
+      "推理",
+      "线索"
+    ],
+    "scenario": "写推理故事，读者说\"作者作弊\"",
+    "body": "设计一个推理案件，必须保证线索公平：\n\n案件核心：{一句话说明发生了什么}\n真相：{凶手 / 手法 / 动机}\n关键线索（3 条，全部要在读者可见的正文中出现）：\n1. {物证类线索}\n2. {行为类线索}（某人在某时做了反常的事）\n3. {时间类线索}（时间线上的矛盾）\n\n红鲱鱼（2 条，指向错误方向，但本身真实）：\n1. ……\n2. ……\n\n写作规则：\n- 揭示真相前，所有关键线索必须已出现至少一次\n- 线索不能藏在读者看不到的地方（内心独白、未描写的房间）\n- 侦探不能掌握读者没有的信息\n- 每个红鲱鱼被排除时，要给出明确理由\n\n自查：把三条线索单独列出来，读者能否据此推理出真相。",
+    "note": "公平性检验：把自己当读者，只看已公开信息能不能推出来。",
+    "favorite": false,
+    "copyCount": 0,
+    "createdAt": "2026-11-23T06:30:00.000Z",
+    "updatedAt": "2026-11-23T06:30:00.000Z"
+  },
+  {
+    "id": "pv2-wri-09",
+    "title": "新闻通稿 / 品牌稿",
+    "category": "AI 写作",
+    "tags": [
+      "通稿",
+      "品牌",
+      "新闻"
+    ],
+    "scenario": "活动结束要发通稿，写得像广告没人转载",
+    "body": "请写一篇新闻通稿，事件是「{事件}」。\n\n结构（倒金字塔）：\n1. 导语：时间 + 地点 + 主体 + 发生了什么 + 意义（一段话讲完）\n2. 第二段：关键数据或核心信息（可被引用的一句）\n3. 第三段：背景与动因\n4. 第四段：相关方发言（引用一句，具名）\n5. 结尾：后续计划\n\n要求：\n- 客观陈述，不用\"隆重举行\"\"圆满成功\"这类套话\n- 全文不超过 800 字\n- 出现的人名、职务、机构名必须准确\n- 数字给口径\n- 标题 20 字内，含主体与核心动作\n\n素材：\n{粘贴}",
+    "note": "通稿是给媒体当原料用的，信息密度比修辞重要。",
+    "favorite": false,
+    "copyCount": 0,
+    "createdAt": "2026-11-23T04:00:00.000Z",
+    "updatedAt": "2026-11-23T04:00:00.000Z"
+  },
+  {
+    "id": "pv2-mp-09",
+    "title": "表单校验与提交防错",
+    "category": "小程序开发",
+    "tags": [
+      "表单",
+      "校验",
+      "交互"
+    ],
+    "scenario": "用户填表总报错，或者重复提交",
+    "body": "请为这个表单设计校验与提交流程：\n\n校验规则：\n- 必填项：失焦时校验，不实时打断输入\n- 格式项（手机号、身份证、邮箱）：输入时限制字符，失焦时校验\n- 长度限制：显示当前字数/上限\n- 联动项：A 变化后重新校验依赖 A 的 B\n\n错误提示：\n- 提示写在字段下方，不用弹窗\n- 文案说明\"怎么改\"，不只说\"格式错误\"\n- 一次只提示第一个错误，避免满屏红\n\n提交：\n- 提交按钮点击后立即置为 loading 并禁用\n- 前端校验通过才发请求\n- 请求带幂等 token，防止重复提交\n- 失败保留已填内容，成功才清空\n\n请输出：字段校验表 + 异常场景（网络失败、超时、服务端报错）的提示文案。",
+    "note": "重复提交造成的重复订单，比表单报错更难收拾。",
+    "favorite": false,
+    "copyCount": 0,
+    "createdAt": "2026-11-23T01:30:00.000Z",
+    "updatedAt": "2026-11-23T01:30:00.000Z"
+  },
+  {
+    "id": "pv2-ec-09",
+    "title": "促销活动文案（利益点清晰）",
+    "category": "电商文案",
+    "tags": [
+      "促销",
+      "活动",
+      "转化"
+    ],
+    "scenario": "活动写了一堆字，用户算不出能省多少",
+    "body": "请为「{活动}」写一套文案：\n\n核心原则：用户只想知道\"我能省多少、怎么拿到\"。\n\n必含信息：\n- 优惠是什么（直降 / 满减 / 赠品 / 折扣）\n- 省多少（给具体金额或百分比）\n- 门槛（满多少、限几件、什么时间）\n- 怎么领（在哪领、几步）\n- 有没有叠加限制\n\n文案结构：\n1. 主标题：一句说清利益点（如\"满 199 减 60，茶水间口粮一次囤够\"）\n2. 副标题：补充门槛与时间\n3. 三条要点：分别说明优惠内容、适用商品、领取方式\n\n禁忌：\n- \"超值\"\"钜惠\"\"狂欢\"等空词\n- 复杂规则需要用户自己算\n- 用小字标注的限制条件\n\n请同时给出：主图角标版（8 字内）+ 详情页横幅版（20 字内）+ 社群版（口语）。",
+    "note": "活动文案的合格线：用户扫一眼就知道自己能省多少钱。",
+    "favorite": false,
+    "copyCount": 0,
+    "createdAt": "2026-11-22T23:00:00.000Z",
+    "updatedAt": "2026-11-22T23:00:00.000Z"
+  },
+  {
+    "id": "pv2-eci-09",
+    "title": "服饰换色与换装",
+    "category": "电商图片",
+    "tags": [
+      "换色",
+      "换装",
+      "SKU"
+    ],
+    "scenario": "一款衣服有 6 个颜色，不想重拍 6 次",
+    "body": "基于原图做颜色替换（图生图 / 局部重绘）：\n\n操作：将服装主体颜色替换为 {目标色}\n保留：版型、褶皱、光影走向、模特姿态、背景完全不变\n要求：\n- 新颜色要符合面料特性（棉麻哑光、真丝有光泽、针织有纹理）\n- 褶皱处的明暗关系随新颜色重新计算，不能只是\"染色\"\n- 保持原有饱和度层级，不要让颜色跳出来\n\n换装（换另一件衣服）：重绘幅度需提高到 0.75-0.85，并把新衣服的款式、领型、长度、材质写清。\n\n批量流程：\n1. 先做一版，与原图并排对比\n2. 确认后固化为模板\n3. 每次只改颜色一个变量\n\n不要：整体色调偏移、背景变色、皮肤颜色随衣服改变。",
+    "note": "换色后要检查褶皱处的阴影，这里最容易露馅。",
+    "favorite": false,
+    "copyCount": 0,
+    "createdAt": "2026-11-22T20:30:00.000Z",
+    "updatedAt": "2026-11-22T20:30:00.000Z"
+  },
+  {
+    "id": "pv2-gam-09",
+    "title": "关卡配置表设计",
+    "category": "游戏开发",
+    "tags": [
+      "关卡",
+      "配置",
+      "关卡设计"
+    ],
+    "scenario": "关卡靠手写代码，改一处要改很多地方",
+    "body": "请设计关卡配置表结构：\n\n字段设计：\n关卡ID | 章节 | 名称 | 类型 | 时长目标 | 敌人配置 | 掉落 | 首次通关奖励 | 重复奖励 | 难度系数 | 解锁条件 | 备注\n\n设计原则：\n1. 所有可调数值放配置表，不写死在代码里\n2. 敌人配置用引用（敌人ID + 数量 + 等级），不内联属性\n3. 难度系数单独一列，便于整体调控\n4. 每关标注\"设计意图\"（这一关教什么、考什么）\n5. 预留扩展字段，避免后期加列改结构\n\n难度节奏（一个章节 10 关）：\n- 1-2 关：教学，轻松通过\n- 3-5 关：引入新元素，中等难度\n- 6-8 关：组合考验，需要策略\n- 9 关：高压挑战\n- 10 关：Boss，综合检验\n\n请输出：完整表头 + 前三关的示例数据 + 难度曲线说明。",
+    "note": "配置表的价值是让策划能独立调平衡，不用等程序改代码。",
+    "favorite": false,
+    "copyCount": 0,
+    "createdAt": "2026-11-22T18:00:00.000Z",
+    "updatedAt": "2026-11-22T18:00:00.000Z"
+  },
+  {
+    "id": "pv2-img-10",
+    "title": "室内设计方案图（可交付客户）",
+    "category": "AI 图像",
+    "tags": [
+      "室内设计",
+      "方案图",
+      "空间"
+    ],
+    "scenario": "给客户看风格方向，或给自己的装修做参考",
+    "body": "生成一张室内设计效果图：\n\n空间：{客厅 / 卧室 / 茶室}，面积约 {X} 平米\n风格：{新中式 / 侘寂 / 现代简约 / 日式}\n主材：{原木 / 微水泥 / 岩板 / 藤编}\n主色：{暖米 + 木色 + 一抹墨绿}\n光线：午后自然光从落地窗斜入，柔和，有窗棂投影\n机位：人眼高度，24mm 广角，纵深感明显\n\n必须包含：主家具位置、软装层次（地毯、绿植、灯具）、材质细节（木纹、织物褶皱）\n不要：人物、文字、水印、过度装饰、不符合空间尺度的家具\n\n比例 16:9，真实感渲染，不要卡通化。",
+    "note": "面积和机位一定要给。不给尺度，AI 会把家具画得比例失衡。",
+    "favorite": false,
+    "copyCount": 0,
+    "createdAt": "2026-11-22T15:30:00.000Z",
+    "updatedAt": "2026-11-22T15:30:00.000Z"
+  },
+  {
+    "id": "pv2-vid-10",
+    "title": "音画同步：对白 / 环境声 / 音效",
+    "category": "AI 视频",
+    "tags": [
+      "声音",
+      "对白",
+      "音效"
+    ],
+    "scenario": "支持音频生成的模型，需要画面和声音一起规划",
+    "body": "在画面描述之后，追加声音层：\n\n对白：\n- 说话人：{角色}，{年龄性别}，{音色：低沉 / 清亮 / 沙哑}\n- 台词：「{一句短句}」\n- 语气：{克制 / 急促 / 温柔}\n\n环境声：\n- {雨声打在铁皮上 / 远处车流 / 室内空调低频}\n\n音效：\n- 动作音：{杯子放下的轻响 / 脚步 / 布料摩擦}\n- 强调音：在 {第 3 秒} 加一个短促的低频冲击\n\n音乐：\n- {无音乐 / 低频氛围垫 / 轻快节拍}\n\n同步要求：动作发生的同时触发音效，对白与口型严格对齐，环境声持续不断。\n\n要点：台词写短句，一句话一个呼吸，配音自然度会高很多。",
+    "note": "",
+    "favorite": false,
+    "copyCount": 0,
+    "createdAt": "2026-11-22T13:00:00.000Z",
+    "updatedAt": "2026-11-22T13:00:00.000Z"
+  },
+  {
+    "id": "pv2-mus-10",
+    "title": "方言与戏曲元素",
+    "category": "AI 音乐",
+    "tags": [
+      "方言",
+      "戏曲",
+      "国风"
+    ],
+    "scenario": "想做有地域特色的歌曲，或国风戏腔段落",
+    "body": "风格：国风流行，融合{京剧 / 越剧 / 黄梅戏}元素\n人声：女主唱，主歌用普通话流行唱法，副歌插入戏腔\n戏腔要求：尖细、拖腔、字尾收音上扬，情绪端庄\n配器：古筝、竹笛、板鼓，弦乐铺底，不超过三件主导\n速度：中慢速，65-75 BPM\n结构：[Verse] 普通话叙事 → [Chorus] 戏腔段落 → [Bridge] 方言念白 → [Chorus] 戏腔加强\n\n方言处理：\n- 在歌词中标注方言读音（如粤语用粤拼）\n- 人声栏注明方言类型，避免模型用普通话念\n\n注意：戏曲元素宜做点缀，整首都是戏腔会失去流行度。",
+    "note": "戏腔段落单独成段，混在主歌里容易被唱成普通高音。",
+    "favorite": false,
+    "copyCount": 0,
+    "createdAt": "2026-11-22T10:30:00.000Z",
+    "updatedAt": "2026-11-22T10:30:00.000Z"
+  },
+  {
+    "id": "pv2-wri-10",
+    "title": "产品说明书 / 操作指引",
+    "category": "AI 写作",
+    "tags": [
+      "说明书",
+      "指引",
+      "流程"
+    ],
+    "scenario": "要给用户或同事写操作步骤，写了还是有人不会用",
+    "body": "请为「{产品/功能}」写一份操作指引，读者是 {完全新手 / 有基础}。\n\n结构：\n1. 一句话说明这个功能能解决什么问题\n2. 前置条件（需要准备什么、需要什么权限）\n3. 分步骤操作（每步一个动作，动词开头）\n   - 步骤编号\n   - 动作描述\n   - 预期结果（做完会看到什么）\n4. 常见问题（3-5 条，每条给解决方法）\n5. 联系支持的方式\n\n写作要求：\n- 一个步骤只做一件事\n- 不写\"点击相应按钮\"，写按钮的具体名字\n- 每 3 步配一个检查点（怎么知道这步成功了）\n- 术语首次出现时加一句解释\n- 不用\"简单\"\"轻松\"\"一键\"这类词\n\n功能信息：\n{粘贴}",
+    "note": "判断指引是否合格：新手照着做，中间不用问人。",
+    "favorite": false,
+    "copyCount": 0,
+    "createdAt": "2026-11-22T05:30:00.000Z",
+    "updatedAt": "2026-11-22T05:30:00.000Z"
+  },
+  {
+    "id": "pv2-mp-10",
+    "title": "埋点与数据看板",
+    "category": "小程序开发",
+    "tags": [
+      "埋点",
+      "数据",
+      "指标"
+    ],
+    "scenario": "上线后不知道用户在哪一步流失",
+    "body": "请为这个小程序设计埋点方案：\n\n1. 核心漏斗（按业务定）\n   打开 → 首屏浏览 → 进入详情 → 加购/收藏 → 提交订单 → 支付成功\n   每一步给出：事件名、触发时机、关键参数\n\n2. 事件命名规范\n   {模块}_{动作}，例如 goods_detail_view、cart_add_click\n   参数统一：页面路径、来源渠道、商品 id、用户标识（脱敏）\n\n3. 需要监控的指标\n   - 首屏加载时间（分位数 P50 / P95）\n   - 各步转化率与流失率\n   - 页面停留时长\n   - 接口错误率与耗时\n\n4. 上报策略\n   - 关键事件立即上报\n   - 普通埋点批量合并，减少请求\n   - 失败重试一次，不无限重试\n\n请输出：事件表（事件名 / 触发 / 参数 / 用途）+ 一个可用的看板结构。",
+    "note": "埋点先定漏斗再定事件，不然会埋一堆没用的点。",
+    "favorite": false,
+    "copyCount": 0,
+    "createdAt": "2026-11-22T03:00:00.000Z",
+    "updatedAt": "2026-11-22T03:00:00.000Z"
+  },
+  {
+    "id": "pv2-ec-10",
+    "title": "私域社群文案（不像广告）",
+    "category": "电商文案",
+    "tags": [
+      "私域",
+      "社群",
+      "复购"
+    ],
+    "scenario": "群里一发广告就掉人，没人互动",
+    "body": "请写三条社群文案，目标是把群从\"广告群\"变成\"有用的群\"：\n\n内容配比（每天 3 条）：\n1. 有用型（提供价值）：一条与品类相关的实用知识或小技巧\n2. 互动型（引发回应）：一个简单问题或投票，回答成本低\n3. 转化型（卖货）：一条产品推荐，带明确利益点\n\n写作要求：\n- 口语，像朋友转发，不用商品页语言\n- 每条不超过 100 字\n- 不用\"各位家人\"\"亲们\"\n- 转化型必须给一个\"只有群里才有\"的理由\n- 不在同一天连发两条推销\n\n禁忌：\n- 刷屏式连发\n- 纯链接无说明\n- 用\"最后一天\"制造假紧迫\n\n请输出三条，并标注发送时间。",
+    "note": "社群掉人的核心原因是\"没有理由留下\"，不是广告太多。",
+    "favorite": false,
+    "copyCount": 0,
+    "createdAt": "2026-11-22T00:30:00.000Z",
+    "updatedAt": "2026-11-22T00:30:00.000Z"
+  },
+  {
+    "id": "pv2-eci-10",
+    "title": "食品与饮品食欲感图",
+    "category": "电商图片",
+    "tags": [
+      "美食",
+      "食欲",
+      "质感"
+    ],
+    "scenario": "食品图拍得干，看不出好吃",
+    "body": "生成一张{食品/饮品}的食欲感产品图：\n\n必备元素（至少三项）：\n- 水汽或冷凝水珠（冷饮）/ 热气（热食）\n- 表面高光（油光、糖霜、茶汤透亮）\n- 质感细节（颗粒、纹理、层次）\n- 轻微的不完美（一滴溢出的酱汁、一片歪斜的配料）\n\n光：侧逆光为主，让高光通透；补一点柔光避免死黑\n背景：{深色木纹 / 浅色石材 / 纯色}，与食物形成冷暖对比\n镜头：45 度或微距特写，浅景深，焦点落在最有食欲的一处\n色彩：饱和度略高但不失真，暖调为主\n\n要求：\n- 食材本色准确，不偏色\n- 液体有流动感与透光感\n- 蒸汽或水珠要自然，不糊成一片白\n\n不要：塑料感、过度锐化、摆盘过于工整像模型、出现文字。",
+    "note": "食欲感公式：水汽 + 高光 + 一点不完美。",
+    "favorite": true,
+    "copyCount": 0,
+    "createdAt": "2026-11-21T22:00:00.000Z",
+    "updatedAt": "2026-11-21T22:00:00.000Z"
+  },
+  {
+    "id": "pv2-gam-10",
+    "title": "本地化文案与术语统一",
+    "category": "游戏开发",
+    "tags": [
+      "本地化",
+      "文案",
+      "术语"
+    ],
+    "scenario": "文本又长又硬，UI 放不下，翻译后更糟",
+    "body": "请做本地化文案整理：\n\n一、长度约束\n- 按钮文字 ≤ 6 字\n- 提示语 ≤ 20 字\n- 剧情单句 ≤ 30 字\n- 一次性给\"原文 + 建议缩写版\"\n\n二、术语表（必须统一）\n术语 | 英文 | 简中 | 说明 | 是否可译\n（技能、货币、等级、职业等专有名词）\n\n三、语气规范\n- UI 提示：简洁、动词开头\n- 剧情对话：符合角色身份，不用书面语\n- 系统公告：中性、明确\n\n四、待翻译文本的写法\n- 避免中文特有的四字成语和谐音梗\n- 避免依赖语序的双关\n- 数字与单位分开写\n\n请输出：术语表 + 20 条高频 UI 文案的简版 + 需要人工复核的清单。",
+    "note": "本地化最常见的坑是\"中文写太长\"，UI 直接撑爆。",
+    "favorite": false,
+    "copyCount": 0,
+    "createdAt": "2026-11-21T19:30:00.000Z",
+    "updatedAt": "2026-11-21T19:30:00.000Z"
+  },
+  {
+    "id": "pv2-img-11",
+    "title": "批量一致性：同款换色换角度",
+    "category": "AI 图像",
+    "tags": [
+      "批量",
+      "一致性",
+      "系列"
+    ],
+    "scenario": "一套图要出 6 个颜色、3 个角度，风格必须统一",
+    "body": "固定模板 + 变量位：\n\n固定部分（每次都原样保留）：\n产品描述、材质、背景处理、光线方向、构图比例、镜头、质量词\n\n变量部分（每次只改一处）：\n- 换色：main color A → main color B\n- 换角：front view / three-quarter / top-down\n- 换场景：白底 / 木桌 / 石材台面\n\n执行顺序：\n1. 先生成基准版，确认满意\n2. 锁定基准版作为参考图\n3. 每次只改一个变量，生成后与基准对比\n4. 记录每次使用的完整提示词，方便回滚\n\n要点：一次改两个变量，出问题就分不清是哪个导致的。",
+    "note": "把成功的提示词存进提示词库，是这套流程能复用的前提。",
+    "favorite": false,
+    "copyCount": 0,
+    "createdAt": "2026-11-21T17:00:00.000Z",
+    "updatedAt": "2026-11-21T17:00:00.000Z"
+  },
+  {
+    "id": "pv2-vid-11",
+    "title": "用参考视频驱动运镜",
+    "category": "AI 视频",
+    "tags": [
+      "视频参考",
+      "运镜",
+      "复刻"
+    ],
+    "scenario": "想复刻某个镜头的运动方式，但换掉画面内容",
+    "body": "以参考视频 @Video1 的镜头运动与节奏为准，生成新画面。\n\n沿用（来自参考视频）：\n- 运镜路径：{推进 / 环绕 / 跟随}\n- 运动速度与节奏\n- 镜头切换时机\n\n替换（新内容）：\n- 主体：{新主体}\n- 场景：{新场景}\n- 光线：{新光位}\n- 风格：{新风格}\n\n要求：\n- 运动轨迹与参考视频一致，不额外加运镜\n- 画面内容与参考视频完全不同\n- 时长与参考片段对齐\n\n要点：视频参考只借「怎么动」，不借「拍什么」。把这两件事分开写，成功率最高。",
+    "note": "参考视频只保留 3-8 秒的片段即可，太长模型会抓不住重点。",
+    "favorite": false,
+    "copyCount": 0,
+    "createdAt": "2026-11-21T14:30:00.000Z",
+    "updatedAt": "2026-11-21T14:30:00.000Z"
+  },
+  {
+    "id": "pv2-mus-11",
+    "title": "按画面卡点配乐",
+    "category": "AI 音乐",
+    "tags": [
+      "卡点",
+      "配乐",
+      "视频"
+    ],
+    "scenario": "给已有视频配乐，需要音乐节奏和画面动作对齐",
+    "body": "为这段视频生成配乐，要求节奏与画面动作卡点。\n\n画面节点：\n- 0s：{开场动作}\n- 2s：{第一次转场}\n- 5s：{产品出现}\n- 8s：{关键动作 / 变化}\n\n配乐要求：\n- BPM 与动作频率匹配：快切用 120+，慢镜用 70-80\n- 在 0s 给一个重音，配合开场\n- 在 2s / 5s 各给一个明确的节奏落点（鼓点或音效）\n- 8s 处加入音高上扬或配器加厚，配合高潮\n- 结尾 1 秒内收束，不要拖尾\n\n风格：{电子 / 流行 / 氛围}\n人声：无\n\n要点：先把画面节点写清楚，再让模型按点设计，比生成后再剪辑对齐省事。",
+    "note": "卡点不准时，优先调节 BPM 而不是靠后期拉伸。",
+    "favorite": false,
+    "copyCount": 0,
+    "createdAt": "2026-11-21T12:00:00.000Z",
+    "updatedAt": "2026-11-21T12:00:00.000Z"
+  },
+  {
+    "id": "pv2-nov-11",
+    "title": "设定命名与名词表",
+    "category": "AI 小说",
+    "tags": [
+      "设定",
+      "命名",
+      "世界观"
+    ],
+    "scenario": "世界观名词越写越乱，读者记不住",
+    "body": "为这个世界观建立名词表，统一命名风格：\n\n命名规则（选一种主风格）：\n- 音译古风：两到三字，多用开口音（如\"墟渊\"\"长风阁\"）\n- 意象组合：两个具体名词拼接（如\"铁鸦\"\"灰潮\"）\n- 体系化：同一类事物共用前缀（如\"三等\"\"七阶\"）\n\n名词表格式：\n名称 | 类别（地名/组织/器物/能力） | 一句话定义 | 首次出现章节 | 是否已解释\n\n要求：\n1. 同一类事物命名风格必须统一，不要混着来\n2. 每个名词只承担一个含义，不做多义复用\n3. 生僻字控制在全文 3 个以内\n4. 首次出现时用一句话让读者明白它是什么，不要连续抛三个新名词\n\n自查：把所有名词列出来，遮住解释，看能不能分清谁是谁。",
+    "note": "读者记不住的名字，等于没写。",
+    "favorite": false,
+    "copyCount": 0,
+    "createdAt": "2026-11-21T09:30:00.000Z",
+    "updatedAt": "2026-11-21T09:30:00.000Z"
+  },
+  {
+    "id": "pv2-wri-11",
+    "title": "会议议程与纪要",
+    "category": "AI 写作",
+    "tags": [
+      "会议",
+      "议程",
+      "纪要"
+    ],
+    "scenario": "会开完没结论，纪要写完没人认",
+    "body": "一、会前议程（提前发）：\n- 会议目标：一句话（这次会要产出什么）\n- 议题列表：每项标注时长、负责人、需要的决策\n- 需要提前准备的材料\n- 预计结束时间\n\n二、会后纪要（24 小时内发）：\n1. 会议结论（3 条以内，明确的决定）\n2. 待办事项表：事项 | 负责人 | 截止时间 | 验收标准\n3. 未决事项（写明为什么没定、什么时候定）\n4. 分歧记录（谁的什么意见，保留备查）\n\n写作要求：\n- 结论用陈述句，不用\"讨论了…\"\n- 每条待办必须有一个人的名字，不能写\"团队\"\n- 截止时间精确到日\n- 纪要不超过一页\n\n会议记录：\n{粘贴} ",
+    "note": "纪要里出现\"相关同事\"\"后续跟进\"，就等于没有责任人。",
+    "favorite": false,
+    "copyCount": 0,
+    "createdAt": "2026-11-21T07:00:00.000Z",
+    "updatedAt": "2026-11-21T07:00:00.000Z"
+  },
+  {
+    "id": "pv2-mp-11",
+    "title": "界面规范与组件复用",
+    "category": "小程序开发",
+    "tags": [
+      "UI",
+      "规范",
+      "组件"
+    ],
+    "scenario": "页面之间风格不统一，改一处要改十处",
+    "body": "请为小程序建立一套基础设计规范：\n\n1. 尺寸与间距\n   - 基准 750rpx 设计稿\n   - 间距用 8 的倍数：8 / 16 / 24 / 32 rpx\n   - 页面左右边距统一 24rpx\n\n2. 字阶\n   - 标题 36rpx / 正文 28rpx / 辅助 24rpx\n   - 行高 1.5 倍\n   - 最多三种字重\n\n3. 色彩\n   - 主色 1 个、辅助色 1-2 个、中性色 4 阶\n   - 语义色：成功 / 警告 / 错误\n   - 不使用纯黑纯白，用近黑近白\n\n4. 组件清单\n   按钮（主/次/文字/危险）、输入框、列表项、卡片、空状态、加载、弹层、标签\n\n要求：\n- 每个组件给出状态（默认/按下/禁用/加载）\n- 组件抽成自定义组件，页面只引用不复制\n- 所有颜色、字号定义成变量，不硬编码\n\n请输出规范表 + 组件目录结构。",
+    "note": "规范的价值在于\"改一处生效全局\"，硬编码会毁掉这个价值。",
+    "favorite": false,
+    "copyCount": 0,
+    "createdAt": "2026-11-21T04:30:00.000Z",
+    "updatedAt": "2026-11-21T04:30:00.000Z"
+  },
+  {
+    "id": "pv2-ec-11",
+    "title": "新品首发文案",
+    "category": "电商文案",
+    "tags": [
+      "新品",
+      "首发",
+      "上市"
+    ],
+    "scenario": "新品上市，讲不清\"为什么要买新的\"",
+    "body": "请为新品「{产品}」写首发文案，重点回答\"为什么现在要买\"：\n\n必须回答三个问题：\n1. 解决了什么旧问题（与市面常见方案对比）\n2. 凭什么能做到（一个具体的技术/工艺/设计差异）\n3. 首发期买有什么不一样（价格、权益、限量）\n\n文案层次：\n- 一句话定位（是什么，给谁用）\n- 三个差异点（每个一句 + 一个可验证细节）\n- 首发权益（明确到金额与时间）\n- 一句行动指引\n\n要求：\n- 不说\"全新升级\"\"焕新上市\"这类空话\n- 差异点必须具体到能被感知（材质、结构、尺寸、口感）\n- 不贬低竞品，只描述差异\n- 全文 300 字内\n\n请同时给出：朋友圈版（3 行）+ 详情页首屏版（一句主标题 + 三条要点）。",
+    "note": "新品文案最容易失败在\"只说新，不说为什么值得换\"。",
+    "favorite": false,
+    "copyCount": 0,
+    "createdAt": "2026-11-21T02:00:00.000Z",
+    "updatedAt": "2026-11-21T02:00:00.000Z"
+  },
+  {
+    "id": "pv2-eci-11",
+    "title": "透明底产品图与自然投影",
+    "category": "电商图片",
+    "tags": [
+      "透明底",
+      "抠图",
+      "投影"
+    ],
+    "scenario": "需要把产品放到各种背景上，还要有落地感",
+    "body": "生成一张透明背景的产品图：\n\n主体：{产品}，正面或 45 度，完整居中\n背景：完全透明（不要白底、不要渐变、不要场景）\n边缘：干净锐利，无白边、无残留背景色\n光：柔和的正面主光 + 轻微顶光，产品有体积感\n比例：1:1，四周留 8% 安全边距\n\n投影处理：\n- 默认不加投影，保持纯透明\n- 如需落地感，另生成一版带柔和接触阴影的（contact shadow, soft, directly under the product）\n\n注意：\n- 玻璃、透明材质要保留透光与折射\n- 金属要保留环境反射，否则会显得像塑料\n- 边缘发丝、绒毛类最难抠，建议加 slightly soft edges\n\n用途：电商后台主图、详情页图层、海报合成素材。",
+    "note": "透明底图的价值是能复用到任何背景，边缘干净比什么都重要。",
+    "favorite": false,
+    "copyCount": 0,
+    "createdAt": "2026-11-20T23:30:00.000Z",
+    "updatedAt": "2026-11-20T23:30:00.000Z"
+  },
+  {
+    "id": "pv2-img-12",
+    "title": "参考图风格锁定（图生图 + 风格参考）",
+    "category": "AI 图像",
+    "tags": [
+      "参考图",
+      "风格",
+      "迁移"
+    ],
+    "scenario": "有一张很喜欢的图，想用它的画风画别的内容",
+    "body": "请参考这张图的画风，生成新的画面内容。\n\n需要沿用的（从参考图提取）：\n- 笔触与质感：{例如 厚涂油画、颗粒感、纸纹}\n- 色彩体系：{例如 低饱和莫兰迪 + 一点赭石}\n- 光影逻辑：{例如 单一侧光、暗部通透}\n- 画面密度：{例如 留白多、元素少}\n\n需要替换的（新内容）：\n主体：{新主体}\n场景：{新场景}\n\n不要沿用参考图的：具体人物、具体构图、原始文字。\n\n要求：整体观感与参考图属于同一系列，但内容完全不同。\n\n要点：把「沿用什么」拆成笔触、色彩、光影、密度四项，比笼统说「照这个风格」稳定得多。",
+    "note": "风格参考适合用「图生图 + 低重绘幅度」，直接文生图很难对上。",
+    "favorite": false,
+    "copyCount": 0,
+    "createdAt": "2026-11-20T18:30:00.000Z",
+    "updatedAt": "2026-11-20T18:30:00.000Z"
+  },
+  {
+    "id": "pv2-mus-12",
+    "title": "Extend 续写：把歌接长",
+    "category": "AI 音乐",
+    "tags": [
+      "Extend",
+      "续写",
+      "长曲"
+    ],
+    "scenario": "生成的片段只有 1-2 分钟，需要补成完整歌曲",
+    "body": "在指定时间点续写，先写\"这一段要做什么\"，再写音乐细节：\n\n[Bridge] 从接点开始：\n- 换和弦进行（vi-IV-I-V），比副歌更疏\n- 配器减薄：撤掉鼓，只留钢琴与人声\n- 前 8 小节保持张力，后 8 小节逐步加回乐器\n- 结束在一个延音和弦上，导入最后的副歌\n- 不要重复上一段副歌\n\n[Final Chorus]：\n- 比上一段副歌升半音\n- 全配器 + 每句都叠和声\n- 钩子句重复三次\n- 第三次重复前撤掉一小节鼓\n[Outro] 渐弱 10 秒，保留 {乐器} 延音\n\n要点：\n1. 续写点不要取整十秒，要选在乐句自然结束处\n2. 每次只延长一段，听完接缝再继续\n3. 链 3-5 次可以得到 3-4 分钟的完整歌",
+    "note": "接缝突兀就回退一段重写，不要在多段之后才检查。",
+    "favorite": false,
+    "copyCount": 0,
+    "createdAt": "2026-11-20T13:30:00.000Z",
+    "updatedAt": "2026-11-20T13:30:00.000Z"
+  },
+  {
+    "id": "pv2-nov-12",
+    "title": "长篇一致性自检",
+    "category": "AI 小说",
+    "tags": [
+      "一致性",
+      "自检",
+      "长篇"
+    ],
+    "scenario": "写到几十万字，前后设定开始打架",
+    "body": "请对以下内容做一致性检查，逐项列出冲突点：\n\n1. 人物：年龄、外貌、口头禅、家庭关系、能力上限\n2. 时间线：事件发生顺序、季节、间隔天数是否合理\n3. 地理：地点之间的距离与移动所需时间是否矛盾\n4. 能力规则：金手指的边界是否被突破过\n5. 称谓：同一人物在不同章节的称呼是否统一\n6. 已死/已离开的角色是否又被写活\n7. 物品：关键道具的数量、位置、损耗是否连贯\n\n输出格式：\n冲突项 | 章节 A 的说法 | 章节 B 的说法 | 建议统一为\n\n补充：\n- 专有名词大小写、译名统一\n- 每卷结束时跑一次全量检查\n- 建立\"人物状态表\"，记录每章末尾每个人的位置与状态",
+    "note": "长篇崩设定是必然的，靠台账而不是靠记忆。",
+    "favorite": false,
+    "copyCount": 0,
+    "createdAt": "2026-11-20T11:00:00.000Z",
+    "updatedAt": "2026-11-20T11:00:00.000Z"
+  },
+  {
+    "id": "pv2-wri-12",
+    "title": "长文逻辑重构（素材 → 结构）",
+    "category": "AI 写作",
+    "tags": [
+      "结构",
+      "长文",
+      "重构"
+    ],
+    "scenario": "手上一堆零散素材，不知道怎么组织成一篇完整长文",
+    "body": "我给你一批零散素材，请先输出结构，再写正文。\n\n第一步：只输出结构（不要写正文）\n- 一句话主旨\n- 3-5 个分论点，每个分论点一句话\n- 每个分论点下挂哪些素材（用编号指代）\n- 素材之间的逻辑关系（并列 / 递进 / 因果 / 转折）\n- 哪些素材用不上，为什么\n\n第二步：确认结构后写正文\n- 每个分论点一段或两段\n- 论点句放段首\n- 素材作为论据，删掉与论点无关的部分\n- 段与段之间用一句话过渡\n- 全文 2000-3000 字\n\n第三步：自检\n- 每个分论点是否都有支撑\n- 有没有重复表达同一个意思的段落\n- 删掉任意一段，论证是否仍然成立\n\n我的素材：\n{粘贴}",
+    "note": "先定结构再写正文，能省掉一半返工。",
+    "favorite": true,
+    "copyCount": 0,
+    "createdAt": "2026-11-20T08:30:00.000Z",
+    "updatedAt": "2026-11-20T08:30:00.000Z"
+  },
+  {
+    "id": "pv2-eci-12",
+    "title": "主图留字位版式设计",
+    "category": "电商图片",
+    "tags": [
+      "版式",
+      "留白",
+      "主图"
+    ],
+    "scenario": "生成的图很满，后期没地方放文字",
+    "body": "生成一张为后期加字预留空间的主图：\n\n构图分区：\n- 主体区：产品置于画面左下或右下，占 45-55%\n- 留白区：另一侧保留干净的低信息区域，占 25-35%\n- 底部条：底部留一条 12-18% 高度的区域，供后期加利益点\n\n留白区要求：\n- 干净、低对比度、无杂物\n- 不要放装饰元素\n- 亮度与主体形成对比，保证文字可读\n\n提示词里明确写上：\nclear empty space on the {left / right} side for text overlay, no text in the image, low detail area\n\n比例：1:1（主图标准），尺寸按平台要求（常见 800×800 起，高清建议 1000×1000 以上）\n\n不要：文字、logo、水印、边框、过度装饰。\n\n后续排版建议：主文案放在留白区上半，利益点放底部条。",
+    "note": "先想好字放哪，再让 AI 生成图，能省掉后期反复重做。",
+    "favorite": false,
+    "copyCount": 0,
+    "createdAt": "2026-11-20T01:00:00.000Z",
+    "updatedAt": "2026-11-20T01:00:00.000Z"
+  },
+  {
+    "id": "pv2-gam-12",
+    "title": "版本里程碑与排期",
+    "category": "游戏开发",
+    "tags": [
+      "排期",
+      "里程碑",
+      "项目管理"
+    ],
+    "scenario": "开发排期一拖再拖，不知道卡在哪",
+    "body": "请为这个游戏项目制定里程碑：\n\n阶段划分（按最小可玩推进）：\nM1 可玩原型（2-3 周）：核心循环跑通，色块美术\nM2 垂直切片（4-6 周）：一个完整关卡，含美术、音效、UI 的最终品质\nM3 内容扩充（6-8 周）：扩展关卡与系统，验证内容产能\nM4 打磨与测试（3-4 周）：性能、平衡、Bug 修复\nM5 上线准备（2 周）：商店素材、合规、埋点、灰度\n\n每个里程碑写明：\n- 交付物（可验收的具体产物）\n- 验收标准（怎么判断完成）\n- 依赖项与风险\n- 负责人\n\n排期原则：\n- 每个里程碑都要\"可玩\"，不是\"可看\"\n- 预留 20% 缓冲\n- 风险项前置，不要放在最后\n- 内容产能要在 M3 验证，不要到 M4 才发现做不完\n\n请输出：甘特式时间表 + 风险清单 + 每个里程碑的\"砍功能\"预案。",
+    "note": "游戏项目最常见的失败是\"内容产能没验证就开始量产\"。",
+    "favorite": false,
+    "copyCount": 0,
+    "createdAt": "2026-11-19T22:30:00.000Z",
+    "updatedAt": "2026-11-19T22:30:00.000Z"
+  },
+  {
+    "id": "pv-img-02",
+    "title": "角色一致性设定图（三视图 + 面部特写）",
+    "category": "AI 图像",
+    "tags": [
+      "角色",
+      "一致性",
+      "三视图"
+    ],
+    "scenario": "做短剧、漫画、小说插图时，保证同一角色跨镜头不崩脸",
+    "body": "请生成一张角色设定板：左侧为肩部以上的正面面部特写，右侧为同一角色的正面、侧面、背面三视图。\n\n角色设定：\n- 性别 / 年龄：28 岁女性\n- 脸型与五官：鹅蛋脸，窄双眼皮，鼻梁挺直，薄唇\n- 发型：齐肩黑直发，中分\n- 身高体型：168cm，偏瘦\n- 服装：藏青色立领衬衫，米色长裤\n\n要求：\n1. 三视图人物的比例、发型、服装细节完全一致，姿势为标准站立 A-pose。\n2. 纯浅灰背景，均匀柔光，无投影干扰。\n3. 面部特写需清晰呈现五官结构，便于后续作为参考图。\n4. 不添加文字、道具、装饰元素。",
+    "note": "后续每个镜头都挂这张图做参考图，人物才稳。换装时只改服装描述，五官与体型描述原样保留。",
+    "favorite": true,
+    "copyCount": 0,
+    "createdAt": "2026-11-19T17:30:00.000Z",
+    "updatedAt": "2026-11-19T17:30:00.000Z"
+  },
+  {
+    "id": "pv-img-03",
+    "title": "照片转插画（保结构改画风）",
+    "category": "AI 图像",
+    "tags": [
+      "图生图",
+      "风格迁移",
+      "插画"
+    ],
+    "scenario": "把实拍照片变成插画 / 国潮 / 水彩风格，用于海报与封面",
+    "body": "参考这张照片，保留人物姿态、面部朝向、服装轮廓和画面构图关系，把画风转换为【国潮插画】。\n\n具体要求：\n- 线条：勾勒清晰的墨线轮廓，线条有粗细变化\n- 上色：平涂为主，局部渐变，色彩饱和度中高\n- 背景：简化为概括性色块与装饰纹样，去掉照片里的杂物\n- 光影：弱化真实光影，保留两到三档明暗层次\n- 质感：宣纸颗粒感\n\n不得改变：人物五官比例、手指数量、身体结构、服装主要款式。\n不要添加：文字、水印、边框。",
+    "note": "图生图的关键是把「保什么、改什么」写清楚，否则模型会把结构一起重画。",
+    "favorite": false,
+    "copyCount": 0,
+    "createdAt": "2026-11-19T15:00:00.000Z",
+    "updatedAt": "2026-11-19T15:00:00.000Z"
+  },
+  {
+    "id": "pv-img-04",
+    "title": "负面提示词清单（人像 / 商品通用）",
+    "category": "AI 图像",
+    "tags": [
+      "负面提示",
+      "质量",
+      "兜底"
+    ],
+    "scenario": "出图总出现畸形手、糊脸、多余物件时，用它兜底",
+    "body": "负面提示词（Negative prompt）：\n\n质量类：low quality, blurry, jpeg artifacts, pixelated, oversharpened, noisy\n结构类：bad anatomy, extra fingers, missing fingers, fused fingers, deformed hands, extra limbs, malformed face, asymmetric eyes, twisted neck\n画面类：watermark, signature, text, logo, frame, border, cropped, out of frame\n风格类：oversaturated, washed out, flat lighting, plastic skin, uncanny\n内容类：duplicate subject, extra person, clutter, messy background\n\n使用建议：\n1. 图生图 / 精修时只保留与你当前问题相关的 8-12 个，堆太多会削弱主体表现。\n2. 人像必带：bad anatomy, extra fingers, malformed face。\n3. 商品图必带：text, logo（除非需要保留品牌标识）。",
+    "note": "",
+    "favorite": false,
+    "copyCount": 0,
+    "createdAt": "2026-11-19T12:30:00.000Z",
+    "updatedAt": "2026-11-19T12:30:00.000Z"
+  },
+  {
+    "id": "pv-img-05",
+    "title": "海报主视觉：留白与文字位预留",
+    "category": "AI 图像",
+    "tags": [
+      "海报",
+      "主视觉",
+      "版式"
+    ],
+    "scenario": "需要一张能压住标题文字的海报底图，而不是满屏元素",
+    "body": "生成一张竖版海报主视觉，比例 3:4。\n\n画面：{主体描述}，位于画面右侧三分之一，左侧保持大面积留白（约占画面 40%），留白区域为低对比度渐变背景，便于后期压标题文字。\n光影：左上方柔光，主体边缘有轮廓光把主体与背景分离。\n色调：{主色}为主，辅助色不超过两种。\n风格：{写实摄影 / 扁平插画 / 国潮}。\n\n不要生成任何文字、字母、logo、水印。\n构图要求：主体不居中，视线方向朝向留白区域，形成视觉引导。",
+    "note": "让 AI 只出「干净底图」，文字和排版在设计工具里做，比让模型直接写字可靠得多。",
+    "favorite": false,
+    "copyCount": 0,
+    "createdAt": "2026-11-19T10:00:00.000Z",
+    "updatedAt": "2026-11-19T10:00:00.000Z"
+  },
+  {
+    "id": "pv-vid-01",
+    "title": "文生视频五要素镜头描述",
+    "category": "AI 视频",
+    "tags": [
+      "文生视频",
+      "运镜",
+      "镜头"
+    ],
+    "scenario": "可灵 / 即梦 / Runway 等平台的通用写法",
+    "body": "公式：主体 + 动作 + 场景 + 运镜 + 光线（+ 画质）\n\n示例：\n一只橘猫在雨后的老巷里小跑 ｜\n低机位跟拍，镜头随猫前移 ｜\n青石板反光，路灯暖光从侧后方打来，浅景深 ｜\n电影感色调，4K，轻微手持晃动\n\n写作规则：\n1. 一条提示词只写一个主要动作。一边打电话、一边走路、一边看表，一定会糊。\n2. 运镜只给一个方向：推、拉、摇、移、跟、环绕，选一个。\n3. 光线写清来源和方向，不要只写「氛围好」。\n4. 中文平台（可灵、即梦、通义万相）用中文写场景与运镜，理解更准。\n5. 想做长片，用多段 5-10 秒分别生成再剪辑，不要指望一条提示词出长镜头。",
+    "note": "",
+    "favorite": true,
+    "copyCount": 0,
+    "createdAt": "2026-11-19T07:30:00.000Z",
+    "updatedAt": "2026-11-19T07:30:00.000Z"
+  },
+  {
+    "id": "pv-vid-02",
+    "title": "图生视频：锁住首帧，只写动作",
+    "category": "AI 视频",
+    "tags": [
+      "图生视频",
+      "首帧",
+      "动作"
+    ],
+    "scenario": "已有满意的图片，想让它动起来：产品展示、人像微动、场景延展",
+    "body": "参考图作为首帧，请严格保持画面中的人物外貌、服装、构图和背景不变，只生成以下动态：\n\n动作：人物缓慢转头看向镜头，发丝轻微飘动，眨眼一次\n镜头：固定机位，极缓慢推近（幅度约 10%）\n光线：保持原图的侧逆光，光斑随动作轻微移动\n时长：5 秒\n节奏：前半段静止，第 3 秒开始转头，结尾定格\n\n不要出现：换脸、五官变形、手部结构变化、背景大幅改变、镜头剧烈运动。",
+    "note": "图生视频最容易翻车的是「人物变脸」。把「保持什么不变」写在最前面，比写动作更重要。",
+    "favorite": true,
+    "copyCount": 0,
+    "createdAt": "2026-11-19T05:00:00.000Z",
+    "updatedAt": "2026-11-19T05:00:00.000Z"
+  },
+  {
+    "id": "pv-vid-03",
+    "title": "分镜脚本：把一个故事拆成 5 秒镜头",
+    "category": "AI 视频",
+    "tags": [
+      "分镜",
+      "脚本",
+      "叙事"
+    ],
+    "scenario": "做短剧、产品故事片、Vlog 开场，需要成套可生成的镜头",
+    "body": "你是短剧分镜师。把我给的故事拆成 6-8 个镜头，每个镜头 5 秒，输出可直接用于 AI 视频生成的描述。\n\n每个镜头必须包含：\n- 镜号\n- 景别（远景 / 全景 / 中景 / 近景 / 特写）\n- 画面：主体、动作、场景\n- 运镜：推 / 拉 / 摇 / 移 / 跟 / 固定，选一个\n- 光线：光源方向与色调\n- 时长（秒）\n- 台词或字幕（如有）\n- 与上一镜的衔接方式（切 / 叠化 / 动作接动作）\n\n规则：\n1. 相邻镜头景别要有变化，不要连续三个全景。\n2. 每个镜头只承载一个信息点。\n3. 人物首次出场给中景，情绪高点给特写。\n4. 结尾必须有一个收束镜头。",
+    "note": "分镜定稿后再批量生成，比边生成边改省一半时间。",
+    "favorite": false,
+    "copyCount": 0,
+    "createdAt": "2026-11-19T02:30:00.000Z",
+    "updatedAt": "2026-11-19T02:30:00.000Z"
+  },
+  {
+    "id": "pv-vid-04",
+    "title": "首尾帧变形转场",
+    "category": "AI 视频",
+    "tags": [
+      "首尾帧",
+      "转场",
+      "变形"
+    ],
+    "scenario": "产品变形、场景穿越、季节变化这类转场镜头",
+    "body": "使用首尾帧模式：第一帧为图 A，最后一帧为图 B。\n\n转场描述：\n从 A 到 B 的过程中，画面沿着{路径}自然过渡：{中间状态 1} → {中间状态 2} → 到达 B。\n\n要求：\n- 主体在两张图中的位置、大小尽量接近，避免跳变。\n- 过渡过程中保持画面稳定，不要出现镜头剧烈移动。\n- 中间状态写具体（例如：花瓣逐渐变为雪片，暖色渐变为冷蓝）。\n- 时长 5 秒，匀速过渡。\n\n不要：闪烁、跳帧、主体消失再出现、画幅变化。",
+    "note": "首尾帧适合做「变形」「转换」类镜头。两张图主体位置差太多，中间就会糊成一团。",
+    "favorite": false,
+    "copyCount": 0,
+    "createdAt": "2026-11-19T00:00:00.000Z",
+    "updatedAt": "2026-11-19T00:00:00.000Z"
+  },
+  {
+    "id": "pv-mus-01",
+    "title": "Suno 风格提示词五段式",
+    "category": "AI 音乐",
+    "tags": [
+      "Suno",
+      "风格标签",
+      "音乐"
+    ],
+    "scenario": "用 AI 生成歌曲时，稳定控制曲风、情绪和听感",
+    "body": "格式：曲风 + 年代 → 主题 → 情绪 → 主奏乐器 → 节奏、人声与制作质感\n\n模板：\n{曲风}，关于{主题}的歌曲，情绪是{情绪}，主奏乐器是{乐器}，{节奏描述}的节奏，{男声 / 女声}演唱，整体听感{制作质感}。\n\n示例：\ncity pop，关于夏日傍晚海边散步的歌曲，情绪轻松带一点怀旧，主奏乐器是电钢琴和萨克斯，中速节奏、鼓点轻快，女声演唱，整体听感像 80 年代复古录音。\n\n要点：\n1. 曲风写具体：不要只写「流行」，写 synth-pop、90 年代港风、lo-fi hip hop。\n2. 一次最多 3 个主奏元素，塞七八种乐器结果是谁都听不清。\n3. 用排除法：「不要电音鼓点」「不要高音爆发」，比反复强调要什么更有效。\n4. 调版本时固定一半、只改一半（保留曲风和情绪，只换乐器或节奏），才听得出差别。",
+    "note": "风格字段用英文标签、歌词用中文，两者分开写效果最好。",
+    "favorite": true,
+    "copyCount": 0,
+    "createdAt": "2026-11-18T19:00:00.000Z",
+    "updatedAt": "2026-11-18T19:00:00.000Z"
+  },
+  {
+    "id": "pv-mus-02",
+    "title": "歌词结构标注与分段",
+    "category": "AI 音乐",
+    "tags": [
+      "歌词",
+      "结构",
+      "Suno"
+    ],
+    "scenario": "让模型理解主歌、副歌、桥段，避免一口气唱完没有起伏",
+    "body": "请按以下结构写歌词，并用方括号标注段落：\n\n[Intro] 1-2 句氛围铺垫\n[Verse] 主歌，4 句，叙事，交代场景\n[Pre-Chorus] 2 句，情绪抬升\n[Chorus] 副歌，4 句，核心情绪，可重复\n[Verse] 第二段主歌，4 句，推进情节\n[Bridge] 2-3 句，转折或反思\n[Chorus] 重复副歌\n[Outro] 1-2 句收尾，留余味\n\n主题：{主题}\n情绪：{情绪}\n语言风格：口语化、有画面感，避免堆砌形容词\n每句 8-14 字，副歌可更短、更有记忆点。\n\n要求：押韵自然，不强行凑韵脚；副歌每句结构相近，便于演唱。",
+    "note": "段落标记直接写进歌词框，模型对结构的理解会明显变好。",
+    "favorite": false,
+    "copyCount": 0,
+    "createdAt": "2026-11-18T16:30:00.000Z",
+    "updatedAt": "2026-11-18T16:30:00.000Z"
+  },
+  {
+    "id": "pv-mus-03",
+    "title": "竖线分层写法（中文歌 / 国风戏腔）",
+    "category": "AI 音乐",
+    "tags": [
+      "国风",
+      "戏腔",
+      "进阶"
+    ],
+    "scenario": "中文歌、戏腔、翻唱改编，需要把各维度分开控制",
+    "body": "用竖线把五个板块隔开，让模型分层读取，避免标签糊成一团：\n\n曲风 | 人声 | 速度 | 配器 | 混音氛围\n\n示例：\n国风流行 | 女主唱，戏腔点缀副歌，气声柔和 | 中慢速，约 78 BPM | 古筝、竹笛、弦乐铺底 | 温暖、留白多、混响干净\n\n要点：\n1. 竖线内只放同一维度的词，不要混。\n2. 人声一栏写清楚：性别、唱法（气声 / 戏腔 / 说唱）、情绪。\n3. 配器不超过三件，宁可少而清晰。\n4. 混音氛围决定「高级感」，写干净、颗粒、复古磁带这类质感词。",
+    "note": "比逗号堆砌更容易得到稳定成品，尤其适合中文歌。",
+    "favorite": false,
+    "copyCount": 0,
+    "createdAt": "2026-11-18T14:00:00.000Z",
+    "updatedAt": "2026-11-18T14:00:00.000Z"
+  },
+  {
+    "id": "pv-nov-01",
+    "title": "人物卡生成（欲望 · 恐惧 · 口头禅）",
+    "category": "AI 小说",
+    "tags": [
+      "人物",
+      "设定",
+      "小说"
+    ],
+    "scenario": "开篇前把主要人物立住，避免写到中期人设崩塌",
+    "body": "请为我的小说设计一张人物卡。\n\n人物定位：{主角 / 反派 / 重要配角}\n基本信息：姓名、年龄、身份、外貌特征\n性格关键词：{3 个}\n\n请补充：\n1. 说话方式与两个口头禅（要具体到句式，不要写「说话幽默」）\n2. 核心欲望（他想要什么）与最大恐惧（他怕失去什么）\n3. 与主角的关系，以及最可能爆发冲突的点\n4. 一个能体现性格的小习惯（动作或癖好）\n5. 压力下的行为模式 vs 日常行为模式的差异\n\n要求：\n- 不用「善良」「勇敢」「聪明」这类空泛词，必须用具体行为体现。\n- 每个优点都要配一个阴影面（例如果断对应独断）。\n- 不写「父母双亡」「天选之子」这类套路背景，除非有反转设计。",
+    "note": "",
+    "favorite": true,
+    "copyCount": 0,
+    "createdAt": "2026-11-18T11:30:00.000Z",
+    "updatedAt": "2026-11-18T11:30:00.000Z"
+  },
+  {
+    "id": "pv-nov-02",
+    "title": "全书骨架与卷纲拆解",
+    "category": "AI 小说",
+    "tags": [
+      "大纲",
+      "结构",
+      "长篇"
+    ],
+    "scenario": "长篇开坑，先定方向再动笔",
+    "body": "你是资深网文编辑。基于以下信息，输出全书骨架与第一卷卷纲。\n\n题材与风格：{题材}，{风格关键词}\n主角设定：{贴入人物卡}\n核心冲突：主角想要{目标}，但{阻碍}。\n篇幅预期：{总字数 / 章节数}\n\n输出：\n一、全书三段式骨架\n- 起势：主角的处境、被打破的日常、第一个不可逆选择\n- 扩张：势力、关系、认知的扩展，主要对手登场，两次重大失败\n- 收束：真相揭示、代价、最终选择\n\n每个阶段列出：主角目标、主要对手、不可逆变化、读者期待。\n\n二、第一卷卷纲\n拆成 4 个阶段，每阶段至少一次失败和一次认知变化。\n不要出现「只换地点不换冲突」的重复结构。\n\n三、风险提示\n指出这个设定最容易写崩的三个地方。",
+    "note": "大纲阶段就把「不可逆变化」标出来，能避免写到中期原地打转。",
+    "favorite": false,
+    "copyCount": 0,
+    "createdAt": "2026-11-18T09:00:00.000Z",
+    "updatedAt": "2026-11-18T09:00:00.000Z"
+  },
+  {
+    "id": "pv-nov-03",
+    "title": "单章细纲（目标 · 冲突 · 伏笔 · 钩子）",
+    "category": "AI 小说",
+    "tags": [
+      "章节",
+      "细纲",
+      "节奏"
+    ],
+    "scenario": "每天开写前，先把这一章要干什么写清楚",
+    "body": "《{作品名}》第 {N} 章细纲。\n\n本卷目标：{本卷目标}\n上一章结尾原文：{贴入上一章最后 200 字}\n本章需要推进的线：{主线 / 关系线 / 悬念线，选 1-2 条}\n\n请输出：\n1. 一句话章节目标\n2. 出场人物及各自当前状态\n3. 一到三个场景（地点、参与人、冲突）\n4. 本章埋下或回收的伏笔\n5. 结尾钩子\n\n要求：\n- 本章只推进一到两条线，不要塞进太多事件。\n- 不新增未在设定中出现的重要角色。\n- 总字数控制在 400 字以内。\n- 结尾钩子不要用「就在这时，门外传来脚步声」这类套路。",
+    "note": "贴上一章最后 200 字，是解决前后接不上最直接的办法。",
+    "favorite": true,
+    "copyCount": 0,
+    "createdAt": "2026-11-18T06:30:00.000Z",
+    "updatedAt": "2026-11-18T06:30:00.000Z"
+  },
+  {
+    "id": "pv-nov-04",
+    "title": "去 AI 味改写",
+    "category": "AI 小说",
+    "tags": [
+      "改写",
+      "文风",
+      "去AI味"
+    ],
+    "scenario": "AI 初稿读起来像说明文，需要改成有体温的叙述",
+    "body": "请改写下面这段文字，去掉 AI 腔，保留全部情节信息。\n\n具体处理：\n1. 删掉总结性、评价性句子（「这让他意识到……」「由此可见……」）。\n2. 把抽象情绪换成具体动作和生理反应（不写「他很紧张」，写「他把杯子放下，又拿起来」）。\n3. 减少「仿佛」「似乎」「宛如」这类比喻连接词，一段最多一次。\n4. 长句拆短，避免三个以上逗号连成的复句。\n5. 对话去掉解释性修饰，只留人物说出的话和必要动作。\n6. 保留原文的段落顺序和关键信息，不新增情节。\n\n输出：改写后的正文。不要附修改说明。",
+    "note": "一次只改一段，改完对照原文核对信息有没有丢。",
+    "favorite": false,
+    "copyCount": 0,
+    "createdAt": "2026-11-18T04:00:00.000Z",
+    "updatedAt": "2026-11-18T04:00:00.000Z"
+  },
+  {
+    "id": "pv-nov-05",
+    "title": "世界观铁规则设定",
+    "category": "AI 小说",
+    "tags": [
+      "世界观",
+      "设定",
+      "一致性"
+    ],
+    "scenario": "玄幻、科幻、悬疑类，避免后期设定自相矛盾",
+    "body": "请帮我建立这个世界的规则体系，重点是「不能破」的铁规则。\n\n世界基调：{题材与时代}\n力量 / 技术体系：{核心设定}\n\n输出：\n1. 三条铁规则：这个世界绝对不可能发生的事，以及违反会有什么后果\n2. 力量 / 技术的代价：使用它要付出什么（体力、寿命、社会关系、道德）\n3. 层级与上限：普通人、中层、顶层的具体能力边界，用可比较的例子说明\n4. 社会结构：谁掌握资源，谁被排斥，规则对普通人的日常影响\n5. 三个容易写崩的地方：后续剧情最可能破坏设定的点\n\n要求：每条规则都要能对应到具体剧情后果，不要只写概念。",
+    "note": "铁规则越早确定，后面越不容易为了爽点自毁设定。",
+    "favorite": false,
+    "copyCount": 0,
+    "createdAt": "2026-11-18T01:30:00.000Z",
+    "updatedAt": "2026-11-18T01:30:00.000Z"
+  },
+  {
+    "id": "pv-wri-01",
+    "title": "公众号长文结构骨架",
+    "category": "AI 写作",
+    "tags": [
+      "长文",
+      "结构",
+      "公众号"
+    ],
+    "scenario": "写深度文章、行业分析、经验总结",
+    "body": "你是擅长长文的编辑。基于以下素材，写一篇 1500-2000 字的文章。\n\n主题：{主题}\n读者：{目标读者}，他们的痛点是{痛点}\n核心观点：{一句话结论}\n\n结构要求：\n1. 开头（150 字内）：用一个具体场景或反常识事实切入，不要写「随着……的发展」。\n2. 主体分 3 个小节，每节一个小标题：\n   - 第一节：摆现象（有数据或例子）\n   - 第二节：拆原因（给出你的解释框架）\n   - 第三节：给方法（可执行的步骤，至少三步）\n3. 结尾（100 字内）：回扣开头的场景，给一句能被引用的话。\n\n写作要求：\n- 每段不超过 4 行，长句拆短。\n- 每个观点后面必须跟一个例子或数字，没有就标注「待补充」。\n- 不用「赋能」「抓手」「闭环」这类黑话。",
+    "note": "",
+    "favorite": true,
+    "copyCount": 0,
+    "createdAt": "2026-11-17T23:00:00.000Z",
+    "updatedAt": "2026-11-17T23:00:00.000Z"
+  },
+  {
+    "id": "pv-wri-02",
+    "title": "风格仿写（按特征而非人名）",
+    "category": "AI 写作",
+    "tags": [
+      "仿写",
+      "文风",
+      "语气"
+    ],
+    "scenario": "需要某一种笔调，但不想被模型套模板腔",
+    "body": "请按以下文风特征改写我的文字，不要模仿任何具体作者：\n\n文风特征：\n- 句长：短句为主，平均 15 字以内，偶尔一个长句推进\n- 人称：第一人称，克制，不抒情\n- 用词：口语化但准确，不用网络热词和成语堆砌\n- 节奏：信息密度高，每段只讲一件事\n- 情绪：不外露，通过细节透露\n- 结尾：不下结论，留一个具体画面\n\n原文：{贴入}\n要求：保留全部事实信息，只改表达方式，字数浮动不超过 15%。",
+    "note": "用特征描述代替「写得像某某」，既稳定也更安全。",
+    "favorite": false,
+    "copyCount": 0,
+    "createdAt": "2026-11-17T20:30:00.000Z",
+    "updatedAt": "2026-11-17T20:30:00.000Z"
+  },
+  {
+    "id": "pv-wri-03",
+    "title": "口播稿改写（可念、可听）",
+    "category": "AI 写作",
+    "tags": [
+      "口播",
+      "短视频",
+      "口语"
+    ],
+    "scenario": "短视频、直播、课程讲解的逐字稿",
+    "body": "把下面的书面稿改写成口播稿，要求念出来顺、听一遍就懂。\n\n改写规则：\n1. 每句不超过 20 字，一句话一个意思。\n2. 把书面词换成口语：进行改做、此外改另外、因此改所以。\n3. 每 2-3 句加一个停顿点，用逗号或句号断开，方便换气。\n4. 开头 3 秒必须给出钩子：一个问题、一个数字或一个反常识结论。\n5. 关键信息重复一次，用不同说法。\n6. 结尾给一个明确动作指令。\n\n输出：纯口播文本，不加标注、不加括号说明。",
+    "note": "",
+    "favorite": false,
+    "copyCount": 0,
+    "createdAt": "2026-11-17T18:00:00.000Z",
+    "updatedAt": "2026-11-17T18:00:00.000Z"
+  },
+  {
+    "id": "pv-mp-01",
+    "title": "小程序需求澄清 → PRD",
+    "category": "小程序开发",
+    "tags": [
+      "小程序",
+      "PRD",
+      "需求"
+    ],
+    "scenario": "有一个想法，先把它变成能开发、能验收的文档",
+    "body": "你是产品经理。我要做一个微信小程序：{一句话描述}。\n\n先不要写代码。请按以下顺序输出：\n\n一、目标用户与核心场景\n- 谁会用、什么情况下用、用完得到什么\n\n二、MVP 范围\n- 只保留跑通核心闭环必需的页面和功能，列出页面清单\n- 明确本期不做什么（至少 3 条）\n\n三、每个页面的信息结构与交互\n- 页面名称、核心元素、主要操作、跳转关系\n\n四、数据模型\n- 需要存的实体、字段、关系\n\n五、风险与依赖\n- 需要哪些资质 / 接口 / 服务，哪些需要用户授权\n\n要求：不确定的地方标「待确认」，不要编造具体数据或政策条款。",
+    "note": "先出 PRD 再让 AI 写代码，能减少一半返工。",
+    "favorite": true,
+    "copyCount": 0,
+    "createdAt": "2026-11-17T15:30:00.000Z",
+    "updatedAt": "2026-11-17T15:30:00.000Z"
+  },
+  {
+    "id": "pv-mp-02",
+    "title": "Vibe Coding 启动提示词",
+    "category": "小程序开发",
+    "tags": [
+      "编程",
+      "项目",
+      "里程碑"
+    ],
+    "scenario": "用 AI 编程工具（Codex / CodeBuddy 等）从零搭一个小程序",
+    "body": "项目目录：{绝对路径}\n在这个目录下有产品文档：{文件名}。\n\n请按以下里程碑逐步开发微信小程序「{名称}」：\n1. 工程初始化 + 设计系统（颜色、字号、间距、通用组件）\n2. 首页 + 核心功能主流程\n3. 核心操作页（创建 / 提交，先不做图片上传）\n4. 图片与备注\n5. 分享卡片\n6. 个人中心\n7. 动效与细节打磨\n\n规则：\n- 每完成一个里程碑，先自测再进入下一个，不要一次性改完所有文件。\n- 所有页面文案集中在一处配置，便于统一修改。\n- 不引入未经确认的第三方库。\n- 遇到需要我提供的信息（AppID、接口地址），先停下来问我。",
+    "note": "按里程碑推进，比「帮我做一个完整小程序」稳定得多。",
+    "favorite": true,
+    "copyCount": 0,
+    "createdAt": "2026-11-17T13:00:00.000Z",
+    "updatedAt": "2026-11-17T13:00:00.000Z"
+  },
+  {
+    "id": "pv-mp-03",
+    "title": "单页面代码生成（结构 + 交互 + 校验）",
+    "category": "小程序开发",
+    "tags": [
+      "编程",
+      "页面",
+      "组件"
+    ],
+    "scenario": "已有项目框架，只需要新增或改造一个页面",
+    "body": "在现有小程序项目中新增页面：{页面名}。\n\n页面职责：{一句话说明}\n进入方式：{从哪个页面跳转，带什么参数}\n\n请输出：\n1. 页面结构（WXML / JSX），按「顶部导航区 / 内容区 / 底部操作区」分区\n2. 状态与交互：需要哪些 data、每个操作触发什么变化\n3. 接口调用：先写 mock 数据，接口地址留占位\n4. 边界处理：空数据、加载中、失败重试、超长文本截断\n5. 样式：沿用项目已有的设计变量，不要新增色值\n\n约束：\n- 不修改其他页面的现有逻辑。\n- 列表使用分页加载，每页 20 条。\n- 所有用户输入做长度与格式校验，错误提示文案给全。\n- 代码直接给出完整文件内容，不要给片段。",
+    "note": "让 AI 输出完整文件而不是片段，能省掉大量手工拼接。",
+    "favorite": false,
+    "copyCount": 0,
+    "createdAt": "2026-11-17T10:30:00.000Z",
+    "updatedAt": "2026-11-17T10:30:00.000Z"
+  },
+  {
+    "id": "pv-mp-04",
+    "title": "Bug 定位（先证据后结论）",
+    "category": "小程序开发",
+    "tags": [
+      "调试",
+      "Bug",
+      "排障"
+    ],
+    "scenario": "线上或开发者工具里报错，需要快速定位而不是盲改",
+    "body": "我在小程序里遇到这个问题：{现象}\n报错信息：{完整报错}\n出现条件：{机型 / 系统 / 操作路径}\n相关代码：{贴入}\n\n请按以下顺序处理：\n1. 先列出最可能的 3 个原因，按可能性排序\n2. 对每个原因给出验证方法（看哪条日志、改哪一处、怎么复现）\n3. 等我确认原因后，再给修复代码\n4. 修复代码只改相关部分，并说明改动影响范围\n\n不要：一次性重写整个文件；猜测没有给到的代码；编造不存在的 API。",
+    "note": "先说验证方法再改代码，能避免「改十处还是没好」。",
+    "favorite": false,
+    "copyCount": 0,
+    "createdAt": "2026-11-17T08:00:00.000Z",
+    "updatedAt": "2026-11-17T08:00:00.000Z"
+  },
+  {
+    "id": "pv-ec-01",
+    "title": "详情页五屏结构（可直接交设计排版）",
+    "category": "电商文案",
+    "tags": [
+      "详情页",
+      "文案",
+      "转化"
+    ],
+    "scenario": "新品上架、老品翻新，需要成套详情页文案",
+    "body": "请为下面这款产品写一套电商详情页文案。\n\n产品：{产品名}\n目标人群：{人群}\n核心卖点：{3 个}\n价格带：{价格}\n\n按屏输出，每屏给：主标题（12 字内）、副标题（20 字内）、正文（40-60 字）、画面建议（给设计的一句话）。\n\n第 1 屏 首屏钩子：解决什么具体烦恼，不写品牌历史\n第 2 屏 场景代入：一天中真实的使用时刻，要有画面感\n第 3 屏 卖点拆解：三个卖点各一屏，统一结构「参数 → 对你的意义 → 对比参照」\n第 4 屏 打消顾虑：针对这个价位最常见的 3 个疑虑逐一回应\n第 5 屏 信任背书：资质、售后政策，只用可验证信息\n\n最后附 5 条主图角标文案，每条 6 字内。\n\n禁止：最 / 第一 / 国家级等极限词；医疗或功效承诺；编造销量与检测数据。",
+    "note": "参数一定要翻成人话，例如「45 分贝」后面跟一句「相当于图书馆翻书声」。",
+    "favorite": true,
+    "copyCount": 0,
+    "createdAt": "2026-11-17T05:30:00.000Z",
+    "updatedAt": "2026-11-17T05:30:00.000Z"
+  },
+  {
+    "id": "pv-ec-02",
+    "title": "卖点翻译器（参数 → 用户意义）",
+    "category": "电商文案",
+    "tags": [
+      "卖点",
+      "转化",
+      "文案"
+    ],
+    "scenario": "手上有一堆参数，但不知道怎么写成让人想买的话",
+    "body": "把下面这些产品参数，翻译成用户能感知的利益点。\n\n参数：{粘贴参数表}\n\n对每个参数输出三行：\n1. 参数原值（照抄，不改）\n2. 对你意味着什么（一句人话，带具体场景）\n3. 对比参照（和什么比、好多少，用生活化类比）\n\n示例格式：\n- 电池 5000mAh\n- 早上满电出门，通勤刷视频加导航，到家电量还剩一半\n- 相当于普通手机多撑 4 小时，一个硬币厚度的机身里塞进去的\n\n要求：\n- 不夸大，不写「颠覆」「革命性」。\n- 没有对比数据的参数，只写意义，不编数字。\n- 按重要性排序，把最能打动人的放第一条。",
+    "note": "",
+    "favorite": false,
+    "copyCount": 0,
+    "createdAt": "2026-11-17T03:00:00.000Z",
+    "updatedAt": "2026-11-17T03:00:00.000Z"
+  },
+  {
+    "id": "pv-ec-03",
+    "title": "平台合规改写（去极限词）",
+    "category": "电商文案",
+    "tags": [
+      "合规",
+      "改写",
+      "电商"
+    ],
+    "scenario": "文案里有违规风险表述，需要安全改写但保住卖点",
+    "body": "请检查并改写下面的电商文案，确保符合平台广告用语规范。\n\n原文：{贴入}\n\n处理规则：\n1. 删除或替换绝对化用语：最、第一、唯一、顶级、国家级、极致、100%\n2. 删除无法证实的功效承诺：治疗、根治、永久、立竿见影、零风险\n3. 删除编造的权威背书：无出处的「专家推荐」「机构认证」\n4. 数字必须有出处，没有就改成模糊但真实的表述\n5. 比较性表述必须有可比对象和依据，否则改成自身描述\n\n输出：\n1. 改写后的文案\n2. 逐条列出改动点：原词 → 改成什么 → 原因\n3. 仍然存在的风险点（如果有），标注出来让我确认\n\n不要为了合规删掉核心卖点，优先用「限定条件 + 客观描述」的方式保留信息。",
+    "note": "定稿前对照平台最新广告用语规范再自查一遍，模型给的判断只能作参考。",
+    "favorite": false,
+    "copyCount": 0,
+    "createdAt": "2026-11-17T00:30:00.000Z",
+    "updatedAt": "2026-11-17T00:30:00.000Z"
+  },
+  {
+    "id": "pv-eci-01",
+    "title": "白底主图（平台通用 packshot）",
+    "category": "电商图片",
+    "tags": [
+      "白底图",
+      "主图",
+      "商品摄影"
+    ],
+    "scenario": "电商平台上架的标准主图，需要纯白背景且商品不被改形",
+    "body": "为上传的商品图生成电商白底主图。\n\n要求：\n- 纯白背景（#FFFFFF，无缝，不带灰调）\n- 商品居中，占画面约 85%，四周留白均匀，不裁切\n- 柔和影棚布光（大面积柔光箱），商品正下方保留真实接触阴影\n- 正面微侧 3/4 角度，细节锐利，色彩真实中性\n- 比例 1:1\n\n严格保持：商品外观轮廓、颜色、标签文字、品牌 logo、材质质感、比例完全一致。\n\n不要：文字、水印、边框、道具、多余物件、多余反光、背景渐变。",
+    "note": "「纯白」和「白色」是两回事，必须写 #FFFFFF。再加「无道具」能挡住模型自作主张加装饰。",
+    "favorite": true,
+    "copyCount": 0,
+    "createdAt": "2026-11-16T22:00:00.000Z",
+    "updatedAt": "2026-11-16T22:00:00.000Z"
+  },
+  {
+    "id": "pv-eci-02",
+    "title": "场景图：把商品放进生活",
+    "category": "电商图片",
+    "tags": [
+      "场景图",
+      "生活方式",
+      "商品图"
+    ],
+    "scenario": "详情页第二屏、种草图、社媒配图",
+    "body": "生成一张生活方式场景图，商品为画面主体。\n\n商品：{商品}\n场景：{例如：北欧风客厅的木质餐桌，午后}\n光线：自然光从左侧窗户射入，柔和，暖调，有窗棂投影\n机位：45 度俯拍，商品位于画面黄金分割点\n景深：背景轻微虚化（bokeh），商品全清晰\n色调：{暖米色 / 冷灰 / 原木}\n\n要求：\n- 商品是唯一清晰的焦点，所有道具都退到背景\n- 道具只做气氛，不抢主体，数量不超过 3 件\n- 保留商品原有形状、颜色、标签、logo 不变\n- 不添加文字和水印",
+    "note": "道具越多，商品越容易被模型改形，控制在 3 件以内。",
+    "favorite": false,
+    "copyCount": 0,
+    "createdAt": "2026-11-16T19:30:00.000Z",
+    "updatedAt": "2026-11-16T19:30:00.000Z"
+  },
+  {
+    "id": "pv-eci-03",
+    "title": "多角度成套图（一次生成一套）",
+    "category": "电商图片",
+    "tags": [
+      "成套图",
+      "多角度",
+      "一致性"
+    ],
+    "scenario": "需要同一商品的主图、侧面、细节、俯视一整套",
+    "body": "以这张商品图为基准，生成 5 张同款商品图，保持外观完全一致，只改变机位：\n\n1. 正面平视（eye level，正面）\n2. 45 度侧前视角（three-quarter，略高于视平线）\n3. 正侧面（side profile，平视）\n4. 俯视（top-down，正上方）\n5. 细节微距（聚焦 {具体部位}，浅景深）\n\n统一要求：\n- 纯白背景，同款柔光，同一阴影方向\n- 商品占比 85%，居中不裁切\n- 颜色、标签、logo、材质与基准图完全一致\n- 1:1 比例\n\n一次输出全部 5 张，风格必须统一，不能出现每张光位不同的情况。",
+    "note": "同一提示词只换机位描述，是保证成套图一致最省事的做法。",
+    "favorite": false,
+    "copyCount": 0,
+    "createdAt": "2026-11-16T17:00:00.000Z",
+    "updatedAt": "2026-11-16T17:00:00.000Z"
+  },
+  {
+    "id": "pv-eci-04",
+    "title": "功能卖点长图（详情页竖图）",
+    "category": "电商图片",
+    "tags": [
+      "详情页",
+      "长图",
+      "卖点图"
+    ],
+    "scenario": "详情页里解释结构、工艺、使用方法的长图",
+    "body": "生成一张电商详情页用的竖版功能说明图，比例 1:2。\n\n画面结构（自上而下三段）：\n1. 顶部：商品 45 度主视图，占画面上部 40%，纯浅灰背景\n2. 中部：结构拆解示意图，商品局部放大 + 引线标注位置\n3. 底部：使用场景小图，占 25%\n\n要求：\n- 背景统一为浅灰到白的柔和渐变\n- 引线、标注框用细线，颜色取自商品主色\n- 标注文字由我后期添加，画面里不要出现任何文字\n- 商品保持原有外观、比例、颜色不变\n- 整体风格干净、专业，适合详情页第三到五屏",
+    "note": "让模型只出图不出字，标注和文案自己在设计工具里排版，可读性和合规都可控。",
+    "favorite": false,
+    "copyCount": 0,
+    "createdAt": "2026-11-16T14:30:00.000Z",
+    "updatedAt": "2026-11-16T14:30:00.000Z"
+  },
+  {
+    "id": "pv-gam-01",
+    "title": "首版可玩原型（五要素）",
+    "category": "游戏开发",
+    "tags": [
+      "游戏",
+      "原型",
+      "玩法"
+    ],
+    "scenario": "有游戏想法，想先做出能玩的东西验证手感",
+    "body": "帮我做一个可玩原型，用以下五要素定义：\n\n品类：{例如：俯视角生存}\n核心机制：{白天搜集资源，夜晚守住篝火}\n操作方式：{WASD 移动，鼠标瞄准射击}\n胜负条件：{撑过 7 个夜晚获胜；篝火熄灭即失败}\n美术风格：{低饱和像素风，橙蓝双色为主}\n\n要求：\n- 只做核心循环，不做菜单、存档、设置\n- 数值先给一组能跑通的占位值，后面再调\n- 所有可调参数集中在一个配置文件里\n- 先保证能玩 3 分钟，再考虑加内容\n\n不要在第一版里塞入剧情、成就、商店。",
+    "note": "首版越小越好。范围失控是项目死掉的第一原因。",
+    "favorite": true,
+    "copyCount": 0,
+    "createdAt": "2026-11-16T12:00:00.000Z",
+    "updatedAt": "2026-11-16T12:00:00.000Z"
+  },
+  {
+    "id": "pv-gam-02",
+    "title": "核心循环与系统拆解",
+    "category": "游戏开发",
+    "tags": [
+      "玩法设计",
+      "系统",
+      "策划案"
+    ],
+    "scenario": "原型验证过，需要把玩法扩展成完整系统",
+    "body": "你是玩法策划。基于这个原型：{贴入玩法描述}，输出系统拆解文档。\n\n一、核心循环\n- 30 秒循环（玩家每半分钟在做什么）\n- 5 分钟循环（一局内的节奏起伏）\n- 长期循环（跨局的成长与目标）\n\n二、系统清单\n逐个列出资源系统、战斗系统、成长系统、关卡系统，每个写：\n- 输入（玩家做什么）\n- 规则（判定逻辑）\n- 输出（反馈给玩家什么）\n- 与其他系统的耦合点\n\n三、正反馈与负反馈\n- 玩家做对了什么会被奖励\n- 卡关时有哪些缓冲机制\n\n四、数值骨架\n- 给出关键数值之间的关系（不要求精确，但要能跑通）\n- 标出最容易被打破平衡的三个点\n\n要求：每个系统都能对应到玩家的具体操作，不要写空概念。",
+    "note": "",
+    "favorite": false,
+    "copyCount": 0,
+    "createdAt": "2026-11-16T09:30:00.000Z",
+    "updatedAt": "2026-11-16T09:30:00.000Z"
+  },
+  {
+    "id": "pv-gam-03",
+    "title": "关卡与难度曲线设计",
+    "category": "游戏开发",
+    "tags": [
+      "关卡",
+      "难度",
+      "节奏"
+    ],
+    "scenario": "需要设计 10 关，让难度平滑上升又不劝退",
+    "body": "为这款游戏设计 10 个关卡的难度曲线。\n\n游戏核心机制：{描述}\n玩家单关时长目标：{例如 3-5 分钟}\n\n每个关卡输出：\n- 关卡编号与主题（一句话）\n- 新引入的元素（每关最多一个新机制）\n- 敌人 / 障碍配置（数量与类型）\n- 通关条件\n- 预计失败次数（第 1 关 0-1 次，第 10 关 3-5 次）\n- 给玩家的喘息点在哪里\n\n曲线规则：\n1. 第 1-2 关教学，不惩罚失败\n2. 每 3 关做一次难度小高峰，紧接着给一个缓冲关\n3. 新机制引入后，至少留 2 关让它被充分练习\n4. 第 9-10 关组合已有机制，不再引入新东西\n\n最后标注：哪一关最可能让玩家流失，以及为什么。",
+    "note": "",
+    "favorite": false,
+    "copyCount": 0,
+    "createdAt": "2026-11-16T07:00:00.000Z",
+    "updatedAt": "2026-11-16T07:00:00.000Z"
+  },
+  {
+    "id": "pv-gam-04",
+    "title": "AI 美术资产清单（可直接批量出图）",
+    "category": "游戏开发",
+    "tags": [
+      "美术",
+      "资产",
+      "批量"
+    ],
+    "scenario": "需要成套游戏素材，但不知道要出多少张图",
+    "body": "为这款游戏列一份美术资产清单，按出图优先级排序。\n\n游戏：{类型与题材}\n画风：{风格关键词}，{色彩约束}\n\n请按下表输出，每行一个资产：\n资产名 | 类型（角色 / 道具 / 场景 / UI）| 用途 | 尺寸比例 | 出图提示词要点 | 优先级\n\n要求：\n1. 角色类必须包含正面站立、侧面、背面三视图，以及 2-3 个动作帧\n2. 道具类按使用频率排序，先出高频道具\n3. 场景类标注是否需要无缝平铺\n4. UI 元素单独列出（按钮、图标、边框、血条）\n5. 每条提示词要点写清：主体、视角、背景处理（透明底 / 纯色底）\n\n最后给出批量出图的统一后缀词，保证全套风格一致。",
+    "note": "先把清单定下来再批量出图，比想到哪出到哪省一大截返工。",
+    "favorite": false,
+    "copyCount": 0,
+    "createdAt": "2026-11-16T04:30:00.000Z",
+    "updatedAt": "2026-11-16T04:30:00.000Z"
+  }
+];
+
+function seedData(){
+  return SEED.map(function(it, i){
+    var t = new Date(Date.now() - (SEED.length - i) * 2.5 * 3600 * 1000).toISOString();
+    return normalize(Object.assign({}, it, { createdAt: t, updatedAt: t }));
+  });
+}
+
+/* ================= 筛选与排序 ================= */
+function resetFilters(silent){
+  state.filters = { q:'', category:'all', tags:[], favOnly:false };
+  el.q.value = '';
+  el.qClear.hidden = true;
+  if (!silent) { renderAll(); }
+}
+function visibleList(){
+  var f = state.filters;
+  var q = (f.q || '').trim().toLowerCase();
+  var list = state.prompts.filter(function(p){
+    if (f.category !== 'all' && p.category !== f.category) return false;
+    if (f.favOnly && !p.favorite) return false;
+    if (f.tags.length && !f.tags.some(function(t){ return p.tags.indexOf(t) >= 0; })) return false;
+    if (q){
+      var hay = (p.title + ' ' + p.body + ' ' + p.scenario + ' ' + p.note + ' ' + p.category + ' ' + p.tags.join(' ')).toLowerCase();
+      if (hay.indexOf(q) < 0) return false;
+    }
+    return true;
+  });
+  var s = state.sort;
+  list.sort(function(a, b){
+    switch (s){
+      case 'created_desc': return b.createdAt.localeCompare(a.createdAt);
+      case 'created_asc': return a.createdAt.localeCompare(b.createdAt);
+      case 'used': return (b.copyCount - a.copyCount) || b.updatedAt.localeCompare(a.updatedAt);
+      case 'title': return a.title.localeCompare(b.title, 'zh-Hans-CN');
+      case 'category': return a.category.localeCompare(b.category, 'zh-Hans-CN') || a.title.localeCompare(b.title, 'zh-Hans-CN');
+      default: return b.updatedAt.localeCompare(a.updatedAt);
+    }
+  });
+  if (state.pinFav){
+    list = list.filter(function(p){ return p.favorite; }).concat(list.filter(function(p){ return !p.favorite; }));
+  }
+  return list;
+}
+function getPrompt(id){
+  for (var i = 0; i < state.prompts.length; i++) if (state.prompts[i].id === id) return state.prompts[i];
+  return null;
+}
+
+/* ================= 智能搜索：自然语言 → 相关度 ================= */
+/* 用途词典：把大白话里的「想做的东西」映射到分类，弥补字面匹配的盲区 */
+var SMART_INTENT = {
+  'AI 图像': ['画', '绘图', '插画', '海报', '主图', '封面', '封面图', '头像', 'logo', '标志', '图标', '构图', '光影', '风格', '图片', '图像', '出图', '修图', '抠图', '换背景', '扩图', '三视图', '视觉', '配色', '字体', '照片', '拍照', '壁纸', '配图'],
+  'AI 视频': ['视频', '短剧', '剪辑', '镜头', '运镜', '分镜', '口播', '数字人', '广告片', '转场', '动画', '片头', '一镜到底', '动起来', '画面'],
+  'AI 音乐': ['音乐', '歌曲', '作曲', '配乐', 'bgm', '旋律', '歌词', '编曲', '说唱', '戏腔', '翻唱', 'jingle', '音效', '主题曲'],
+  'AI 小说': ['小说', '网文', '故事', '剧情', '人物', '角色', '章节', '开篇', '伏笔', '爽点', '悬疑', '感情线', '世界观', '爽文'],
+  'AI 写作': ['写作', '文章', '周报', '总结', '汇报', '演讲稿', '简历', '通知', '公文', '纪要', '大纲', '课程', '培训', '知乎', '公众号', '通稿', '说明书'],
+  '电商文案': ['卖点', '标题', '详情页', '促销', '直播', '话术', '评价', '客服', '售后', '带货', '转化', '社群', '新品', '测评', '商品', '文案'],
+  '电商图片': ['商品图', '产品图', '白底', '模特', '平铺', '细节图', '套装', '赠品', '尺寸图', '换色', '食欲', '透明底', '包装', '衣服', '服装', '穿搭', '鞋', '包包'],
+  '小程序开发': ['小程序', '开发', '接口', '数据库', '云开发', '登录', '支付', '订阅', '埋点', '审核', '性能', '代码', 'bug', '上线'],
+  '游戏开发': ['游戏', '关卡', '技能', '数值', '新手引导', '玩法', 'boss', '战斗', '付费', '策划', '原型', '美术']
+};
+
+var SMART_EXAMPLES = [
+  '给新品做一套电商主图',
+  '写一段 30 秒短视频的分镜',
+  '做一首国风背景音乐',
+  '把本周工作整理成周报',
+  '小程序接支付要注意什么',
+  '设计游戏的新手引导'
+];
+
+var SMART_STOPCHAR = '的了是在和与就也都还我你他她它这那吗呢吧啊呀哦么着过把被很更最又再才只便一不没有会能要想给让到从对为以所之';
+
+function hasStopChar(g){
+  for (var i = 0; i < g.length; i++) if (SMART_STOPCHAR.indexOf(g.charAt(i)) >= 0) return true;
+  return false;
+}
+
+/* 中文按相邻两字切分（bigram），英文/数字整词保留——足以覆盖「关键词不精确」的情况 */
+function smartGrams(q){
+  var s = q.toLowerCase()
+    .replace(/[\s，。！？、；：“”‘’（）()《》【】\[\]\/\\|,\.!?;:\-_\~`·]+/g, ' ')
+    .trim();
+  var list = [], seen = {};
+  function add(g){
+    if (!g || g.length < 2 || seen[g]) return;
+    seen[g] = 1; list.push(g);
+  }
+  s.split(' ').forEach(function(seg){
+    if (!seg) return;
+    if (/^[a-z0-9]+$/.test(seg)){ add(seg); return; }
+    for (var i = 0; i + 1 < seg.length; i++) add(seg.substr(i, 2));
+  });
+  if (!list.length){
+    var compact = s.replace(/\s+/g, '');
+    if (compact) list.push(compact);
+  }
+  return list;
+}
+
+function smartHay(p){
+  return (p.title + ' ' + p.tags.join(' ') + ' ' + p.category + ' ' +
+    (p.scenario || '') + ' ' + (p.body || '') + ' ' + (p.note || '')).toLowerCase();
+}
+
+/* 搜索主流程：先按筛选条件取候选池，再逐条打分 */
+function smartSearch(q){
+  var f = state.filters;
+  var pool = state.prompts.filter(function(p){
+    if (f.category !== 'all' && p.category !== f.category) return false;
+    if (f.favOnly && !p.favorite) return false;
+    if (f.tags.length && !f.tags.some(function(t){ return p.tags.indexOf(t) >= 0; })) return false;
+    return true;
+  });
+
+  var raw = q.toLowerCase();
+  var grams = smartGrams(q);
+  var compact = raw.replace(/\s+/g, '');
+
+  // 文档频次 → IDF：越少见的词对区分度贡献越大
+  var df = {}, N = Math.max(pool.length, 1);
+  pool.forEach(function(p){
+    var hay = smartHay(p);
+    grams.forEach(function(g){ if (hay.indexOf(g) >= 0) df[g] = (df[g] || 0) + 1; });
+  });
+  function idf(g){ return Math.log(1 + N / (1 + (df[g] || 0))); }
+
+  // 用途命中：查询里出现了某分类的典型说法
+  var intent = {};
+  Object.keys(SMART_INTENT).forEach(function(c){
+    SMART_INTENT[c].forEach(function(w){
+      if (raw.indexOf(w) >= 0) intent[c] = (intent[c] || 0) + 1;
+    });
+  });
+  var intentKeys = Object.keys(intent);
+
+  var rows = [];
+  pool.forEach(function(p){
+    var title = p.title.toLowerCase(), tags = p.tags.join(' ').toLowerCase(),
+        cat = p.category.toLowerCase(), scen = (p.scenario || '').toLowerCase(),
+        body = (p.body || '').toLowerCase(), note = (p.note || '').toLowerCase();
+    var score = 0, where = [];
+
+    grams.forEach(function(g){
+      var w = idf(g);
+      if (hasStopChar(g)) w *= 0.55;   // 含虚词的字对降权
+      var got = 0, at = '';
+      if (title.indexOf(g) >= 0){ got += 15; at = '标题'; }
+      if (tags.indexOf(g) >= 0){ got += 10; at = at || '标签'; }
+      if (cat.indexOf(g) >= 0){ got += 7; at = at || '分类'; }
+      if (scen.indexOf(g) >= 0){ got += 6; at = at || '场景'; }
+      if (body.indexOf(g) >= 0){ got += 2.5; at = at || '正文'; }
+      if (note.indexOf(g) >= 0){ got += 2; at = at || '备注'; }
+      if (got && at){ score += got * w; if (where.indexOf(at) < 0) where.push(at); }
+    });
+
+    // 整串短语命中：最强的信号
+    if (compact.length >= 3){
+      if (title.indexOf(compact) >= 0){ score += 28; if (where.indexOf('标题') < 0) where.unshift('标题'); }
+      else if (scen.indexOf(compact) >= 0){ score += 14; if (where.indexOf('场景') < 0) where.push('场景'); }
+      else if (tags.indexOf(compact) >= 0){ score += 12; if (where.indexOf('标签') < 0) where.push('标签'); }
+      else if (body.indexOf(compact) >= 0){ score += 8; if (where.indexOf('正文') < 0) where.push('正文'); }
+    }
+
+    // 用途匹配：弱信号，保证「我想做个视频」能带出视频类条目
+    if (intent[p.category]) score += 12 * Math.min(intent[p.category], 3);
+    else if (intentKeys.length) score *= 0.55;   // 查询已指明用途时，跨类噪声降权
+
+    if (score > 0.5) rows.push({ p: p, score: score, where: where, intent: !!intent[p.category] });
+  });
+
+  rows.sort(function(a, b){
+    return (b.score - a.score) || b.p.updatedAt.localeCompare(a.p.updatedAt);
+  });
+
+  // 相对阈值：和头名差距过大的弱相关项直接剔除，避免长尾噪声
+  var topScore = rows.length ? rows[0].score : 1;
+  var floor = topScore * 0.12;
+  rows = rows.filter(function(r){ return r.score >= floor; });
+  var max = topScore;
+  var total = rows.length;
+  rows = rows.slice(0, 60);
+  rows.forEach(function(r){
+    r.pct = Math.max(16, Math.round(Math.sqrt(r.score / max) * 100));
+    var ws = r.where.slice(0, 3);
+    if (r.intent && ws.indexOf('用途') < 0) ws.unshift('用途');
+    r.why = ws.slice(0, 3);
+  });
+
+  return { rows: rows, total: total, soft: rows.length ? rows[0].score < 8 : true, intentCats: Object.keys(intent) };
+}
+
+/* ================= 渲染：筛选面板 ================= */
+function renderFilters(){
+  // 分类
+  var catMap = {};
+  state.prompts.forEach(function(p){ catMap[p.category] = (catMap[p.category] || 0) + 1; });
+  var cats = Object.keys(catMap).sort(function(a, b){ return a.localeCompare(b, 'zh-Hans-CN'); });
+  var html = '<button class="chip' + (state.filters.category === 'all' ? ' on' : '') + '" data-cat="all">全部 <span class="n">' + state.prompts.length + '</span></button>';
+  html += cats.map(function(c){
+    return '<button class="chip' + (state.filters.category === c ? ' on' : '') + '" data-cat="' + escHTML(c) + '">' + escHTML(c) + ' <span class="n">' + catMap[c] + '</span></button>';
+  }).join('');
+  if (!cats.length) html += '<span class="hint" style="font-size:12px;color:var(--muted)">暂无分类</span>';
+  el.catChips.innerHTML = html;
+
+  // 标签
+  var tagMap = {};
+  state.prompts.forEach(function(p){
+    p.tags.forEach(function(t){ tagMap[t] = (tagMap[t] || 0) + 1; });
+  });
+  var tags = Object.keys(tagMap).sort(function(a, b){
+    return (tagMap[b] - tagMap[a]) || a.localeCompare(b, 'zh-Hans-CN');
+  });
+  // 折叠视图：默认只展示最常用的 6 个（已选中的优先占位，保证筛选可见）
+  var allTags = tags;
+  var shownTags = allTags;
+  if (!state.tagExpand && allTags.length > 6){
+    var onTags = [], offTags = [];
+    allTags.forEach(function(t){
+      (state.filters.tags.indexOf(t) >= 0 ? onTags : offTags).push(t);
+    });
+    shownTags = onTags.concat(offTags).slice(0, Math.max(6, onTags.length));
+  } else if (state.tagExpand){
+    shownTags = allTags;
+  }
+
+  el.tagChips.innerHTML = shownTags.length
+    ? shownTags.map(function(t){
+        var on = state.filters.tags.indexOf(t) >= 0;
+        return '<button class="chip' + (on ? ' on' : '') + '" data-tag="' + escHTML(t) + '" title="#' + escHTML(t) + '（' + tagMap[t] + ' 条）">' +
+          '<span class="t">#' + escHTML(t) + '</span>' +
+          '<span class="n">' + tagMap[t] + '</span></button>';
+      }).join('')
+    : '<span class="tag-empty">暂无标签</span>';
+
+  if (el.btnTagToggle){
+    el.btnTagToggle.hidden = allTags.length <= 6;
+    el.btnTagToggle.textContent = state.tagExpand ? '收起' : '全部 ' + allTags.length;
+  }
+  el.tagChips.classList.toggle('expanded', !!state.tagExpand);
+
+  // 清空标签筛选按钮：有选中标签时才可用
+  if (el.btnReset){
+    var nTag = state.filters.tags.length;
+    el.btnReset.disabled = nTag === 0;
+    el.btnReset.textContent = nTag ? '清空标签筛选（' + nTag + '）' : '清空标签筛选';
+  }
+
+  el.favOnly.checked = state.filters.favOnly;
+  el.sortSel.value = state.sort;
+  el.pinFav.checked = state.pinFav;
+}
+
+/* ================= 渲染：统计 ================= */
+function renderStats(){
+  var total = state.prompts.length;
+  var fav = 0, copyTotal = 0, tagSet = {};
+  var catMap = {};
+  var top = null;
+  state.prompts.forEach(function(p){
+    if (p.favorite) fav++;
+    copyTotal += p.copyCount;
+    p.tags.forEach(function(t){ tagSet[t.toLowerCase()] = 1; });
+    catMap[p.category] = (catMap[p.category] || 0) + 1;
+    if (!top || p.copyCount > top.copyCount) { if (p.copyCount > 0) top = p; }
+  });
+  var arr = Object.keys(catMap).map(function(k){ return [k, catMap[k]]; }).sort(function(a, b){ return b[1] - a[1]; });
+  var max = arr.length ? arr[0][1] : 1;
+
+  var rows = arr.map(function(item){
+    var cat = item[0], n = item[1];
+    return '<button class="dist-row" data-cat="' + escHTML(cat) + '" title="筛选该分类">' +
+      '<span class="dist-name">' + escHTML(cat) + '</span>' +
+      '<span class="dist-bar"><i style="width:' + (n / max * 100).toFixed(1) + '%;--h:' + hue(cat) + '"></i></span>' +
+      '<span class="dist-n">' + n + '</span>' +
+      '</button>';
+  }).join('');
+
+  el.statsBox.innerHTML =
+    '<div class="kpis">' +
+      '<div class="kpi"><b>' + total + '</b><span>全部提示词</span></div>' +
+      '<div class="kpi"><b>' + (READONLY ? arr.length : fav) + '</b><span>' + (READONLY ? '分类数量' : '已收藏') + '</span></div>' +
+      '<div class="kpi"><b>' + Object.keys(tagSet).length + '</b><span>标签种类</span></div>' +
+      '<div class="kpi"><b>' + copyTotal + '</b><span>累计复制</span></div>' +
+    '</div>' +
+    '<div class="dist-title">分类分布</div>' +
+    '<div class="dist">' + (rows || '<span style="font-size:12px;color:var(--muted)">暂无数据</span>') + '</div>' +
+    (top ? '<div class="top-used">最常复用：<b>' + escHTML(truncate(top.title, 14)) + '</b>（' + top.copyCount + ' 次）</div>' : '');
+}
+
+/* ================= 渲染：卡片 ================= */
+function matchHTML(meta){
+  var pct = Math.max(0, Math.min(100, Math.round(meta.pct || 0)));
+  return '<div class="match">' +
+    '<div class="match-line">' +
+      '<span class="sbar"><i style="width:' + pct + '%"></i></span>' +
+      '<span class="txt">匹配度</span>' +
+      '<span class="pct">' + pct + '%</span>' +
+    '</div>' +
+    (meta.why && meta.why.length
+      ? '<div class="why">' + meta.why.map(function(w){ return '<span class="k">命中 · ' + escHTML(w) + '</span>'; }).join('') + '</div>'
+      : '') +
+  '</div>';
+}
+function cardHTML(p, q, meta){
+  var body = p.body || '（暂无正文）';
+  return '<article class="card' + (p.favorite ? ' is-fav' : '') + '" data-id="' + escHTML(p.id) + '" style="--h:' + hue(p.category) + '" tabindex="0">' +
+    '<div class="card-top">' +
+      '<span class="cat" style="--h:' + hue(p.category) + '">' + escHTML(p.category) + '</span>' +
+      (READONLY ? '' : '<button class="star' + (p.favorite ? ' on' : '') + '" data-act="fav" title="' + (p.favorite ? '取消收藏' : '收藏') + '" aria-label="收藏">' + (p.favorite ? ICON.starFill : ICON.star) + '</button>') +
+    '</div>' +
+    '<h3>' + hl(p.title, q) + '</h3>' +
+    (p.scenario ? '<p class="scenario">' + hl(p.scenario, q) + '</p>' : '') +
+    '<pre class="excerpt">' + hl(body, q) + '</pre>' +
+    (p.tags.length ? '<div class="mini-tags">' + p.tags.map(function(t){ return '<span class="tag">#' + escHTML(t) + '</span>'; }).join('') + '</div>' : '') +
+    (meta ? matchHTML(meta) : '') +
+    '<div class="card-foot">' +
+      '<span class="time" title="更新于 ' + escHTML(fmtFull(p.updatedAt)) + '">' + fmtTime(p.updatedAt) + (p.copyCount > 0 ? ' · 复用 ' + p.copyCount + ' 次' : '') + '</span>' +
+      '<div class="acts">' +
+        '<button class="ibtn" data-act="copy" title="一键复制正文" aria-label="复制">' + ICON.copy + '</button>' +
+        (READONLY ? '' :
+        '<button class="ibtn" data-act="edit" title="编辑" aria-label="编辑">' + ICON.edit + '</button>' +
+        '<button class="ibtn danger" data-act="del" title="删除" aria-label="删除">' + ICON.trash + '</button>') +
+      '</div>' +
+    '</div>' +
+  '</article>';
+}
+function emptyHTML(kind){
+  if (kind === 'nomatch'){
+    return '<div class="empty"><div class="empty-ico">🔍</div><h3>没有找到匹配的提示词</h3>' +
+      '<p>换个关键词，或者放宽筛选条件试试。</p>' +
+      '<div class="row"><button class="btn sm" data-action="clear">清空筛选</button></div></div>';
+  }
+  if (READONLY){
+    return '<div class="empty"><div class="empty-ico">✦</div><h3>暂无内容</h3>' +
+      '<p>发布方还没有上线提示词，稍后再来看看。</p></div>';
+  }
+  return '<div class="empty"><div class="empty-ico">✦</div><h3>还没有任何提示词</h3>' +
+    '<p>新建第一条，或者先载入 6 条示例，看看这套结构适不适合你。</p>' +
+    '<div class="row"><button class="btn sm primary" data-action="new">新增第一条</button>' +
+    '<button class="btn sm" data-action="seed">载入示例</button></div></div>';
+}
+function smartHintBar(){
+  return '<div class="smart-note">' +
+    '<span>试试直接描述任务：</span>' +
+    SMART_EXAMPLES.slice(0, 3).map(function(t){
+      return '<button class="ex-pill" data-ex="' + escHTML(t) + '">' + escHTML(t) + '</button>';
+    }).join('') +
+  '</div>';
+}
+function smartEmptyHTML(q, res){
+  var cats = (res.intentCats || []).slice(0, 3);
+  var tip = cats.length
+    ? '你的描述更像是在找「' + cats.join(' / ') + '」相关的内容，但没有条目把它和你的原话对上。'
+    : '换个更具体的说法会更准：把长描述里的修饰语去掉，只留「对象 + 要产出什么」，例如「白底主图」「短视频分镜」。';
+  return '<div class="empty smart-hint">' +
+    '<div class="empty-ico">🧭</div>' +
+    '<h3>没有找到相关的提示词</h3>' +
+    '<p>' + escHTML(tip) + '</p>' +
+    '<div class="row">' +
+      cats.map(function(c){ return '<button class="btn sm" data-cat="' + escHTML(c) + '">看「' + escHTML(c) + '」</button>'; }).join('') +
+      '<button class="btn sm" data-action="toKeyword">改用关键词搜索</button>' +
+      '<button class="btn sm ghost" data-action="clear">清空筛选</button>' +
+    '</div>' +
+  '</div>';
+}
+function renderList(){
+  var q = (state.filters.q || '').trim();
+  el.totalNum.textContent = state.prompts.length;
+
+  if (!state.prompts.length){
+    el.shownNum.textContent = 0;
+    el.sortHint.textContent = '';
+    el.cards.innerHTML = emptyHTML('empty');
+    return;
+  }
+
+  // 智能模式且有输入：一句话描述任务 → 按相关度排序
+  if (state.smart && q){
+    var res = smartSearch(q);
+    el.shownNum.textContent = res.total;
+    el.sortHint.textContent = '按相关度排序' + (res.soft && res.rows.length ? ' · 无精确匹配，按相近度推荐' : '');
+    if (!res.rows.length){
+      el.cards.innerHTML = smartEmptyHTML(q, res);
+      return;
+    }
+    var softNote = res.soft
+      ? '<div class="smart-note">没有完全对上的条目，下面是按相近程度排的。减少修饰语、或用更常见的说法会更准。</div>'
+      : '';
+    el.cards.innerHTML = softNote + res.rows.map(function(r){
+      return cardHTML(r.p, '', { pct: r.pct, why: r.why });
+    }).join('');
+    return;
+  }
+
+  // 关键词模式，或没有输入
+  var list = visibleList();
+  el.shownNum.textContent = list.length;
+  var hintMap = {
+    updated_desc:'按最近更新排序', created_desc:'按创建时间倒序', created_asc:'按创建时间正序',
+    used:'按复制次数排序', title:'按标题排序', category:'按分类排序'
+  };
+  el.sortHint.textContent = (state.smart && !q) ? '输入一句话描述任务，按相关度匹配' : (hintMap[state.sort] || '');
+
+  if (!list.length){
+    el.cards.innerHTML = emptyHTML('nomatch');
+    return;
+  }
+  var head = (state.smart && !q) ? smartHintBar() : '';
+  el.cards.innerHTML = head + list.map(function(p){ return cardHTML(p, q); }).join('');
+}
+function renderAll(){
+  renderFilters();
+  renderStats();
+  renderList();
+}
+
+/* ================= 复制 ================= */
+function copyText(text){
+  return new Promise(function(resolve){
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){ resolve(true); }, function(){ resolve(fallback()); });
+    } else {
+      resolve(fallback());
+    }
+    function fallback(){
+      try {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.top = '-1000px';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        ta.setSelectionRange(0, ta.value.length);
+        var ok = document.execCommand('copy');
+        document.body.removeChild(ta);
+        return ok;
+      } catch(e){ return false; }
+    }
+  });
+}
+function doCopy(id){
+  var p = getPrompt(id);
+  if (!p) return;
+  copyText(p.body).then(function(ok){
+    if (!ok){ toast('复制失败，请在详情里手动选择文本'); return; }
+    if (READONLY){   // 访客复制不改变发布方的计数，只给反馈
+      toast('已复制「' + truncate(p.title, 12) + '」');
+      return;
+    }
+    p.copyCount = (p.copyCount || 0) + 1;
+    p.lastUsedAt = new Date().toISOString();
+    save();
+    renderStats();
+    renderList();
+    var d = document.getElementById('d-copycount');
+    if (d) d.textContent = p.copyCount;
+    toast('已复制「' + truncate(p.title, 12) + '」');
+  });
+}
+
+/* ================= Toast ================= */
+var toastTimer = null;
+function toast(msg, opts){
+  opts = opts || {};
+  var wrap = el.toastWrap;
+  wrap.innerHTML = '';
+  var box = document.createElement('div');
+  box.className = 'toast';
+  var sp = document.createElement('span');
+  sp.textContent = msg;
+  box.appendChild(sp);
+  var t;
+  if (opts.label){
+    var b = document.createElement('button');
+    b.className = 'toast-btn';
+    b.textContent = opts.label;
+    b.onclick = function(){ done(); if (opts.onClick) opts.onClick(); };
+    box.appendChild(b);
+  }
+  wrap.appendChild(box);
+  clearTimeout(toastTimer);
+  t = setTimeout(done, opts.duration || 2600);
+  function done(){
+    clearTimeout(t);
+    box.classList.add('out');
+    setTimeout(function(){ if (box.parentNode) box.parentNode.removeChild(box); }, 220);
+  }
+}
+
+/* ================= 弹层 ================= */
+var overlayOpen = false;
+function openModal(html, setup){
+  el.modal.onclick = null;
+  el.modal.innerHTML = html;
+  el.overlay.hidden = false;
+  document.body.style.overflow = 'hidden';
+  requestAnimationFrame(function(){
+    el.overlay.classList.add('show');
+    overlayOpen = true;
+  });
+  el.modal.querySelectorAll('[data-close]').forEach(function(b){
+    b.onclick = closeModal;
+  });
+  if (setup) setup(el.modal);
+}
+function closeModal(){
+  if (!overlayOpen && el.overlay.hidden) return;
+  overlayOpen = false;
+  el.modal.onclick = null;
+  el.overlay.classList.remove('show');
+  document.body.style.overflow = '';
+  setTimeout(function(){
+    el.overlay.hidden = true;
+    el.modal.innerHTML = '';
+  }, 190);
+}
+el.overlay.addEventListener('mousedown', function(e){
+  if (e.target === el.overlay) closeModal();
+});
+document.addEventListener('keydown', function(e){
+  if (e.key === 'Escape' && overlayOpen) closeModal();
+});
+
+/* ================= 详情 ================= */
+function openDetail(id){
+  var p = getPrompt(id);
+  if (!p) return;
+  var tagHTML = p.tags.length
+    ? p.tags.map(function(t){ return '<span class="tag">#' + escHTML(t) + '</span>'; }).join('')
+    : '<span style="font-size:12px;color:var(--muted)">无标签</span>';
+
+  openModal(
+    '<div class="modal-head">' +
+      '<div>' +
+        '<span class="cat" style="--h:' + hue(p.category) + '">' + escHTML(p.category) + '</span>' +
+        '<h2 style="margin-top:7px">' + escHTML(p.title) + (p.favorite ? ' <span style="color:#f59e0b">★</span>' : '') + '</h2>' +
+        '<div class="sub">更新于 ' + escHTML(fmtFull(p.updatedAt)) + '</div>' +
+      '</div>' +
+      '<button class="btn icon ghost" data-close aria-label="关闭">' + ICON.x + '</button>' +
+    '</div>' +
+    '<div class="modal-body">' +
+      '<div class="meta-row">' + tagHTML + '</div>' +
+      (p.scenario ? '<div class="detail-sec"><h4>适用场景</h4><p class="txt">' + escHTML(p.scenario) + '</p></div>' : '') +
+      '<div class="detail-sec"><h4>提示词正文</h4><pre class="promptbox">' + escHTML(p.body || '（暂无正文）') + '</pre></div>' +
+      (p.note ? '<div class="detail-sec"><h4>备注</h4><p class="txt">' + escHTML(p.note) + '</p></div>' : '') +
+      '<div class="meta-line">' +
+        '<span>创建：<b>' + escHTML(fmtFull(p.createdAt)) + '</b></span>' +
+        '<span>已复制：<b id="d-copycount">' + p.copyCount + '</b> 次</span>' +
+        (p.lastUsedAt ? '<span>最近使用：<b>' + escHTML(fmtFull(p.lastUsedAt)) + '</b></span>' : '') +
+      '</div>' +
+    '</div>' +
+    '<div class="modal-foot">' +
+      '<button class="btn ghost" data-close>关闭</button>' +
+      (READONLY ? '' : '<button class="btn" data-detail-edit>编辑</button>') +
+      '<button class="btn primary" data-detail-copy>' + ICON.copy + '<span style="margin-left:2px">复制提示词</span></button>' +
+    '</div>',
+    function(m){
+      m.querySelector('[data-detail-copy]').onclick = function(){ doCopy(id); };
+      var ed = m.querySelector('[data-detail-edit]');
+      if (ed) ed.onclick = function(){ closeModal(); setTimeout(function(){ openEditor(id); }, 60); };
+    }
+  );
+}
+
+/* ================= 编辑 ================= */
+function openEditor(id){
+  var p = id ? getPrompt(id) : null;
+  var isNew = !p;
+  var d = p ? {
+    title: p.title, category: p.category, tags: p.tags.slice(),
+    scenario: p.scenario, body: p.body, note: p.note, favorite: p.favorite
+  } : {
+    title: '', category: (state.filters.category !== 'all' ? state.filters.category : ''),
+    tags: [], scenario: '', body: '', note: '', favorite: false
+  };
+
+  var catOptions = Array.from(new Set(DEFAULT_CATS.concat(state.prompts.map(function(x){ return x.category; }))))
+    .filter(Boolean)
+    .map(function(c){ return '<option value="' + escHTML(c) + '"></option>'; }).join('');
+
+  openModal(
+    '<div class="modal-head">' +
+      '<div><h2>' + (isNew ? '新增提示词' : '编辑提示词') + '</h2>' +
+      '<div class="sub">标题和正文为必填，其余可留空</div></div>' +
+      '<button class="btn icon ghost" data-close aria-label="关闭">' + ICON.x + '</button>' +
+    '</div>' +
+    '<div class="modal-body">' +
+      '<div class="field"><label>标题<span class="req">*</span></label>' +
+        '<input class="f-input" id="f-title" maxlength="120" placeholder="例如：会议纪要结构化整理"></div>' +
+      '<div class="grid2">' +
+        '<div class="field"><label>分类</label>' +
+          '<input class="f-input" id="f-category" list="catOptions" maxlength="24" placeholder="如：办公">' +
+          '<datalist id="catOptions">' + catOptions + '</datalist></div>' +
+        '<div class="field"><label>标签</label>' +
+          '<input class="f-input" id="f-tags" placeholder="用逗号分隔，如：会议,纪要,结构化">' +
+          '<div class="tag-preview" id="tagPreview"></div></div>' +
+      '</div>' +
+      '<div class="field"><label>适用场景</label>' +
+        '<input class="f-input" id="f-scenario" maxlength="400" placeholder="它在什么情况下最有用？"></div>' +
+      '<div class="field"><label>提示词正文<span class="req">*</span></label>' +
+        '<textarea class="f-textarea f-mono" id="f-body" rows="11" placeholder="把完整的提示词贴进来，包括角色设定、任务、输出格式和约束条件。"></textarea>' +
+        '<div class="hint" id="bodyCount">0 字 · 正文是唯一会被"一键复制"的内容</div></div>' +
+      '<div class="field"><label>备注</label>' +
+        '<textarea class="f-textarea" id="f-note" rows="3" placeholder="使用经验、坑、可替换的参数……"></textarea></div>' +
+      '<label class="switch" style="margin-top:2px"><input type="checkbox" id="f-favorite"><span>加入收藏</span></label>' +
+    '</div>' +
+    '<div class="modal-foot">' +
+      '<button class="btn ghost" data-close>取消</button>' +
+      '<button class="btn primary" id="f-save">' + (isNew ? '保存提示词' : '保存修改') + '</button>' +
+    '</div>',
+    function(m){
+      var fTitle = m.querySelector('#f-title');
+      var fCat = m.querySelector('#f-category');
+      var fTags = m.querySelector('#f-tags');
+      var fSc = m.querySelector('#f-scenario');
+      var fBody = m.querySelector('#f-body');
+      var fNote = m.querySelector('#f-note');
+      var fFav = m.querySelector('#f-favorite');
+      var preview = m.querySelector('#tagPreview');
+      var counter = m.querySelector('#bodyCount');
+
+      fTitle.value = d.title;
+      fCat.value = d.category;
+      fTags.value = d.tags.join(', ');
+      fSc.value = d.scenario;
+      fBody.value = d.body;
+      fNote.value = d.note;
+      fFav.checked = d.favorite;
+
+      function updatePreview(){
+        var tags = parseTags(fTags.value);
+        preview.innerHTML = tags.map(function(t){
+          return '<span class="tag">#' + escHTML(t) + '</span>';
+        }).join('');
+      }
+      function updateCount(){
+        counter.textContent = fBody.value.length + ' 字 · 正文是唯一会被"一键复制"的内容';
+      }
+      updatePreview();
+      updateCount();
+      fTags.addEventListener('input', updatePreview);
+      fBody.addEventListener('input', updateCount);
+
+      function doSave(){
+        var title = fTitle.value.trim();
+        var body = fBody.value.trim();
+        if (!title){ toast('请先填写标题'); fTitle.focus(); return; }
+        if (!body){ toast('请先填写提示词正文'); fBody.focus(); return; }
+        var now = new Date().toISOString();
+        var payload = {
+          title: title,
+          category: fCat.value.trim() || '其他',
+          tags: parseTags(fTags.value),
+          scenario: fSc.value.trim(),
+          body: fBody.value,
+          note: fNote.value.trim(),
+          favorite: fFav.checked,
+          updatedAt: now
+        };
+        var newId = null;
+        if (p){
+          Object.assign(p, payload);
+        } else {
+          var np = normalize(Object.assign({ id: uid(), createdAt: now }, payload));
+          state.prompts.unshift(np);
+          newId = np.id;
+        }
+        if (!save()) return;
+        closeModal();
+        renderAll();
+        if (newId && !visibleList().some(function(x){ return x.id === newId; })){
+          resetFilters(true);
+          renderAll();
+        }
+        toast(p ? '已保存修改' : '已新增「' + truncate(title, 12) + '」');
+      }
+
+      m.querySelector('#f-save').onclick = doSave;
+      m.addEventListener('keydown', function(e){
+        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's'){ e.preventDefault(); doSave(); }
+      });
+      setTimeout(function(){ fTitle.focus(); }, 60);
+    }
+  );
+}
+
+/* ================= 删除（可撤销） ================= */
+function removePrompt(id){
+  var idx = -1;
+  for (var i = 0; i < state.prompts.length; i++) if (state.prompts[i].id === id) { idx = i; break; }
+  if (idx < 0) return;
+  var removed = state.prompts.splice(idx, 1)[0];
+  markDeleted(removed);   // 记住这次删除，之后同步不会再把它补回来
+  save();
+  renderAll();
+  toast('已删除「' + truncate(removed.title, 12) + '」', {
+    label: '撤销',
+    duration: 8000,
+    onClick: function(){
+      state.prompts.splice(Math.min(idx, state.prompts.length), 0, removed);
+      unmarkDeleted(removed.id);
+      save();
+      renderAll();
+      toast('已恢复该提示词');
+    }
+  });
+}
+function toggleFav(id){
+  var p = getPrompt(id);
+  if (!p) return;
+  p.favorite = !p.favorite;
+  save();
+  renderAll();
+  toast(p.favorite ? '已加入收藏' : '已取消收藏', { duration: 1600 });
+}
+
+/* ================= 导入 / 导出 ================= */
+function dateStamp(){
+  var d = new Date();
+  return d.getFullYear() + pad2(d.getMonth()+1) + pad2(d.getDate());
+}
+function download(text, filename, mime){
+  var blob = new Blob([text], { type: mime || 'text/plain;charset=utf-8' });
+  var url = URL.createObjectURL(blob);
+  var a = document.createElement('a');
+  a.href = url;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  setTimeout(function(){ URL.revokeObjectURL(url); }, 1500);
+}
+function pickScope(scope){
+  if (!scope || scope === '__all') return state.prompts.slice();
+  return state.prompts.filter(function(p){ return p.category === scope; });
+}
+function safeFileName(s){
+  return String(s || '').replace(/[\\/:*?"<>|]/g, '_').slice(0, 40);
+}
+function exportJSON(scope){
+  var list = pickScope(scope);
+  if (!list.length){ toast('该范围没有可导出的数据'); return; }
+  var name = (scope && scope !== '__all') ? scope : '全部';
+  var payload = {
+    app: 'PromptVault',
+    version: 1,
+    scope: name,
+    exportedAt: new Date().toISOString(),
+    count: list.length,
+    prompts: list
+  };
+  download(JSON.stringify(payload, null, 2), '提示词-' + safeFileName(name) + '-' + dateStamp() + '.json', 'application/json;charset=utf-8');
+  toast('已导出「' + name + '」' + list.length + ' 条');
+}
+function exportMarkdown(scope){
+  var list = pickScope(scope);
+  if (!list.length){ toast('该范围没有可导出的数据'); return; }
+  var name = (scope && scope !== '__all') ? scope : '全部';
+  var groups = {}, order = [];
+  list.forEach(function(p){
+    if (!groups[p.category]) { groups[p.category] = []; order.push(p.category); }
+    groups[p.category].push(p);
+  });
+  var md = '# 提示词库' + (scope && scope !== '__all' ? ' · ' + name : '') + '\n\n';
+  md += '> 导出时间：' + fmtFull(new Date().toISOString()) + '　共 ' + list.length + ' 条\n\n';
+  order.forEach(function(cat){
+    if (!scope || scope === '__all') md += '## ' + cat + '\n\n';
+    groups[cat].forEach(function(p){
+      md += '### ' + p.title + (p.favorite ? ' ⭐' : '') + '\n\n';
+      if (p.tags.length) md += '**标签**：' + p.tags.map(function(t){ return '#' + t; }).join(' ') + '\n\n';
+      if (p.scenario) md += '**适用场景**：' + p.scenario + '\n\n';
+      md += '```text\n' + p.body + '\n```\n\n';
+      if (p.note) md += '**备注**：' + p.note + '\n\n';
+      md += '---\n\n';
+    });
+  });
+  download(md, '提示词-' + safeFileName(name) + '-' + dateStamp() + '.md', 'text/markdown;charset=utf-8');
+  toast('已导出「' + name + '」' + list.length + ' 条');
+}
+function handleImportText(text, fileName){
+  var data;
+  try { data = JSON.parse(text); } catch(e){ toast('导入失败：文件不是有效的 JSON'); return; }
+  var arr = Array.isArray(data) ? data : (data && data.prompts);
+  if (!Array.isArray(arr)){ toast('导入失败：未找到提示词数组'); return; }
+  var incoming = arr.map(normalize).filter(function(p){ return p.title || p.body; });
+  if (!incoming.length){ toast('导入失败：文件里没有有效条目'); return; }
+
+  openModal(
+    '<div class="modal-head"><div><h2>导入备份</h2>' +
+      '<div class="sub">' + escHTML(fileName || '未命名文件') + ' · 识别到 ' + incoming.length + ' 条</div></div>' +
+      '<button class="btn icon ghost" data-close aria-label="关闭">' + ICON.x + '</button></div>' +
+    '<div class="modal-body">' +
+      '<p style="margin:0;font-size:13.5px;line-height:1.8;color:var(--muted)">' +
+        '<b style="color:var(--text)">合并</b>：保留现有 ' + state.prompts.length + ' 条，追加不重复的新条目。<br>' +
+        '<b style="color:var(--text)">覆盖</b>：清空现有数据，仅保留这份备份（当前数据会丢失，建议先导出）。' +
+      '</p>' +
+    '</div>' +
+    '<div class="modal-foot">' +
+      '<button class="btn ghost" data-close>取消</button>' +
+      '<button class="btn" id="impMerge">合并导入</button>' +
+      '<button class="btn primary" id="impReplace">覆盖导入</button>' +
+    '</div>',
+    function(m){
+      m.querySelector('#impMerge').onclick = function(){
+        var ids = {}, added = 0, skipped = 0;
+        state.prompts.forEach(function(p){ ids[p.id] = 1; });
+        incoming.forEach(function(p){
+          if (ids[p.id]) { skipped++; return; }
+          ids[p.id] = 1;
+          state.prompts.push(p);
+          added++;
+        });
+        var mergedNow = mergeLegacyCategories();
+        save(); closeModal(); renderAll();
+        toast('已合并 ' + added + ' 条' + (skipped ? '，跳过 ' + skipped + ' 条重复' : '') + (mergedNow ? '，' + mergedNow + ' 条旧分类已归并' : ''));
+      };
+      m.querySelector('#impReplace').onclick = function(){
+        var backup = state.prompts;
+        state.prompts = incoming.slice();
+        var mergedNow = mergeLegacyCategories();
+        save(); closeModal(); renderAll();
+        toast('已覆盖导入 ' + incoming.length + ' 条' + (mergedNow ? '，' + mergedNow + ' 条旧分类已归并' : ''), {
+          label: '撤销', duration: 8000,
+          onClick: function(){ state.prompts = backup; save(); renderAll(); toast('已还原原有数据'); }
+        });
+      };
+    }
+  );
+}
+
+/* ================= 分类 / 标签管理 ================= */
+var manageScroll = 0;
+
+function mngRowHTML(kind, name, count){
+  var maxLen = kind === 'cat' ? 24 : 20;
+  return '<div class="mng-row" data-kind="' + kind + '" data-orig="' + escHTML(name) + '">' +
+    '<input class="f-input mng-input" value="' + escHTML(name) + '" maxlength="' + maxLen + '">' +
+    '<span class="mng-n" title="' + count + ' 条">' + count + '</span>' +
+    '<button class="btn sm mng-btn" data-apply>应用</button>' +
+    '<button class="btn sm ghost mng-btn mng-del" data-del>删除</button>' +
+    '</div>';
+}
+function manageBodyHTML(){
+  var catMap = {}, tagMap = {};
+  state.prompts.forEach(function(p){
+    catMap[p.category] = (catMap[p.category] || 0) + 1;
+    p.tags.forEach(function(t){ tagMap[t] = (tagMap[t] || 0) + 1; });
+  });
+  var cats = Object.keys(catMap).sort(function(a, b){ return a.localeCompare(b, 'zh-Hans-CN'); });
+  var tags = Object.keys(tagMap).sort(function(a, b){ return (tagMap[b] - tagMap[a]) || a.localeCompare(b, 'zh-Hans-CN'); });
+
+  var catRows = cats.length
+    ? '<div class="mng-list">' + cats.map(function(c){ return mngRowHTML('cat', c, catMap[c]); }).join('') + '</div>'
+    : '<p class="mng-empty">暂无分类</p>';
+  var tagRows = tags.length
+    ? '<div class="mng-list">' + tags.map(function(t){ return mngRowHTML('tag', t, tagMap[t]); }).join('') + '</div>'
+    : '<p class="mng-empty">暂无标签</p>';
+
+  return '<div class="mng-sec"><h3>分类 <span>' + cats.length + ' 个</span></h3>' +
+    '<p class="mng-tip">改完点「应用」立即生效。改成已有分类名即为合并；删除会把该分类下的条目移入「其他」。</p>' +
+    catRows + '</div>' +
+    '<div class="mng-sec" style="margin-top:20px;padding-top:18px;border-top:1px dashed var(--border)">' +
+    '<h3>标签 <span>' + tags.length + ' 个</span></h3>' +
+    '<p class="mng-tip">重命名会替换所有条目中的该标签；删除会把该标签从所有条目中移除。</p>' +
+    tagRows + '</div>';
+}
+function paintManage(){
+  el.modal.innerHTML =
+    '<div class="modal-head"><div><h2>分类与标签管理</h2>' +
+      '<div class="sub">批量重命名、合并、删除，改动即时保存</div></div>' +
+      '<button class="btn icon ghost" data-close aria-label="关闭">' + ICON.x + '</button></div>' +
+    '<div class="modal-body" id="mngBody">' + manageBodyHTML() + '</div>' +
+    '<div class="modal-foot"><button class="btn ghost" data-close>关闭</button></div>';
+  var b = document.getElementById('mngBody');
+  if (b){
+    b.scrollTop = manageScroll;
+    b.onscroll = function(){ manageScroll = b.scrollTop; };
+  }
+}
+function openManage(){
+  manageScroll = 0;
+  el.overlay.hidden = false;
+  document.body.style.overflow = 'hidden';
+  requestAnimationFrame(function(){
+    el.overlay.classList.add('show');
+    overlayOpen = true;
+  });
+  el.modal.onclick = function(e){
+    if (e.target.closest('[data-close]')){ closeModal(); return; }
+    var row = e.target.closest('.mng-row');
+    if (!row) return;
+    var isApply = e.target.closest('[data-apply]');
+    var isDel = e.target.closest('[data-del]');
+    if (!isApply && !isDel) return;
+    var kind = row.getAttribute('data-kind');
+    var orig = row.getAttribute('data-orig');
+    if (isDel){
+      if (kind === 'cat') dropCategory(orig); else dropTag(orig);
+      return;
+    }
+    var next = row.querySelector('.mng-input').value.trim();
+    if (kind === 'cat') renameCategory(orig, next); else renameTag(orig, next);
+  };
+  paintManage();
+}
+
+function renameCategory(orig, next){
+  if (!next){ toast('分类名不能为空'); return; }
+  if (next === orig){ toast('分类名没有变化', { duration: 1600 }); return; }
+  var exists = state.prompts.some(function(p){ return p.category === next; });
+  var now = new Date().toISOString(), n = 0;
+  state.prompts.forEach(function(p){
+    if (p.category === orig){ p.category = next; p.updatedAt = now; n++; }
+  });
+  if (state.filters.category === orig) state.filters.category = next;
+  save();
+  renderAll();
+  paintManage();
+  toast(exists ? '已合并到「' + next + '」，涉及 ' + n + ' 条' : '已重命名为「' + next + '」，涉及 ' + n + ' 条');
+}
+function dropCategory(orig){
+  var now = new Date().toISOString(), n = 0;
+  state.prompts.forEach(function(p){
+    if (p.category === orig){ p.category = '其他'; p.updatedAt = now; n++; }
+  });
+  if (state.filters.category === orig) state.filters.category = 'all';
+  save();
+  renderAll();
+  paintManage();
+  toast('已删除分类「' + orig + '」，' + n + ' 条移入「其他」');
+}
+function renameTag(orig, next){
+  next = String(next || '').replace(/^#/, '').trim();
+  if (!next){ toast('标签不能为空'); return; }
+  if (next === orig){ toast('标签没有变化', { duration: 1600 }); return; }
+  var now = new Date().toISOString(), n = 0;
+  state.prompts.forEach(function(p){
+    if (p.tags.indexOf(orig) >= 0){
+      p.tags = parseTags(p.tags.map(function(x){ return x === orig ? next : x; }));
+      p.updatedAt = now;
+      n++;
+    }
+  });
+  var fi = state.filters.tags.indexOf(orig);
+  if (fi >= 0){
+    state.filters.tags.splice(fi, 1);
+    if (state.filters.tags.indexOf(next) < 0) state.filters.tags.push(next);
+  }
+  save();
+  renderAll();
+  paintManage();
+  toast('已把「' + orig + '」改为「' + next + '」，涉及 ' + n + ' 条');
+}
+function dropTag(orig){
+  var now = new Date().toISOString(), n = 0;
+  state.prompts.forEach(function(p){
+    if (p.tags.indexOf(orig) >= 0){
+      p.tags = p.tags.filter(function(t){ return t !== orig; });
+      p.updatedAt = now;
+      n++;
+    }
+  });
+  var fi = state.filters.tags.indexOf(orig);
+  if (fi >= 0) state.filters.tags.splice(fi, 1);
+  save();
+  renderAll();
+  paintManage();
+  toast('已移除标签「' + orig + '」，涉及 ' + n + ' 条');
+}
+
+/* ================= 主题 ================= */
+function applyTheme(t){
+  document.documentElement.setAttribute('data-theme', t);
+  el.btnTheme.innerHTML = t === 'dark' ? ICON.sun : ICON.moon;
+  el.btnTheme.title = t === 'dark' ? '切换为浅色' : '切换为深色';
+  try { localStorage.setItem(THEME_KEY, t); } catch(e){}
+}
+
+/* ================= 事件绑定 ================= */
+el.sIco.innerHTML = ICON.search;
+el.qClear.innerHTML = ICON.x;
+document.getElementById('btnImport').innerHTML = ICON.upload + '<span class="lbl">导入</span>';
+document.getElementById('btnExport').innerHTML = ICON.download + '<span class="lbl">导出</span>';
+document.getElementById('btnNew').innerHTML = ICON.plus + '<span class="lbl">新增</span>';
+el.btnFilter.innerHTML = ICON.filter + '<span class="lbl">筛选</span>';
+
+var searchTimer = null;
+el.q.addEventListener('input', function(){
+  var v = el.q.value;
+  el.qClear.hidden = !v;
+  clearTimeout(searchTimer);
+  searchTimer = setTimeout(function(){
+    state.filters.q = v;
+    renderList();
+  }, 120);
+});
+el.qClear.addEventListener('click', function(){
+  el.q.value = '';
+  el.qClear.hidden = true;
+  state.filters.q = '';
+  renderList();
+  el.q.focus();
+});
+
+/* 搜索模式：关键词精确匹配 / 智能自然语言匹配 */
+function updateModeUI(){
+  if (!el.btnMode) return;
+  el.btnMode.classList.toggle('on', !!state.smart);
+  el.btnMode.innerHTML = state.smart ? '✦ 智能' : '关键词';
+  el.btnMode.title = state.smart
+    ? '当前：自然语言智能匹配，点击切回关键词搜索'
+    : '当前：关键词精确匹配，点击开启智能匹配';
+  el.q.placeholder = state.smart
+    ? '描述你要做的事，例如「给新品做一套主图」……'
+    : '搜索标题、正文、标签、场景……';
+}
+if (el.btnMode){
+  el.btnMode.addEventListener('click', function(){
+    state.smart = !state.smart;
+    updateModeUI();
+    renderList();
+    el.q.focus();
+  });
+  updateModeUI();
+}
+
+el.catChips.addEventListener('click', function(e){
+  var b = e.target.closest('[data-cat]');
+  if (!b) return;
+  var c = b.getAttribute('data-cat');
+  state.filters.category = c;
+  renderFilters();
+  renderList();
+});
+el.tagChips.addEventListener('click', function(e){
+  var b = e.target.closest('[data-tag]');
+  if (!b) return;
+  var t = b.getAttribute('data-tag');
+  var i = state.filters.tags.indexOf(t);
+  if (i >= 0) state.filters.tags.splice(i, 1);
+  else state.filters.tags.push(t);
+  renderFilters();
+  renderList();
+});
+if (el.btnTagToggle){
+  el.btnTagToggle.addEventListener('click', function(){
+    state.tagExpand = !state.tagExpand;
+    renderFilters();
+  });
+}
+el.statsBox.addEventListener('click', function(e){
+  var b = e.target.closest('[data-cat]');
+  if (!b) return;
+  var c = b.getAttribute('data-cat');
+  state.filters.category = (state.filters.category === c ? 'all' : c);
+  renderFilters();
+  renderList();
+});
+el.favOnly.addEventListener('change', function(){
+  state.filters.favOnly = el.favOnly.checked;
+  renderList();
+});
+el.sortSel.addEventListener('change', function(){
+  state.sort = el.sortSel.value;
+  save();
+  renderList();
+});
+el.pinFav.addEventListener('change', function(){
+  state.pinFav = el.pinFav.checked;
+  save();
+  renderList();
+});
+document.getElementById('btnReset').addEventListener('click', function(){
+  if (!state.filters.tags.length) return;
+  state.filters.tags = [];
+  renderFilters();
+  renderList();
+  toast('已清空标签筛选', { duration: 1600 });
+});
+
+el.cards.addEventListener('click', function(e){
+  var card = e.target.closest('.card');
+  if (!card) {
+    // 示例短语：点一下直接填进搜索框
+    var ex = e.target.closest('[data-ex]');
+    if (ex){
+      var txt = ex.getAttribute('data-ex');
+      el.q.value = txt;
+      el.qClear.hidden = false;
+      state.filters.q = txt;
+      el.q.focus();
+      renderList();
+      return;
+    }
+    // 空结果里的分类直达
+    var cat = e.target.closest('[data-cat]');
+    if (cat){
+      state.filters.category = cat.getAttribute('data-cat');
+      state.filters.q = '';
+      el.q.value = '';
+      el.qClear.hidden = true;
+      renderAll();
+      return;
+    }
+    var act = e.target.closest('[data-action]');
+    if (act){
+      var a = act.getAttribute('data-action');
+      if (a === 'new') openEditor(null);
+      if (a === 'seed'){ state.prompts = seedData(); save(); renderAll(); toast('已载入 6 条示例'); }
+      if (a === 'clear'){ resetFilters(); }
+      if (a === 'toKeyword'){
+        state.smart = false;
+        updateModeUI();
+        renderList();
+        el.q.focus();
+      }
+    }
+    return;
+  }
+  var btn = e.target.closest('[data-act]');
+  var id = card.getAttribute('data-id');
+  if (!id) return;
+  if (btn){
+    e.stopPropagation();
+    var a2 = btn.getAttribute('data-act');
+    if (a2 === 'copy') doCopy(id);
+    else if (a2 === 'edit') openEditor(id);
+    else if (a2 === 'del') removePrompt(id);
+    else if (a2 === 'fav') toggleFav(id);
+    return;
+  }
+  openDetail(id);
+});
+el.cards.addEventListener('keydown', function(e){
+  if (e.key === 'Enter'){
+    var card = e.target.closest('.card');
+    if (card && e.target === card){ openDetail(card.getAttribute('data-id')); }
+  }
+});
+
+document.getElementById('btnNew').addEventListener('click', function(){ openEditor(null); });
+document.getElementById('btnManage').addEventListener('click', function(){
+  if (!state.prompts.length){ toast('还没有数据，先新增或载入示例', { duration: 2600 }); return; }
+  openManage();
+});
+document.getElementById('btnExport').addEventListener('click', function(){
+  if (!state.prompts.length){ toast('当前没有可导出的数据'); return; }
+  var catMap = {};
+  state.prompts.forEach(function(p){ catMap[p.category] = (catMap[p.category] || 0) + 1; });
+  var cats = Object.keys(catMap).sort(function(a, b){ return a.localeCompare(b, 'zh-Hans-CN'); });
+  var scopeOpts = '<option value="__all">全部分类（' + state.prompts.length + ' 条）</option>' +
+    cats.map(function(c){
+      return '<option value="' + escHTML(c) + '">' + escHTML(c) + '（' + catMap[c] + ' 条）</option>';
+    }).join('');
+
+  openModal(
+    '<div class="modal-head"><div><h2>导出数据</h2><div class="sub">可以整库备份，也可以只导出某个分类</div></div>' +
+      '<button class="btn icon ghost" data-close aria-label="关闭">' + ICON.x + '</button></div>' +
+    '<div class="modal-body">' +
+      '<div class="field"><label>导出范围</label>' +
+        '<select class="sel" id="expScope">' + scopeOpts + '</select></div>' +
+      '<p style="margin:2px 0 0;font-size:13px;line-height:1.85;color:var(--muted)">' +
+        '<b style="color:var(--text)">JSON</b>：完整字段备份，可随时导入还原（合并或覆盖）。<br>' +
+        '<b style="color:var(--text)">Markdown</b>：纯文本清单，适合贴进笔记、直接分享给同事。' +
+      '</p>' +
+    '</div>' +
+    '<div class="modal-foot"><button class="btn ghost" data-close>取消</button>' +
+      '<button class="btn" id="expMd">' + ICON.md + '<span style="margin-left:2px">导出 Markdown</span></button>' +
+      '<button class="btn primary" id="expJson">' + ICON.download + '<span style="margin-left:2px">导出 JSON</span></button></div>',
+    function(m){
+      var sel = m.querySelector('#expScope');
+      m.querySelector('#expJson').onclick = function(){ exportJSON(sel.value); closeModal(); };
+      m.querySelector('#expMd').onclick = function(){ exportMarkdown(sel.value); closeModal(); };
+    }
+  );
+});
+document.getElementById('btnImport').addEventListener('click', function(){ el.fileInput.click(); });
+el.fileInput.addEventListener('change', function(e){
+  var f = e.target.files && e.target.files[0];
+  if (!f) return;
+  var reader = new FileReader();
+  reader.onload = function(){ handleImportText(String(reader.result), f.name); };
+  reader.onerror = function(){ toast('文件读取失败'); };
+  reader.readAsText(f, 'utf-8');
+  e.target.value = '';
+});
+el.btnTheme.addEventListener('click', function(){
+  var cur = document.documentElement.getAttribute('data-theme');
+  applyTheme(cur === 'dark' ? 'light' : 'dark');
+});
+el.btnFilter.addEventListener('click', function(){
+  el.aside.classList.toggle('open');
+});
+
+document.addEventListener('keydown', function(e){
+  var k = (e.key || '').toLowerCase();
+  if ((e.ctrlKey || e.metaKey) && k === 'k'){
+    e.preventDefault();
+    el.q.focus();
+    el.q.select();
+  }
+  if ((e.ctrlKey || e.metaKey) && k === 'n'){
+    if (READONLY || overlayOpen) return;
+    e.preventDefault();
+    openEditor(null);
+  }
+});
+
+/* ================= 只读浏览（对外分享） ================= */
+function setReadonlyUI(){
+  var badge = document.getElementById('roBadge');
+  if (badge) badge.hidden = false;
+  ['btnNew', 'btnImport', 'btnExport', 'btnManage'].forEach(function(id){
+    var b = document.getElementById(id);
+    if (b) b.hidden = true;
+  });
+  var sw = document.querySelector('.switches');   // 收藏类开关对访客无意义
+  if (sw) sw.hidden = true;
+  document.documentElement.setAttribute('data-readonly', '1');
+}
+
+/* 优先读取同目录的 data.json —— 站长更新内容只需替换这个文件，无需改 HTML */
+function loadRemoteData(cb){
+  if (!IS_HTTP){ cb(null); return; }
+  var done = false;
+  function finish(v){ if (done) return; done = true; cb(v); }
+  var timer = setTimeout(function(){ finish(null); }, 8000);
+  try {
+    fetch('data.json?t=' + Date.now(), { cache: 'no-store' })
+      .then(function(r){ return r.ok ? r.json() : null; })
+      .then(function(d){
+        clearTimeout(timer);
+        var arr = Array.isArray(d) ? d : (d && d.prompts);
+        if (!Array.isArray(arr) || !arr.length){ finish(null); return; }
+        finish(arr.map(normalize).filter(function(p){ return p.title || p.body; }));
+      })
+      .catch(function(){ clearTimeout(timer); finish(null); });
+  } catch(e){ clearTimeout(timer); finish(null); }
+}
+
+/* 读取本地服务里的磁盘数据（127.0.0.1 模式下用） */
+function loadDiskData(cb){
+  var done = false;
+  function finish(v){ if (done) return; done = true; cb(v); }
+  var timer = setTimeout(function(){ finish(null); }, 8000);
+  try {
+    fetch('/api/data?t=' + Date.now(), { cache: 'no-store' })
+      .then(function(r){ return r.ok ? r.json() : null; })
+      .then(function(d){ clearTimeout(timer); finish(d); })
+      .catch(function(){ clearTimeout(timer); finish(null); });
+  } catch(e){ clearTimeout(timer); finish(null); }
+}
+
+/* ================= 初始化 ================= */
+(function init(){
+  var savedTheme;
+  try { savedTheme = localStorage.getItem(THEME_KEY); } catch(e){}
+  if (!savedTheme){
+    savedTheme = (window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+  }
+  applyTheme(savedTheme);
+
+  // 本地服务模式（127.0.0.1）：数据在磁盘上，先秒开再用磁盘数据替换
+  if (LOCAL_STORE){
+    var dot0 = document.getElementById('syncDot');
+    if (dot0) dot0.hidden = false;
+    state.prompts = seedData();
+    renderAll();
+    loadDiskData(function(pack){
+      if (!pack){ setSyncState(false); return; }
+      if (pack.empty || !pack.prompts || !pack.prompts.length){
+        // 磁盘上还没有数据（第一次用）：把当前内容写进去
+        save();
+        setSyncState(true);
+        return;
+      }
+      state.prompts = pack.prompts.map(normalize);
+      state.deleted = Array.isArray(pack.deleted) ? pack.deleted : [];
+      applyTombstones();
+      // 把内置合集里新增的补进来（每天管线往 SEED 里加新条目），已删的按住墓碑跳过
+      var usedId = {}, usedFp = {}, tombId = {}, tombFp = {};
+      state.prompts.forEach(function(p){ usedId[p.id] = 1; usedFp[fpOf(p)] = 1; });
+      state.deleted.forEach(function(d){
+        if (!d) return;
+        if (d.id) tombId[d.id] = 1;
+        if (d.fp) tombFp[d.fp] = 1;
+      });
+      var added = 0;
+      seedData().forEach(function(p){
+        var k = fpOf(p);
+        if (usedId[p.id] || usedFp[k] || tombId[p.id] || tombFp[k]) return;
+        state.prompts.push(p); usedId[p.id] = 1; usedFp[k] = 1; added++;
+      });
+      if (pack.settings){
+        if (pack.settings.sort) state.sort = pack.settings.sort;
+        state.pinFav = !!pack.settings.pinFav;
+      }
+
+      // 服务没开的时候在浏览器里改的东西，在这里捞回来
+      var draft = loadRawDraft();
+      var tookAdd = 0, tookEdit = 0;
+      if (draft && draft.prompts.length){
+        var m = mergeDraftInto(state.prompts, state.deleted, draft);
+        if (m.addedCount || m.editedCount || m.deleted.length > state.deleted.length){
+          state.prompts = m.prompts;
+          state.deleted = m.deleted;
+          applyTombstones();
+          tookAdd = m.addedCount;
+          tookEdit = m.editedCount;
+        }
+      }
+
+      renderAll();
+      setSyncState(true);
+      if (added || tookAdd || tookEdit){
+        save();
+        if (tookAdd || tookEdit){
+          setTimeout(function(){ toast('已从浏览器取回 ' + tookAdd + ' 条新增、' + tookEdit + ' 条修改', { duration: 4200 }); }, 500);
+        }
+        if (added){
+          setTimeout(function(){ toast('已补入 ' + added + ' 条新提示词', { duration: 3600 }); }, 600);
+        }
+      }
+    });
+    return;
+  }
+
+  // 只读模式：先用文件内置数据秒开，再尝试同目录 data.json 覆盖为最新
+  if (READONLY){
+    setReadonlyUI();
+    state.prompts = seedData();
+    renderAll();
+    loadRemoteData(function(remote){
+      if (remote && remote.length){
+        state.prompts = remote;
+        renderAll();
+      }
+    });
+    return;
+  }
+
+  var stored = load();
+  if (stored === null){
+    state.prompts = seedData();
+    save();
+    renderAll();
+    setTimeout(function(){ toast('已载入 ' + SEED.length + ' 条 AI 创作提示词合集', { duration: 3600 }); }, 400);
+  } else {
+    state.prompts = stored;
+    // 逐条检查内置合集：缺失的自动补入（新增批次也会自动进库，已存在的不重复）
+    if (SEED.length){
+      var usedIds = {};
+      state.prompts.forEach(function(p){ usedIds[p.id] = 1; });
+      var added = 0;
+      seedData().forEach(function(p){
+        if (!usedIds[p.id]){ state.prompts.push(p); usedIds[p.id] = 1; added++; }
+      });
+      if (added){
+        save();
+        setTimeout(function(){ toast('已自动补入 ' + added + ' 条内置提示词', { duration: 4000 }); }, 400);
+      }
+    }
+    // 旧分类（写作 / 办公 / 教学 / 分析 / 营销 / 编程）并入实际分类
+    var mergedCats = mergeLegacyCategories();
+    if (mergedCats){
+      setTimeout(function(){ toast('已将 ' + mergedCats + ' 条旧分类提示词归入对应分类', { duration: 4000 }); }, 600);
+    }
+    renderAll();
+  }
+})();
+
+})();
+</script>
+</body>
+</html>
