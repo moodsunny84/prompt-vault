@@ -2,8 +2,8 @@
   "app": "PromptVault",
   "version": 1,
   "scope": "全部",
-  "exportedAt": "2026-12-01T11:46:52.801Z",
-  "count": 144,
+  "exportedAt": "2026-12-01T11:49:59.045Z",
+  "count": 130,
   "prompts": [
     {
       "id": "pv2-img-01",
@@ -19,7 +19,6 @@
       "note": "风格词放中后段更稳，主体描述永远在前。",
       "favorite": false,
       "copyCount": 0,
-      "lastUsedAt": "",
       "createdAt": "2026-12-01T02:00:00Z",
       "updatedAt": "2026-12-01T02:00:00Z"
     },
@@ -37,7 +36,6 @@
       "note": "15 秒做四镜比做一镜到底稳，每镜单独生成再剪辑，失败只废一段。",
       "favorite": true,
       "copyCount": 0,
-      "lastUsedAt": "",
       "createdAt": "2026-11-30T23:30:00Z",
       "updatedAt": "2026-11-30T23:30:00Z"
     },
@@ -55,7 +53,6 @@
       "note": "纯音乐别在歌词框里写段落标记，会被人声念出来。",
       "favorite": true,
       "copyCount": 0,
-      "lastUsedAt": "",
       "createdAt": "2026-11-30T21:00:00Z",
       "updatedAt": "2026-11-30T21:00:00Z"
     },
@@ -73,7 +70,6 @@
       "note": "前三章不要\"写得好\"，要\"停不下来\"。",
       "favorite": true,
       "copyCount": 0,
-      "lastUsedAt": "",
       "createdAt": "2026-11-30T18:30:00Z",
       "updatedAt": "2026-11-30T18:30:00Z"
     },
@@ -91,7 +87,6 @@
       "note": "周报的价值不在\"我都干了什么\"，而在\"因为你我这边发生了什么变化\"。",
       "favorite": true,
       "copyCount": 0,
-      "lastUsedAt": "",
       "createdAt": "2026-11-30T16:00:00Z",
       "updatedAt": "2026-11-30T16:00:00Z"
     },
@@ -109,7 +104,6 @@
       "note": "小程序审核对\"强制授权\"很敏感，首屏弹窗容易被驳回。",
       "favorite": false,
       "copyCount": 0,
-      "lastUsedAt": "",
       "createdAt": "2026-11-30T13:30:00Z",
       "updatedAt": "2026-11-30T13:30:00Z"
     },
@@ -127,7 +121,6 @@
       "note": "标题是给搜索看的，卖点是给详情页看的，别混在一起。",
       "favorite": true,
       "copyCount": 0,
-      "lastUsedAt": "",
       "createdAt": "2026-11-30T11:00:00Z",
       "updatedAt": "2026-11-30T11:00:00Z"
     },
@@ -145,7 +138,6 @@
       "note": "服饰图的重点永远是版型和面料，模特只是载体。",
       "favorite": false,
       "copyCount": 0,
-      "lastUsedAt": "",
       "createdAt": "2026-11-30T08:30:00Z",
       "updatedAt": "2026-11-30T08:30:00Z"
     },
@@ -163,7 +155,6 @@
       "note": "任务设计的检验标准：玩家能不能一句话说出\"我为什么在做这件事\"。",
       "favorite": false,
       "copyCount": 0,
-      "lastUsedAt": "",
       "createdAt": "2026-11-30T06:00:00Z",
       "updatedAt": "2026-11-30T06:00:00Z"
     },
@@ -181,7 +172,6 @@
       "note": "",
       "favorite": false,
       "copyCount": 0,
-      "lastUsedAt": "",
       "createdAt": "2026-11-30T03:30:00Z",
       "updatedAt": "2026-11-30T03:30:00Z"
     },
@@ -199,7 +189,6 @@
       "note": "数字人最大的坑是「念稿感」。台词写口语短句，别写书面长句。",
       "favorite": false,
       "copyCount": 0,
-      "lastUsedAt": "",
       "createdAt": "2026-11-30T01:00:00Z",
       "updatedAt": "2026-11-30T01:00:00Z"
     },
@@ -217,7 +206,6 @@
       "note": "广告配乐第一秒必须有信息，静默开场在信息流里等于被划走。",
       "favorite": false,
       "copyCount": 0,
-      "lastUsedAt": "",
       "createdAt": "2026-11-29T22:30:00Z",
       "updatedAt": "2026-11-29T22:30:00Z"
     },
@@ -235,7 +223,6 @@
       "note": "对话里出现\"因为……所以……\"这种句式，基本就是说明腔。",
       "favorite": false,
       "copyCount": 0,
-      "lastUsedAt": "",
       "createdAt": "2026-11-29T20:00:00Z",
       "updatedAt": "2026-11-29T20:00:00Z"
     },
@@ -253,7 +240,6 @@
       "note": "汇报的第一句话决定对方是否认真听后面的话。",
       "favorite": false,
       "copyCount": 0,
-      "lastUsedAt": "",
       "createdAt": "2026-11-29T17:30:00Z",
       "updatedAt": "2026-11-29T17:30:00Z"
     },
@@ -271,7 +257,6 @@
       "note": "虚拟支付的坑最多，类目和支付方式在开发前就要定死。",
       "favorite": true,
       "copyCount": 0,
-      "lastUsedAt": "",
       "createdAt": "2026-11-29T15:00:00Z",
       "updatedAt": "2026-11-29T15:00:00Z"
     },
@@ -289,7 +274,6 @@
       "note": "主图上是\"让人停下\"，不是\"让人读完\"。",
       "favorite": false,
       "copyCount": 0,
-      "lastUsedAt": "",
       "createdAt": "2026-11-29T12:30:00Z",
       "updatedAt": "2026-11-29T12:30:00Z"
     },
@@ -307,7 +291,6 @@
       "note": "平铺图好看的关键是\"间距均匀\"和\"光够柔\"。",
       "favorite": false,
       "copyCount": 0,
-      "lastUsedAt": "",
       "createdAt": "2026-11-29T10:00:00Z",
       "updatedAt": "2026-11-29T10:00:00Z"
     },
@@ -325,7 +308,6 @@
       "note": "技能设计的辨识度来自\"能改变局面\"，不是数值大小。",
       "favorite": true,
       "copyCount": 0,
-      "lastUsedAt": "",
       "createdAt": "2026-11-29T07:30:00Z",
       "updatedAt": "2026-11-29T07:30:00Z"
     },
@@ -343,7 +325,6 @@
       "note": "超过 10 秒建议拆成两段生成，用动作接动作衔接。",
       "favorite": false,
       "copyCount": 0,
-      "lastUsedAt": "",
       "createdAt": "2026-11-29T02:30:00Z",
       "updatedAt": "2026-11-29T02:30:00Z"
     },
@@ -361,7 +342,6 @@
       "note": "改编一次改太多维度，容易听不出原来是哪首歌。",
       "favorite": false,
       "copyCount": 0,
-      "lastUsedAt": "",
       "createdAt": "2026-11-29T00:00:00Z",
       "updatedAt": "2026-11-29T00:00:00Z"
     },
@@ -379,7 +359,6 @@
       "note": "好场景的标准不是\"美\"，是\"有信息\"和\"有情绪\"。",
       "favorite": false,
       "copyCount": 0,
-      "lastUsedAt": "",
       "createdAt": "2026-11-28T21:30:00Z",
       "updatedAt": "2026-11-28T21:30:00Z"
     },
@@ -397,7 +376,6 @@
       "note": "演讲稿不是文章，写的时候要出声念，念不顺就改。",
       "favorite": false,
       "copyCount": 0,
-      "lastUsedAt": "",
       "createdAt": "2026-11-28T19:00:00Z",
       "updatedAt": "2026-11-28T19:00:00Z"
     },
@@ -415,7 +393,6 @@
       "note": "一次订阅只能发一条，别把它当长期推送通道用。",
       "favorite": false,
       "copyCount": 0,
-      "lastUsedAt": "",
       "createdAt": "2026-11-28T16:30:00Z",
       "updatedAt": "2026-11-28T16:30:00Z"
     },
@@ -433,7 +410,6 @@
       "note": "带货视频的第一个 3 秒不卖货，只负责让人不划走。",
       "favorite": false,
       "copyCount": 0,
-      "lastUsedAt": "",
       "createdAt": "2026-11-28T14:00:00Z",
       "updatedAt": "2026-11-28T14:00:00Z"
     },
@@ -451,7 +427,6 @@
       "note": "",
       "favorite": false,
       "copyCount": 0,
-      "lastUsedAt": "",
       "createdAt": "2026-11-28T11:30:00Z",
       "updatedAt": "2026-11-28T11:30:00Z"
     },
@@ -469,7 +444,6 @@
       "note": "战斗界面的信息设计原则：永远不遮挡玩家要看的地方。",
       "favorite": false,
       "copyCount": 0,
-      "lastUsedAt": "",
       "createdAt": "2026-11-28T09:00:00Z",
       "updatedAt": "2026-11-28T09:00:00Z"
     },
@@ -487,7 +461,6 @@
       "note": "一致性靠「锚点原文复制」，不是靠模型记住。",
       "favorite": true,
       "copyCount": 0,
-      "lastUsedAt": "",
       "createdAt": "2026-11-28T04:00:00Z",
       "updatedAt": "2026-11-28T04:00:00Z"
     },
@@ -505,7 +478,6 @@
       "note": "中文说唱押韵用「同韵母 + 不同声调」最自然，强行同音会像顺口溜。",
       "favorite": false,
       "copyCount": 0,
-      "lastUsedAt": "",
       "createdAt": "2026-11-28T01:30:00Z",
       "updatedAt": "2026-11-28T01:30:00Z"
     },
@@ -523,7 +495,6 @@
       "note": "AI 写爽点最大的问题是节奏太均匀，必须显式标注\"这里要快、这里要慢\"。",
       "favorite": true,
       "copyCount": 0,
-      "lastUsedAt": "",
       "createdAt": "2026-11-27T23:00:00Z",
       "updatedAt": "2026-11-27T23:00:00Z"
     },
@@ -541,7 +512,6 @@
       "note": "HR 平均看简历 8 秒，前 3 行决定是否继续。",
       "favorite": false,
       "copyCount": 0,
-      "lastUsedAt": "",
       "createdAt": "2026-11-27T20:30:00Z",
       "updatedAt": "2026-11-27T20:30:00Z"
     },
@@ -559,7 +529,6 @@
       "note": "云开发权限一旦设成\"所有人可写\"，数据被改是迟早的事。",
       "favorite": false,
       "copyCount": 0,
-      "lastUsedAt": "",
       "createdAt": "2026-11-27T18:00:00Z",
       "updatedAt": "2026-11-27T18:00:00Z"
     },
@@ -577,7 +546,6 @@
       "note": "开场前 5 分钟决定推流，讲产品太早等于劝退。",
       "favorite": true,
       "copyCount": 0,
-      "lastUsedAt": "",
       "createdAt": "2026-11-27T15:30:00Z",
       "updatedAt": "2026-11-27T15:30:00Z"
     },
@@ -595,7 +563,6 @@
       "note": "对比图最容易翻车的是光线变了，读者一眼看出不是同一场景。",
       "favorite": true,
       "copyCount": 0,
-      "lastUsedAt": "",
       "createdAt": "2026-11-27T13:00:00Z",
       "updatedAt": "2026-11-27T13:00:00Z"
     },
@@ -613,7 +580,6 @@
       "note": "音效优先做 P0 五个，其他都可以后补，缺 P0 手感会很差。",
       "favorite": false,
       "copyCount": 0,
-      "lastUsedAt": "",
       "createdAt": "2026-11-27T10:30:00Z",
       "updatedAt": "2026-11-27T10:30:00Z"
     },
@@ -631,7 +597,6 @@
       "note": "换背景后常见问题是边缘发亮，可用局部重绘在交界处补一遍。",
       "favorite": true,
       "copyCount": 0,
-      "lastUsedAt": "",
       "createdAt": "2026-11-27T08:00:00Z",
       "updatedAt": "2026-11-27T08:00:00Z"
     },
@@ -649,7 +614,6 @@
       "note": "多段延长会累积漂移，通常 2-3 段后就该换新素材。",
       "favorite": false,
       "copyCount": 0,
-      "lastUsedAt": "",
       "createdAt": "2026-11-27T05:30:00Z",
       "updatedAt": "2026-11-27T05:30:00Z"
     },
@@ -667,7 +631,6 @@
       "note": "歌平的常见原因是每段配器一样厚，副歌没有\"变厚\"的动作。",
       "favorite": false,
       "copyCount": 0,
-      "lastUsedAt": "",
       "createdAt": "2026-11-27T03:00:00Z",
       "updatedAt": "2026-11-27T03:00:00Z"
     },
@@ -685,7 +648,6 @@
       "note": "",
       "favorite": false,
       "copyCount": 0,
-      "lastUsedAt": "",
       "createdAt": "2026-11-27T00:30:00Z",
       "updatedAt": "2026-11-27T00:30:00Z"
     },
@@ -703,7 +665,6 @@
       "note": "判断通知写得好不好：发出去后有没有人私聊问你细节。",
       "favorite": false,
       "copyCount": 0,
-      "lastUsedAt": "",
       "createdAt": "2026-11-26T22:00:00Z",
       "updatedAt": "2026-11-26T22:00:00Z"
     },
@@ -721,7 +682,6 @@
       "note": "小程序卡顿八成是 setData 传了整页数据。",
       "favorite": false,
       "copyCount": 0,
-      "lastUsedAt": "",
       "createdAt": "2026-11-26T19:30:00Z",
       "updatedAt": "2026-11-26T19:30:00Z"
     },
@@ -739,7 +699,6 @@
       "note": "逼单靠的是\"这个理由成立\"，而不是\"喊得大声\"。",
       "favorite": false,
       "copyCount": 0,
-      "lastUsedAt": "",
       "createdAt": "2026-11-26T17:00:00Z",
       "updatedAt": "2026-11-26T17:00:00Z"
     },
@@ -757,7 +716,6 @@
       "note": "礼盒图靠\"材质对比\"取胜，哑光打底 + 一处金属反光最有效。",
       "favorite": false,
       "copyCount": 0,
-      "lastUsedAt": "",
       "createdAt": "2026-11-26T14:30:00Z",
       "updatedAt": "2026-11-26T14:30:00Z"
     },
@@ -775,7 +733,6 @@
       "note": "曲线选择本身就是设计语言，先想清楚\"要多快让玩家感到变强\"。",
       "favorite": true,
       "copyCount": 0,
-      "lastUsedAt": "",
       "createdAt": "2026-11-26T12:00:00Z",
       "updatedAt": "2026-11-26T12:00:00Z"
     },
@@ -793,7 +750,6 @@
       "note": "竖屏开场别用大远景，手机屏幕上什么都看不清。",
       "favorite": false,
       "copyCount": 0,
-      "lastUsedAt": "",
       "createdAt": "2026-11-26T07:00:00Z",
       "updatedAt": "2026-11-26T07:00:00Z"
     },
@@ -811,7 +767,6 @@
       "note": "AI 最容易为了押韵牺牲语义，写完必须逐句念一遍。",
       "favorite": false,
       "copyCount": 0,
-      "lastUsedAt": "",
       "createdAt": "2026-11-26T04:30:00Z",
       "updatedAt": "2026-11-26T04:30:00Z"
     },
@@ -829,7 +784,6 @@
       "note": "章末钩子最忌\"总结式收尾\"，那等于告诉读者可以睡了。",
       "favorite": false,
       "copyCount": 0,
-      "lastUsedAt": "",
       "createdAt": "2026-11-26T02:00:00Z",
       "updatedAt": "2026-11-26T02:00:00Z"
     },
@@ -847,7 +801,6 @@
       "note": "培训效果取决于练习设计，不取决于讲得多全。",
       "favorite": false,
       "copyCount": 0,
-      "lastUsedAt": "",
       "createdAt": "2026-11-25T23:30:00Z",
       "updatedAt": "2026-11-25T23:30:00Z"
     },
@@ -865,7 +818,6 @@
       "note": "驳回最常见的三个原因：功能不完整、类目不符、虚拟支付引导。",
       "favorite": true,
       "copyCount": 0,
-      "lastUsedAt": "",
       "createdAt": "2026-11-25T21:00:00Z",
       "updatedAt": "2026-11-25T21:00:00Z"
     },
@@ -883,7 +835,6 @@
       "note": "差评回复是写给\"下一个潜在买家\"看的，不是写给差评的人看的。",
       "favorite": false,
       "copyCount": 0,
-      "lastUsedAt": "",
       "createdAt": "2026-11-25T18:30:00Z",
       "updatedAt": "2026-11-25T18:30:00Z"
     },
@@ -901,7 +852,6 @@
       "note": "套装图的信任点是\"数量对得上\"，画少了会被投诉。",
       "favorite": false,
       "copyCount": 0,
-      "lastUsedAt": "",
       "createdAt": "2026-11-25T16:00:00Z",
       "updatedAt": "2026-11-25T16:00:00Z"
     },
@@ -919,7 +869,6 @@
       "note": "新手引导的唯一目标：让玩家在离开前体验一次核心乐趣。",
       "favorite": false,
       "copyCount": 0,
-      "lastUsedAt": "",
       "createdAt": "2026-11-25T13:30:00Z",
       "updatedAt": "2026-11-25T13:30:00Z"
     },
@@ -937,7 +886,6 @@
       "note": "配器\"进出\"比\"堆叠\"更显专业，撤掉比加上更有效。",
       "favorite": false,
       "copyCount": 0,
-      "lastUsedAt": "",
       "createdAt": "2026-11-25T06:00:00Z",
       "updatedAt": "2026-11-25T06:00:00Z"
     },
@@ -955,7 +903,6 @@
       "note": "没有代价的成长是假的，读者能感觉到。",
       "favorite": false,
       "copyCount": 0,
-      "lastUsedAt": "",
       "createdAt": "2026-11-25T03:30:00Z",
       "updatedAt": "2026-11-25T03:30:00Z"
     },
@@ -973,7 +920,6 @@
       "note": "小红书的第一句要像朋友发消息，不像品牌发稿。",
       "favorite": false,
       "copyCount": 0,
-      "lastUsedAt": "",
       "createdAt": "2026-11-25T01:00:00Z",
       "updatedAt": "2026-11-25T01:00:00Z"
     },
@@ -991,7 +937,6 @@
       "note": "诱导分享是小程序被封的高频原因，奖励设计要克制。",
       "favorite": false,
       "copyCount": 0,
-      "lastUsedAt": "",
       "createdAt": "2026-11-24T22:30:00Z",
       "updatedAt": "2026-11-24T22:30:00Z"
     },
@@ -1009,7 +954,6 @@
       "note": "客服的目标不是\"答对\"，是\"让用户敢下单\"。",
       "favorite": false,
       "copyCount": 0,
-      "lastUsedAt": "",
       "createdAt": "2026-11-24T20:00:00Z",
       "updatedAt": "2026-11-24T20:00:00Z"
     },
@@ -1023,11 +967,10 @@
         "信息图"
       ],
       "scenario": "用户总问\"多大\"，退货因为尺寸不符",
-      "body": "生成一张尺寸参照图：\n\n商品：{商品}，正面平视，比例真实\n参照物：{人手 / A4 纸 / 常见水杯 / 硬币}，与商品同框且比例正确\n标注区：商品旁边留白，用于后期标注长宽高数值\n视角：正视图，无透视变形（不要用广角）\n背景：纯色，无��扰\n比例：1:1 或 4:3\n\n要求：\n- 商品与参照物的相对大小必须符合真实尺寸\n- 商品占画面 65-75%，留出标注空间\n- 光线均匀，不产生误导性阴影\n\n后期：\n- 标注长宽高的具体数值（单位统一）\n- 可加\"手工测量，误差 1-2cm\"的说明\n- 可加身高体重对照表（服饰类）\n\n不要：夸张透视、参照物与商品比例失真。",
+      "body": "生成一张尺寸参照图：\n\n商品：{商品}，正面平视，比例真实\n参照物：{人手 / A4 纸 / 常见水杯 / 硬币}，与商品同框且比例正确\n标注区：商品旁边留白，用于后期标注长宽高数值\n视角：正视图，无透视变形（不要用广角）\n背景：纯色，无干扰\n比例：1:1 或 4:3\n\n要求：\n- 商品与参照物的相对大小必须符合真实尺寸\n- 商品占画面 65-75%，留出标注空间\n- 光线均匀，不产生误导性阴影\n\n后期：\n- 标注长宽高的具体数值（单位统一）\n- 可加\"手工测量，误差 1-2cm\"的说明\n- 可加身高体重对照表（服饰类）\n\n不要：夸张透视、参照物与商品比例失真。",
       "note": "尺寸图能显著降低退货率，比任何文案都管用。",
       "favorite": false,
       "copyCount": 0,
-      "lastUsedAt": "",
       "createdAt": "2026-11-24T17:30:00Z",
       "updatedAt": "2026-11-24T17:30:00Z"
     },
@@ -1045,7 +988,6 @@
       "note": "外观付费是最稳的商业化，卖数值必然带来公平争议。",
       "favorite": false,
       "copyCount": 0,
-      "lastUsedAt": "",
       "createdAt": "2026-11-24T15:00:00Z",
       "updatedAt": "2026-11-24T15:00:00Z"
     },
@@ -1063,7 +1005,6 @@
       "note": "修复和上色分两次做，一次做完容易既改脸又偏色。",
       "favorite": false,
       "copyCount": 0,
-      "lastUsedAt": "",
       "createdAt": "2026-11-24T12:30:00Z",
       "updatedAt": "2026-11-24T12:30:00Z"
     },
@@ -1081,7 +1022,6 @@
       "note": "动作戏宁可拆成 3 个 3 秒镜头，也不要塞一个 8 秒复合动作。",
       "favorite": false,
       "copyCount": 0,
-      "lastUsedAt": "",
       "createdAt": "2026-11-24T10:00:00Z",
       "updatedAt": "2026-11-24T10:00:00Z"
     },
@@ -1099,7 +1039,6 @@
       "note": "长篇一定要有一张伏笔台账，靠记忆一定会漏。",
       "favorite": false,
       "copyCount": 0,
-      "lastUsedAt": "",
       "createdAt": "2026-11-24T05:00:00Z",
       "updatedAt": "2026-11-24T05:00:00Z"
     },
@@ -1117,7 +1056,6 @@
       "note": "知乎读者先判断\"你说得对不对\"，再决定要不要看理由。",
       "favorite": false,
       "copyCount": 0,
-      "lastUsedAt": "",
       "createdAt": "2026-11-24T02:30:00Z",
       "updatedAt": "2026-11-24T02:30:00Z"
     },
@@ -1135,7 +1073,6 @@
       "note": "定位权限必须在 app.json 里声明用途，否则调用直接失败。",
       "favorite": false,
       "copyCount": 0,
-      "lastUsedAt": "",
       "createdAt": "2026-11-24T00:00:00Z",
       "updatedAt": "2026-11-24T00:00:00Z"
     },
@@ -1153,7 +1090,6 @@
       "note": "售后的第一句话决定这件事是\"解决\"还是\"升级\"。",
       "favorite": false,
       "copyCount": 0,
-      "lastUsedAt": "",
       "createdAt": "2026-11-23T21:30:00Z",
       "updatedAt": "2026-11-23T21:30:00Z"
     },
@@ -1171,7 +1107,6 @@
       "note": "一致性本质是\"锚点原文复制 + 参考图锁定\"，不是靠模型记性。",
       "favorite": false,
       "copyCount": 0,
-      "lastUsedAt": "",
       "createdAt": "2026-11-23T19:00:00Z",
       "updatedAt": "2026-11-23T19:00:00Z"
     },
@@ -1189,9 +1124,8 @@
       "note": "玩法验证千万别等美术做完，色块阶段就能验证 90% 的问题。",
       "favorite": false,
       "copyCount": 0,
-      "lastUsedAt": "",
-      "createdAt": "2026-11-23T16:47:54.586Z",
-      "updatedAt": "2026-11-23T16:47:54.586Z"
+      "createdAt": "2026-11-23T16:30:00Z",
+      "updatedAt": "2026-11-23T16:30:00Z"
     },
     {
       "id": "pv2-img-09",
@@ -1207,9 +1141,8 @@
       "note": "让 AI 出「单色、几何、少细节」的方向稿，转矢量时最省事。",
       "favorite": false,
       "copyCount": 0,
-      "lastUsedAt": "",
-      "createdAt": "2026-11-23T19:17:54.586Z",
-      "updatedAt": "2026-11-23T19:17:54.586Z"
+      "createdAt": "2026-11-23T14:00:00Z",
+      "updatedAt": "2026-11-23T14:00:00Z"
     },
     {
       "id": "pv2-vid-09",
@@ -1225,9 +1158,8 @@
       "note": "",
       "favorite": false,
       "copyCount": 0,
-      "lastUsedAt": "",
-      "createdAt": "2026-11-23T21:47:54.586Z",
-      "updatedAt": "2026-11-23T21:47:54.586Z"
+      "createdAt": "2026-11-23T11:30:00Z",
+      "updatedAt": "2026-11-23T11:30:00Z"
     },
     {
       "id": "pv2-nov-09",
@@ -1243,9 +1175,8 @@
       "note": "公平性检验：把自己当读者，只看已公开信息能不能推出来。",
       "favorite": false,
       "copyCount": 0,
-      "lastUsedAt": "",
-      "createdAt": "2026-11-24T02:47:54.586Z",
-      "updatedAt": "2026-11-24T02:47:54.586Z"
+      "createdAt": "2026-11-23T06:30:00Z",
+      "updatedAt": "2026-11-23T06:30:00Z"
     },
     {
       "id": "pv2-wri-09",
@@ -1261,9 +1192,8 @@
       "note": "通稿是给媒体当原料用的，信息密度比修辞重要。",
       "favorite": false,
       "copyCount": 0,
-      "lastUsedAt": "",
-      "createdAt": "2026-11-24T05:17:54.586Z",
-      "updatedAt": "2026-11-24T05:17:54.586Z"
+      "createdAt": "2026-11-23T04:00:00Z",
+      "updatedAt": "2026-11-23T04:00:00Z"
     },
     {
       "id": "pv2-mp-09",
@@ -1279,9 +1209,8 @@
       "note": "重复提交造成的重复订单，比表单报错更难收拾。",
       "favorite": false,
       "copyCount": 0,
-      "lastUsedAt": "",
-      "createdAt": "2026-11-24T07:47:54.586Z",
-      "updatedAt": "2026-11-24T07:47:54.586Z"
+      "createdAt": "2026-11-23T01:30:00Z",
+      "updatedAt": "2026-11-23T01:30:00Z"
     },
     {
       "id": "pv2-ec-09",
@@ -1297,9 +1226,8 @@
       "note": "活动文案的合格线：用户扫一眼就知道自己能省多少钱。",
       "favorite": false,
       "copyCount": 0,
-      "lastUsedAt": "",
-      "createdAt": "2026-11-24T10:17:54.586Z",
-      "updatedAt": "2026-11-24T10:17:54.586Z"
+      "createdAt": "2026-11-22T23:00:00Z",
+      "updatedAt": "2026-11-22T23:00:00Z"
     },
     {
       "id": "pv2-eci-09",
@@ -1315,9 +1243,8 @@
       "note": "换色后要检查褶皱处的阴影，这里最容易露馅。",
       "favorite": false,
       "copyCount": 0,
-      "lastUsedAt": "",
-      "createdAt": "2026-11-24T12:47:54.586Z",
-      "updatedAt": "2026-11-24T12:47:54.586Z"
+      "createdAt": "2026-11-22T20:30:00Z",
+      "updatedAt": "2026-11-22T20:30:00Z"
     },
     {
       "id": "pv2-gam-09",
@@ -1333,9 +1260,8 @@
       "note": "配置表的价值是让策划能独立调平衡，不用等程序改代码。",
       "favorite": false,
       "copyCount": 0,
-      "lastUsedAt": "",
-      "createdAt": "2026-11-24T15:17:54.586Z",
-      "updatedAt": "2026-11-24T15:17:54.586Z"
+      "createdAt": "2026-11-22T18:00:00Z",
+      "updatedAt": "2026-11-22T18:00:00Z"
     },
     {
       "id": "pv2-img-10",
@@ -1351,9 +1277,8 @@
       "note": "面积和机位一定要给。不给尺度，AI 会把家具画得比例失衡。",
       "favorite": false,
       "copyCount": 0,
-      "lastUsedAt": "",
-      "createdAt": "2026-11-24T17:47:54.586Z",
-      "updatedAt": "2026-11-24T17:47:54.586Z"
+      "createdAt": "2026-11-22T15:30:00Z",
+      "updatedAt": "2026-11-22T15:30:00Z"
     },
     {
       "id": "pv2-vid-10",
@@ -1369,9 +1294,8 @@
       "note": "",
       "favorite": false,
       "copyCount": 0,
-      "lastUsedAt": "",
-      "createdAt": "2026-11-24T20:17:54.586Z",
-      "updatedAt": "2026-11-24T20:17:54.586Z"
+      "createdAt": "2026-11-22T13:00:00Z",
+      "updatedAt": "2026-11-22T13:00:00Z"
     },
     {
       "id": "pv2-mus-10",
@@ -1387,9 +1311,8 @@
       "note": "戏腔段落单独成段，混在主歌里容易被唱成普通高音。",
       "favorite": false,
       "copyCount": 0,
-      "lastUsedAt": "",
-      "createdAt": "2026-11-24T22:47:54.586Z",
-      "updatedAt": "2026-11-24T22:47:54.586Z"
+      "createdAt": "2026-11-22T10:30:00Z",
+      "updatedAt": "2026-11-22T10:30:00Z"
     },
     {
       "id": "pv2-wri-10",
@@ -1405,9 +1328,8 @@
       "note": "判断指引是否合格：新手照着做，中间不用问人。",
       "favorite": false,
       "copyCount": 0,
-      "lastUsedAt": "",
-      "createdAt": "2026-11-25T03:47:54.586Z",
-      "updatedAt": "2026-11-25T03:47:54.586Z"
+      "createdAt": "2026-11-22T05:30:00Z",
+      "updatedAt": "2026-11-22T05:30:00Z"
     },
     {
       "id": "pv2-mp-10",
@@ -1423,9 +1345,8 @@
       "note": "埋点先定漏斗再定事件，不然会埋一堆没用的点。",
       "favorite": false,
       "copyCount": 0,
-      "lastUsedAt": "",
-      "createdAt": "2026-11-25T06:17:54.586Z",
-      "updatedAt": "2026-11-25T06:17:54.586Z"
+      "createdAt": "2026-11-22T03:00:00Z",
+      "updatedAt": "2026-11-22T03:00:00Z"
     },
     {
       "id": "pv2-ec-10",
@@ -1441,9 +1362,8 @@
       "note": "社群掉人的核心原因是\"没有理由留下\"，不是广告太多。",
       "favorite": false,
       "copyCount": 0,
-      "lastUsedAt": "",
-      "createdAt": "2026-11-25T08:47:54.586Z",
-      "updatedAt": "2026-11-25T08:47:54.586Z"
+      "createdAt": "2026-11-22T00:30:00Z",
+      "updatedAt": "2026-11-22T00:30:00Z"
     },
     {
       "id": "pv2-eci-10",
@@ -1459,9 +1379,8 @@
       "note": "食欲感公式：水汽 + 高光 + 一点不完美。",
       "favorite": true,
       "copyCount": 0,
-      "lastUsedAt": "",
-      "createdAt": "2026-11-25T11:17:54.586Z",
-      "updatedAt": "2026-11-25T11:17:54.586Z"
+      "createdAt": "2026-11-21T22:00:00Z",
+      "updatedAt": "2026-11-21T22:00:00Z"
     },
     {
       "id": "pv2-gam-10",
@@ -1477,9 +1396,8 @@
       "note": "本地化最常见的坑是\"中文写太长\"，UI 直接撑爆。",
       "favorite": false,
       "copyCount": 0,
-      "lastUsedAt": "",
-      "createdAt": "2026-11-25T13:47:54.586Z",
-      "updatedAt": "2026-11-25T13:47:54.586Z"
+      "createdAt": "2026-11-21T19:30:00Z",
+      "updatedAt": "2026-11-21T19:30:00Z"
     },
     {
       "id": "pv2-img-11",
@@ -1495,9 +1413,8 @@
       "note": "把成功的提示词存进提示词库，是这套流程能复用的前提。",
       "favorite": false,
       "copyCount": 0,
-      "lastUsedAt": "",
-      "createdAt": "2026-11-25T16:17:54.586Z",
-      "updatedAt": "2026-11-25T16:17:54.586Z"
+      "createdAt": "2026-11-21T17:00:00Z",
+      "updatedAt": "2026-11-21T17:00:00Z"
     },
     {
       "id": "pv2-vid-11",
@@ -1513,9 +1430,8 @@
       "note": "参考视频只保留 3-8 秒的片段即可，太长模型会抓不住重点。",
       "favorite": false,
       "copyCount": 0,
-      "lastUsedAt": "",
-      "createdAt": "2026-11-25T18:47:54.586Z",
-      "updatedAt": "2026-11-25T18:47:54.586Z"
+      "createdAt": "2026-11-21T14:30:00Z",
+      "updatedAt": "2026-11-21T14:30:00Z"
     },
     {
       "id": "pv2-mus-11",
@@ -1531,9 +1447,8 @@
       "note": "卡点不准时，优先调节 BPM 而不是靠后期拉伸。",
       "favorite": false,
       "copyCount": 0,
-      "lastUsedAt": "",
-      "createdAt": "2026-11-25T21:17:54.586Z",
-      "updatedAt": "2026-11-25T21:17:54.586Z"
+      "createdAt": "2026-11-21T12:00:00Z",
+      "updatedAt": "2026-11-21T12:00:00Z"
     },
     {
       "id": "pv2-nov-11",
@@ -1549,9 +1464,8 @@
       "note": "读者记不住的名字，等于没写。",
       "favorite": false,
       "copyCount": 0,
-      "lastUsedAt": "",
-      "createdAt": "2026-11-25T23:47:54.586Z",
-      "updatedAt": "2026-11-25T23:47:54.586Z"
+      "createdAt": "2026-11-21T09:30:00Z",
+      "updatedAt": "2026-11-21T09:30:00Z"
     },
     {
       "id": "pv2-wri-11",
@@ -1567,9 +1481,8 @@
       "note": "纪要里出现\"相关同事\"\"后续跟进\"，就等于没有责任人。",
       "favorite": false,
       "copyCount": 0,
-      "lastUsedAt": "",
-      "createdAt": "2026-11-26T02:17:54.586Z",
-      "updatedAt": "2026-11-26T02:17:54.586Z"
+      "createdAt": "2026-11-21T07:00:00Z",
+      "updatedAt": "2026-11-21T07:00:00Z"
     },
     {
       "id": "pv2-mp-11",
@@ -1585,9 +1498,8 @@
       "note": "规范的价值在于\"改一处生效全局\"，硬编码会毁掉这个价值。",
       "favorite": false,
       "copyCount": 0,
-      "lastUsedAt": "",
-      "createdAt": "2026-11-26T04:47:54.586Z",
-      "updatedAt": "2026-11-26T04:47:54.586Z"
+      "createdAt": "2026-11-21T04:30:00Z",
+      "updatedAt": "2026-11-21T04:30:00Z"
     },
     {
       "id": "pv2-ec-11",
@@ -1603,9 +1515,8 @@
       "note": "新品文案最容易失败在\"只说新，不说为什么值得换\"。",
       "favorite": false,
       "copyCount": 0,
-      "lastUsedAt": "",
-      "createdAt": "2026-11-26T07:17:54.586Z",
-      "updatedAt": "2026-11-26T07:17:54.586Z"
+      "createdAt": "2026-11-21T02:00:00Z",
+      "updatedAt": "2026-11-21T02:00:00Z"
     },
     {
       "id": "pv2-eci-11",
@@ -1621,9 +1532,8 @@
       "note": "透明底图的价值是能复用到任何背景，边缘干净比什么都重要。",
       "favorite": false,
       "copyCount": 0,
-      "lastUsedAt": "",
-      "createdAt": "2026-11-26T09:47:54.586Z",
-      "updatedAt": "2026-11-26T09:47:54.586Z"
+      "createdAt": "2026-11-20T23:30:00Z",
+      "updatedAt": "2026-11-20T23:30:00Z"
     },
     {
       "id": "pv2-img-12",
@@ -1639,9 +1549,8 @@
       "note": "风格参考适合用「图生图 + 低重绘幅度」，直接文生图很难对上。",
       "favorite": false,
       "copyCount": 0,
-      "lastUsedAt": "",
-      "createdAt": "2026-11-26T14:47:54.586Z",
-      "updatedAt": "2026-11-26T14:47:54.586Z"
+      "createdAt": "2026-11-20T18:30:00Z",
+      "updatedAt": "2026-11-20T18:30:00Z"
     },
     {
       "id": "pv2-mus-12",
@@ -1657,9 +1566,8 @@
       "note": "接缝突兀就回退一段重写，不要在多段之后才检查。",
       "favorite": false,
       "copyCount": 0,
-      "lastUsedAt": "",
-      "createdAt": "2026-11-26T19:47:54.586Z",
-      "updatedAt": "2026-11-26T19:47:54.586Z"
+      "createdAt": "2026-11-20T13:30:00Z",
+      "updatedAt": "2026-11-20T13:30:00Z"
     },
     {
       "id": "pv2-nov-12",
@@ -1675,9 +1583,8 @@
       "note": "长篇崩设定是必然的，靠台账而不是靠记忆。",
       "favorite": false,
       "copyCount": 0,
-      "lastUsedAt": "",
-      "createdAt": "2026-11-26T22:17:54.586Z",
-      "updatedAt": "2026-11-26T22:17:54.586Z"
+      "createdAt": "2026-11-20T11:00:00Z",
+      "updatedAt": "2026-11-20T11:00:00Z"
     },
     {
       "id": "pv2-wri-12",
@@ -1693,9 +1600,8 @@
       "note": "先定结构再写正文，能省掉一半返工。",
       "favorite": true,
       "copyCount": 0,
-      "lastUsedAt": "",
-      "createdAt": "2026-11-27T00:47:54.586Z",
-      "updatedAt": "2026-11-27T00:47:54.586Z"
+      "createdAt": "2026-11-20T08:30:00Z",
+      "updatedAt": "2026-11-20T08:30:00Z"
     },
     {
       "id": "pv2-eci-12",
@@ -1711,9 +1617,8 @@
       "note": "先想好字放哪，再让 AI 生成图，能省掉后期反复重做。",
       "favorite": false,
       "copyCount": 0,
-      "lastUsedAt": "",
-      "createdAt": "2026-11-27T08:17:54.586Z",
-      "updatedAt": "2026-11-27T08:17:54.586Z"
+      "createdAt": "2026-11-20T01:00:00Z",
+      "updatedAt": "2026-11-20T01:00:00Z"
     },
     {
       "id": "pv2-gam-12",
@@ -1729,9 +1634,8 @@
       "note": "游戏项目最常见的失败是\"内容产能没验证就开始量产\"。",
       "favorite": false,
       "copyCount": 0,
-      "lastUsedAt": "",
-      "createdAt": "2026-11-27T10:47:54.586Z",
-      "updatedAt": "2026-11-27T10:47:54.586Z"
+      "createdAt": "2026-11-19T22:30:00Z",
+      "updatedAt": "2026-11-19T22:30:00Z"
     },
     {
       "id": "pv-img-02",
@@ -1747,9 +1651,8 @@
       "note": "后续每个镜头都挂这张图做参考图，人物才稳。换装时只改服装描述，五官与体型描述原样保留。",
       "favorite": true,
       "copyCount": 0,
-      "lastUsedAt": "",
-      "createdAt": "2026-11-27T15:47:54.586Z",
-      "updatedAt": "2026-11-27T15:47:54.586Z"
+      "createdAt": "2026-11-19T17:30:00Z",
+      "updatedAt": "2026-11-19T17:30:00Z"
     },
     {
       "id": "pv-img-03",
@@ -1765,9 +1668,8 @@
       "note": "图生图的关键是把「保什么、改什么」写清楚，否则模型会把结构一起重画。",
       "favorite": false,
       "copyCount": 0,
-      "lastUsedAt": "",
-      "createdAt": "2026-11-27T18:17:54.586Z",
-      "updatedAt": "2026-11-27T18:17:54.586Z"
+      "createdAt": "2026-11-19T15:00:00Z",
+      "updatedAt": "2026-11-19T15:00:00Z"
     },
     {
       "id": "pv-img-04",
@@ -1783,9 +1685,8 @@
       "note": "",
       "favorite": false,
       "copyCount": 0,
-      "lastUsedAt": "",
-      "createdAt": "2026-11-27T20:47:54.586Z",
-      "updatedAt": "2026-11-27T20:47:54.586Z"
+      "createdAt": "2026-11-19T12:30:00Z",
+      "updatedAt": "2026-11-19T12:30:00Z"
     },
     {
       "id": "pv-img-05",
@@ -1801,9 +1702,8 @@
       "note": "让 AI 只出「干净底图」，文字和排版在设计工具里做，比让模型直接写字可靠得多。",
       "favorite": false,
       "copyCount": 0,
-      "lastUsedAt": "",
-      "createdAt": "2026-11-27T23:17:54.586Z",
-      "updatedAt": "2026-11-27T23:17:54.586Z"
+      "createdAt": "2026-11-19T10:00:00Z",
+      "updatedAt": "2026-11-19T10:00:00Z"
     },
     {
       "id": "pv-vid-01",
@@ -1819,9 +1719,8 @@
       "note": "",
       "favorite": true,
       "copyCount": 0,
-      "lastUsedAt": "",
-      "createdAt": "2026-11-28T01:47:54.586Z",
-      "updatedAt": "2026-11-28T01:47:54.586Z"
+      "createdAt": "2026-11-19T07:30:00Z",
+      "updatedAt": "2026-11-19T07:30:00Z"
     },
     {
       "id": "pv-vid-02",
@@ -1837,9 +1736,8 @@
       "note": "图生视频最容易翻车的是「人物变脸」。把「保持什么不变」写在最前面，比写动作更重要。",
       "favorite": true,
       "copyCount": 0,
-      "lastUsedAt": "",
-      "createdAt": "2026-11-28T04:17:54.586Z",
-      "updatedAt": "2026-11-28T04:17:54.586Z"
+      "createdAt": "2026-11-19T05:00:00Z",
+      "updatedAt": "2026-11-19T05:00:00Z"
     },
     {
       "id": "pv-vid-03",
@@ -1855,9 +1753,8 @@
       "note": "分镜定稿后再批量生成，比边生成边改省一半时间。",
       "favorite": false,
       "copyCount": 0,
-      "lastUsedAt": "",
-      "createdAt": "2026-11-28T06:47:54.586Z",
-      "updatedAt": "2026-11-28T06:47:54.586Z"
+      "createdAt": "2026-11-19T02:30:00Z",
+      "updatedAt": "2026-11-19T02:30:00Z"
     },
     {
       "id": "pv-vid-04",
@@ -1873,9 +1770,8 @@
       "note": "首尾帧适合做「变形」「转换」类镜头。两张图主体位置差太多，中间就会糊成一团。",
       "favorite": false,
       "copyCount": 0,
-      "lastUsedAt": "",
-      "createdAt": "2026-11-28T09:17:54.586Z",
-      "updatedAt": "2026-11-28T09:17:54.586Z"
+      "createdAt": "2026-11-19T00:00:00Z",
+      "updatedAt": "2026-11-19T00:00:00Z"
     },
     {
       "id": "pv-mus-01",
@@ -1891,9 +1787,8 @@
       "note": "风格字段用英文标签、歌词用中文，两者分开写效果最好。",
       "favorite": true,
       "copyCount": 0,
-      "lastUsedAt": "",
-      "createdAt": "2026-11-28T14:17:54.586Z",
-      "updatedAt": "2026-11-28T14:17:54.586Z"
+      "createdAt": "2026-11-18T19:00:00Z",
+      "updatedAt": "2026-11-18T19:00:00Z"
     },
     {
       "id": "pv-mus-02",
@@ -1909,9 +1804,8 @@
       "note": "段落标记直接写进歌词框，模型对结构的理解会明显变好。",
       "favorite": false,
       "copyCount": 0,
-      "lastUsedAt": "",
-      "createdAt": "2026-11-28T16:47:54.586Z",
-      "updatedAt": "2026-11-28T16:47:54.586Z"
+      "createdAt": "2026-11-18T16:30:00Z",
+      "updatedAt": "2026-11-18T16:30:00Z"
     },
     {
       "id": "pv-mus-03",
@@ -1927,9 +1821,8 @@
       "note": "比逗号堆砌更容易得到稳定成品，尤其适合中文歌。",
       "favorite": false,
       "copyCount": 0,
-      "lastUsedAt": "",
-      "createdAt": "2026-11-28T19:17:54.586Z",
-      "updatedAt": "2026-11-28T19:17:54.586Z"
+      "createdAt": "2026-11-18T14:00:00Z",
+      "updatedAt": "2026-11-18T14:00:00Z"
     },
     {
       "id": "pv-nov-01",
@@ -1945,9 +1838,8 @@
       "note": "",
       "favorite": true,
       "copyCount": 0,
-      "lastUsedAt": "",
-      "createdAt": "2026-11-28T21:47:54.586Z",
-      "updatedAt": "2026-11-28T21:47:54.586Z"
+      "createdAt": "2026-11-18T11:30:00Z",
+      "updatedAt": "2026-11-18T11:30:00Z"
     },
     {
       "id": "pv-nov-02",
@@ -1963,9 +1855,8 @@
       "note": "大纲阶段就把「不可逆变化」标出来，能避免写到中期原地打转。",
       "favorite": false,
       "copyCount": 0,
-      "lastUsedAt": "",
-      "createdAt": "2026-11-29T00:17:54.586Z",
-      "updatedAt": "2026-11-29T00:17:54.586Z"
+      "createdAt": "2026-11-18T09:00:00Z",
+      "updatedAt": "2026-11-18T09:00:00Z"
     },
     {
       "id": "pv-nov-03",
@@ -1981,9 +1872,8 @@
       "note": "贴上一章最后 200 字，是解决前后接不上最直接的办法。",
       "favorite": true,
       "copyCount": 0,
-      "lastUsedAt": "",
-      "createdAt": "2026-11-29T02:47:54.586Z",
-      "updatedAt": "2026-11-29T02:47:54.586Z"
+      "createdAt": "2026-11-18T06:30:00Z",
+      "updatedAt": "2026-11-18T06:30:00Z"
     },
     {
       "id": "pv-nov-04",
@@ -1999,9 +1889,8 @@
       "note": "一次只改一段，改完对照原文核对信息有没有丢。",
       "favorite": false,
       "copyCount": 0,
-      "lastUsedAt": "",
-      "createdAt": "2026-11-29T05:17:54.586Z",
-      "updatedAt": "2026-11-29T05:17:54.586Z"
+      "createdAt": "2026-11-18T04:00:00Z",
+      "updatedAt": "2026-11-18T04:00:00Z"
     },
     {
       "id": "pv-nov-05",
@@ -2017,9 +1906,8 @@
       "note": "铁规则越早确定，后面越不容易为了爽点自毁设定。",
       "favorite": false,
       "copyCount": 0,
-      "lastUsedAt": "",
-      "createdAt": "2026-11-29T07:47:54.586Z",
-      "updatedAt": "2026-11-29T07:47:54.586Z"
+      "createdAt": "2026-11-18T01:30:00Z",
+      "updatedAt": "2026-11-18T01:30:00Z"
     },
     {
       "id": "pv-wri-01",
@@ -2035,9 +1923,8 @@
       "note": "",
       "favorite": true,
       "copyCount": 0,
-      "lastUsedAt": "",
-      "createdAt": "2026-11-29T10:17:54.586Z",
-      "updatedAt": "2026-11-29T10:17:54.586Z"
+      "createdAt": "2026-11-17T23:00:00Z",
+      "updatedAt": "2026-11-17T23:00:00Z"
     },
     {
       "id": "pv-wri-02",
@@ -2053,9 +1940,8 @@
       "note": "用特征描述代替「写得像某某」，既稳定也更安全。",
       "favorite": false,
       "copyCount": 0,
-      "lastUsedAt": "",
-      "createdAt": "2026-11-29T12:47:54.586Z",
-      "updatedAt": "2026-11-29T12:47:54.586Z"
+      "createdAt": "2026-11-17T20:30:00Z",
+      "updatedAt": "2026-11-17T20:30:00Z"
     },
     {
       "id": "pv-wri-03",
@@ -2071,9 +1957,8 @@
       "note": "",
       "favorite": false,
       "copyCount": 0,
-      "lastUsedAt": "",
-      "createdAt": "2026-11-29T15:17:54.586Z",
-      "updatedAt": "2026-11-29T15:17:54.586Z"
+      "createdAt": "2026-11-17T18:00:00Z",
+      "updatedAt": "2026-11-17T18:00:00Z"
     },
     {
       "id": "pv-mp-01",
@@ -2089,9 +1974,8 @@
       "note": "先出 PRD 再让 AI 写代码，能减少一半返工。",
       "favorite": true,
       "copyCount": 0,
-      "lastUsedAt": "",
-      "createdAt": "2026-11-29T17:47:54.586Z",
-      "updatedAt": "2026-11-29T17:47:54.586Z"
+      "createdAt": "2026-11-17T15:30:00Z",
+      "updatedAt": "2026-11-17T15:30:00Z"
     },
     {
       "id": "pv-mp-02",
@@ -2107,9 +1991,8 @@
       "note": "按里程碑推进，比「帮我做一个完整小程序」稳定得多。",
       "favorite": true,
       "copyCount": 0,
-      "lastUsedAt": "",
-      "createdAt": "2026-11-29T20:17:54.586Z",
-      "updatedAt": "2026-11-29T20:17:54.586Z"
+      "createdAt": "2026-11-17T13:00:00Z",
+      "updatedAt": "2026-11-17T13:00:00Z"
     },
     {
       "id": "pv-mp-03",
@@ -2125,9 +2008,8 @@
       "note": "让 AI 输出完整文件而不是片段，能省掉大量手工拼接。",
       "favorite": false,
       "copyCount": 0,
-      "lastUsedAt": "",
-      "createdAt": "2026-11-29T22:47:54.586Z",
-      "updatedAt": "2026-11-29T22:47:54.586Z"
+      "createdAt": "2026-11-17T10:30:00Z",
+      "updatedAt": "2026-11-17T10:30:00Z"
     },
     {
       "id": "pv-mp-04",
@@ -2143,9 +2025,8 @@
       "note": "先说验证方法再改代码，能避免「改十处还是没好」。",
       "favorite": false,
       "copyCount": 0,
-      "lastUsedAt": "",
-      "createdAt": "2026-11-30T01:17:54.586Z",
-      "updatedAt": "2026-11-30T01:17:54.586Z"
+      "createdAt": "2026-11-17T08:00:00Z",
+      "updatedAt": "2026-11-17T08:00:00Z"
     },
     {
       "id": "pv-ec-01",
@@ -2157,13 +2038,12 @@
         "转化"
       ],
       "scenario": "新品上架、老品翻新，需要成套详情页文案",
-      "body": "请为下面这款产品写一套电商详情页文案。\n\n产品：{产品名}\n目标人群：{人群}\n核心卖点：{3 个}\n价格带：{价格}\n\n按屏输出，每屏给：主标题（12 字内）、副标题（20 字内）、正文（40-60 字）、画面建议（给设计的一句话）。\n\n第 1 屏 首屏钩子：解决什么具体烦恼，不写品牌历史\n第 2 屏 场景代入：一天中真实的使用时刻，要有画面感\n第 3 屏 卖点拆解：三个卖点各一屏，统一结构「参数 → 对你的意义 → 对比参照」\n第 4 屏 打消顾虑：针对这个价位最常见的 3 个疑虑逐一回应\n第 5 屏 信任背书：资质、售后政策，只用可验证信息\n\n最后附 5 条主图角标文案，每条 6 字内。\n\n禁止：最 / 第一 / 国家级等极限词；医疗或功效承诺；编造销量与检测数据。",
+      "body": "请为下面这款产品写一套电商详情页文案。\n\n产品：{产品名}\n目标人群：{人群}\n核心卖点：{3 个}\n价格带：{价格}\n\n按屏输出，每屏给：主标题（12 字内）、副标题（20 字内）、正文（40-60 字）、画面建议（给设计的一句话）。\n\n第 1 屏 首屏钩子：解决什么具体烦恼，不写品牌历史\n第 2 屏 场景代入：一天中真实的使用时刻，要有画面感\n第 3 屏 卖点拆解：三个卖点各一屏，统一结构「参数 → 对你的意义 → 对比参照」\n第 4 屏 打消顾虑：针对这个价位最常见的 3 个疑虑逐一回应\n第 5 屏 信任背书：资质、售后政策，只用可验证信息\n\n最后附 5 条主图角标文案，每条 6 字内。\n\n禁止：最 / 第一 / 国家级等极限词；医疗或���效承诺；编造销量与检测数据。",
       "note": "参数一定要翻成人话，例如「45 分贝」后面跟一句「相当于图书馆翻书声」。",
       "favorite": true,
       "copyCount": 0,
-      "lastUsedAt": "",
-      "createdAt": "2026-11-30T03:47:54.586Z",
-      "updatedAt": "2026-11-30T03:47:54.586Z"
+      "createdAt": "2026-11-17T05:30:00Z",
+      "updatedAt": "2026-11-17T05:30:00Z"
     },
     {
       "id": "pv-ec-02",
@@ -2179,9 +2059,8 @@
       "note": "",
       "favorite": false,
       "copyCount": 0,
-      "lastUsedAt": "",
-      "createdAt": "2026-11-30T06:17:54.586Z",
-      "updatedAt": "2026-11-30T06:17:54.586Z"
+      "createdAt": "2026-11-17T03:00:00Z",
+      "updatedAt": "2026-11-17T03:00:00Z"
     },
     {
       "id": "pv-ec-03",
@@ -2197,9 +2076,8 @@
       "note": "定稿前对照平台最新广告用语规范再自查一遍，模型给的判断只能作参考。",
       "favorite": false,
       "copyCount": 0,
-      "lastUsedAt": "",
-      "createdAt": "2026-11-30T08:47:54.586Z",
-      "updatedAt": "2026-11-30T08:47:54.586Z"
+      "createdAt": "2026-11-17T00:30:00Z",
+      "updatedAt": "2026-11-17T00:30:00Z"
     },
     {
       "id": "pv-eci-01",
@@ -2215,9 +2093,8 @@
       "note": "「纯白」和「白色」是两回事，必须写 #FFFFFF。再加「无道具」能挡住模型自作主张加装饰。",
       "favorite": true,
       "copyCount": 0,
-      "lastUsedAt": "",
-      "createdAt": "2026-11-30T11:17:54.586Z",
-      "updatedAt": "2026-11-30T11:17:54.586Z"
+      "createdAt": "2026-11-16T22:00:00Z",
+      "updatedAt": "2026-11-16T22:00:00Z"
     },
     {
       "id": "pv-eci-02",
@@ -2233,9 +2110,8 @@
       "note": "道具越多，商品越容易被模型改形，控制在 3 件以内。",
       "favorite": false,
       "copyCount": 0,
-      "lastUsedAt": "",
-      "createdAt": "2026-11-30T13:47:54.586Z",
-      "updatedAt": "2026-11-30T13:47:54.586Z"
+      "createdAt": "2026-11-16T19:30:00Z",
+      "updatedAt": "2026-11-16T19:30:00Z"
     },
     {
       "id": "pv-eci-03",
@@ -2251,9 +2127,8 @@
       "note": "同一提示词只换机位描述，是保证成套图一致最省事的做法。",
       "favorite": false,
       "copyCount": 0,
-      "lastUsedAt": "",
-      "createdAt": "2026-11-30T16:17:54.586Z",
-      "updatedAt": "2026-11-30T16:17:54.586Z"
+      "createdAt": "2026-11-16T17:00:00Z",
+      "updatedAt": "2026-11-16T17:00:00Z"
     },
     {
       "id": "pv-eci-04",
@@ -2269,9 +2144,8 @@
       "note": "让模型只出图不出字，标注和文案自己在设计工具里排版，可读性和合规都可控。",
       "favorite": false,
       "copyCount": 0,
-      "lastUsedAt": "",
-      "createdAt": "2026-11-30T18:47:54.586Z",
-      "updatedAt": "2026-11-30T18:47:54.586Z"
+      "createdAt": "2026-11-16T14:30:00Z",
+      "updatedAt": "2026-11-16T14:30:00Z"
     },
     {
       "id": "pv-gam-01",
@@ -2287,9 +2161,8 @@
       "note": "首版越小越好。范围失控是项目死掉的第一原因。",
       "favorite": true,
       "copyCount": 0,
-      "lastUsedAt": "",
-      "createdAt": "2026-11-30T21:17:54.586Z",
-      "updatedAt": "2026-11-30T21:17:54.586Z"
+      "createdAt": "2026-11-16T12:00:00Z",
+      "updatedAt": "2026-11-16T12:00:00Z"
     },
     {
       "id": "pv-gam-02",
@@ -2305,9 +2178,8 @@
       "note": "",
       "favorite": false,
       "copyCount": 0,
-      "lastUsedAt": "",
-      "createdAt": "2026-11-30T23:47:54.586Z",
-      "updatedAt": "2026-11-30T23:47:54.586Z"
+      "createdAt": "2026-11-16T09:30:00Z",
+      "updatedAt": "2026-11-16T09:30:00Z"
     },
     {
       "id": "pv-gam-03",
@@ -2323,9 +2195,8 @@
       "note": "",
       "favorite": false,
       "copyCount": 0,
-      "lastUsedAt": "",
-      "createdAt": "2026-12-01T02:17:54.586Z",
-      "updatedAt": "2026-12-01T02:17:54.586Z"
+      "createdAt": "2026-11-16T07:00:00Z",
+      "updatedAt": "2026-11-16T07:00:00Z"
     },
     {
       "id": "pv-gam-04",
@@ -2341,261 +2212,8 @@
       "note": "先把清单定下来再批量出图，比想到哪出到哪省一大截返工。",
       "favorite": false,
       "copyCount": 0,
-      "lastUsedAt": "",
-      "createdAt": "2026-12-01T04:47:54.586Z",
-      "updatedAt": "2026-12-01T04:47:54.586Z"
-    },
-    {
-      "id": "pv2-img-03",
-      "title": "构图与焦段：让画面有主次",
-      "category": "AI 图像",
-      "tags": [
-        "构图",
-        "焦段",
-        "镜头"
-      ],
-      "scenario": "主体不突出、画面散乱，需要指定机位和焦段",
-      "body": "构图指令（选一个）：\n- 三分法：subject placed on the right third, negative space on the left\n- 中心对称：centered composition, symmetrical background, formal mood\n- 引导线：leading lines from foreground converging on the subject\n- 框中框：framed by doorway / window, subject inside the frame\n- 俯拍平铺：top-down flat lay, evenly spaced objects, grid layout\n- 低角度：low angle looking up, subject dominates the frame\n\n焦段与景深：\n- 24mm 广角：wide angle, environment visible, slight perspective distortion\n- 50mm 自然：standard lens, natural perspective, minimal distortion\n- 85mm 人像：85mm portrait lens, compressed background, creamy bokeh\n- 微距：macro lens, extreme close-up, shallow depth of field\n\n要点：构图词和焦段词要配套。俯拍配广角、人像配 85mm，写反了画面会怪。",
-      "note": "",
-      "favorite": false,
-      "copyCount": 0,
-      "lastUsedAt": "",
-      "createdAt": "2026-11-18T04:17:54.585Z",
-      "updatedAt": "2026-11-18T04:17:54.585Z"
-    },
-    {
-      "id": "pv2-img-04",
-      "title": "人像写真：肤质与表情控制",
-      "category": "AI 图像",
-      "tags": [
-        "人像",
-        "写真",
-        "肤质"
-      ],
-      "scenario": "生成人像总是塑料感、假脸、表情僵硬",
-      "body": "人像提示词四层：\n\n1. 人物：age, gender, facial structure（脸型、眼型、鼻梁、唇形，具体到结构而不是「漂亮」）\n2. 肤质：natural skin texture, visible pores, subtle imperfections, no airbrushing, no plastic skin\n3. 表情：slight smile with eyes relaxed, lips closed, gaze directly at camera（用肌肉和眼神描述，不写「开心」）\n4. 光线与镜头：soft window light from left, 85mm, shallow depth of field, chest-up framing\n\n禁忌词（写进负面）：\nplastic skin, over-smoothed, doll-like, heavy makeup, distorted face, asymmetric eyes\n\n要点：人像最容易翻车在「皮肤」和「眼睛」。把 real skin texture、sharp pupils 写进去，能明显减少塑料感。",
-      "note": "",
-      "favorite": false,
-      "copyCount": 0,
-      "lastUsedAt": "",
-      "createdAt": "2026-11-19T02:47:54.585Z",
-      "updatedAt": "2026-11-19T02:47:54.585Z"
-    },
-    {
-      "id": "pv2-img-06",
-      "title": "局部重绘 Inpaint：只改指定区域",
-      "category": "AI 图像",
-      "tags": [
-        "局部重绘",
-        "inpaint",
-        "精修"
-      ],
-      "scenario": "只想改手、改衣服、去掉一个多余物件",
-      "body": "规则：提示词只写「掩码里要变成什么」，不写「把 A 换成 B」。\n\n示例（去掉桌上的杯子，换成木纹桌面）：\n涂抹杯子区域，提示词写：clean wooden table surface, natural grain, soft shadow, matching the surrounding light\n\n示例（改发色）：\nblack hair, straight, matching the original hairstyle shape\n\n参数建议：\n- 重绘幅度（denoising）：改颜色 0.5-0.6；换物体 0.75-0.85\n- 掩码边缘留 5-10 像素过渡，避免出现硬边\n- 一次只改一个部位，改多处就分多次\n\n不要写：replace, remove, change to（部分模型会理解成重新画整张）",
-      "note": "改手最稳的做法是把整只手都涂进去重画，而不是只涂手指。",
-      "favorite": false,
-      "copyCount": 0,
-      "lastUsedAt": "",
-      "createdAt": "2026-11-20T23:47:54.585Z",
-      "updatedAt": "2026-11-20T23:47:54.585Z"
-    },
-    {
-      "id": "pv2-img-07",
-      "title": "扩图 Outpaint：补画布不露馅",
-      "category": "AI 图像",
-      "tags": [
-        "扩图",
-        "outpaint",
-        "构图"
-      ],
-      "scenario": "图不够宽、要改成竖版、要给文字留位置",
-      "body": "扩图提示词只描述「新区域要延续什么」：\n\n示例（横向扩展场景）：\ncontinue the outdoor café setting, afternoon sunlight, same warm color temperature as the original, same depth of field\n\n示例（纯色背景扩展）：\nextend the studio white background, even lighting, minimal shadows, consistent with the right side\n\n要点：\n1. 写清光位、色温和景深要与原图一致，这是接缝自然的关键。\n2. 扩图方向一次只扩一边，四边同时扩容易失真。\n3. 扩完如果接缝明显，用局部重绘在接缝处补一遍。\n4. 需要放标题的位置，扩图时把它留成低对比度留白区。",
-      "note": "",
-      "favorite": false,
-      "copyCount": 0,
-      "lastUsedAt": "",
-      "createdAt": "2026-11-21T22:17:54.585Z",
-      "updatedAt": "2026-11-21T22:17:54.585Z"
-    },
-    {
-      "id": "pv2-vid-07",
-      "title": "食品饮品特写（食欲感）",
-      "category": "AI 视频",
-      "tags": [
-        "美食",
-        "特写",
-        "食欲"
-      ],
-      "scenario": "餐饮、茶饮、食品类的内容与广告",
-      "body": "拍一杯{饮品}的食欲感特写，5 秒：\n\n画面：\n- 杯壁挂满冷凝水珠，冰块微微晃动\n- 液体倒入瞬间，气泡上涌，颜色层次清晰\n- 顶部配料（{柠檬片 / 奶盖 / 茶叶}）有轻微位移\n\n镜头：\n- 0-2s：微距贴近杯壁，横移掠过水珠与杯身\n- 2-4s：拉远到 45 度俯拍，展示整杯\n- 4-5s：切到俯视特写，气泡向中心涌动\n\n光线：侧逆光，高光通透，背景深色以突出主体\n质感：水珠真实、液体有流动感、无塑料感\n\n不要：人物入镜、文字、夸张特效、过度饱和。",
-      "note": "食欲感三要素：水珠、气泡、侧逆光。缺一个就显干。",
-      "favorite": false,
-      "copyCount": 0,
-      "lastUsedAt": "",
-      "createdAt": "2026-11-22T00:47:54.585Z",
-      "updatedAt": "2026-11-22T00:47:54.585Z"
-    },
-    {
-      "id": "pv2-mus-08",
-      "title": "Lo-fi 质感与人声处理",
-      "category": "AI 音乐",
-      "tags": [
-        "lo-fi",
-        "质感",
-        "混音"
-      ],
-      "scenario": "想要复古、松弛、有颗粒感的听感",
-      "body": "风格：lo-fi hip hop, 80 BPM, vinyl crackle, tape saturation, warm and mellow\n配器：electric piano, muted drums, upright bass\n人声：可选，如有人声则 soft female vocal, breathy, low volume, close-mic\n混音：slightly detuned, dusty texture, no bright highs, subtle tape hiss\n结构：[Intro] 黑胶噪点 2 小节 → [Main] 循环旋律 → [Break] 只留鼓与贝斯 → [Outro] 渐弱\n\n要点：\n1. 「vinyl crackle / tape hiss」是质感关键词，没有它就没有 lo-fi 味\n2. 高频要压：no bright highs\n3. 旋律简单重复，靠质感而不是复杂度取胜\n4. 鼓组要\"闷\"，避免清晰的现代电子鼓",
-      "note": "lo-fi 的核心是「有瑕疵的质感」，别要求清晰和高保真。",
-      "favorite": false,
-      "copyCount": 0,
-      "lastUsedAt": "",
-      "createdAt": "2026-11-23T01:47:54.586Z",
-      "updatedAt": "2026-11-23T01:47:54.586Z"
-    },
-    {
-      "id": "pv2-mus-09",
-      "title": "人声类型与唱法控制",
-      "category": "AI 音乐",
-      "tags": [
-        "人声",
-        "唱法",
-        "音色"
-      ],
-      "scenario": "生成的人声总是同一个腔调，想换音色",
-      "body": "人声栏按「性别 + 音区 + 唱法 + 情绪」四段写：\n\n性别音区：male / female / androgynous，low / mid / high register\n唱法：breathy（气声）/ belted（爆发）/ whispered（耳语）/ spoken（念白）/ choral（合唱）\n情绪：restrained / earnest / playful / melancholy\n年龄感：young / mature\n\n组合示例：\nfemale, mid register, breathy with light vibrato, restrained and intimate, young adult\n\n常见问题：\n- 想要\"温柔\"却写成 belted → 声音会硬\n- 想要\"有力量\"却写 breathy → 会虚\n- 合唱效果用 choral + layered harmonies，单写 harmony 不够\n\n要点：唱法比情绪词更能决定听感，先定唱法再定情绪。",
-      "note": "",
-      "favorite": false,
-      "copyCount": 0,
-      "lastUsedAt": "",
-      "createdAt": "2026-11-24T00:17:54.586Z",
-      "updatedAt": "2026-11-24T00:17:54.586Z"
-    },
-    {
-      "id": "pv2-nov-10",
-      "title": "感情线推进节奏",
-      "category": "AI 小说",
-      "tags": [
-        "感情线",
-        "节奏",
-        "关系"
-      ],
-      "scenario": "感情线要么太快要么太拖，不自然",
-      "body": "规划男女主感情线，按阶段推进：\n\n阶段 1 相遇（1-3 章）：因一件具体的事产生交集，初步印象有偏差（误解或错判）\n阶段 2 摩擦（4-10 章）：因立场或利益对立，被迫合作，看到对方不为人知的一面\n阶段 3 靠近（11-18 章）：共同经历一次危机，建立信任，出现一个\"只有两人知道\"的秘密\n阶段 4 动摇（19-25 章）：外部压力或旧事揭开，关系倒退，其中一方主动拉开距离\n阶段 5 确认（26-30 章）：在一件需要选择的事上，两人做了同一个选择\n\n每阶段要求：\n- 至少一个\"关系变化\"的可视化事件\n- 情感推进靠事件，不靠内心独白\n- 每次靠近都要有阻力，不能一路顺风\n\n要点：感情线的张力来自\"想靠近但不能\"，不是\"很快就好了\"。",
-      "note": "",
-      "favorite": false,
-      "copyCount": 0,
-      "lastUsedAt": "",
-      "createdAt": "2026-11-25T01:17:54.586Z",
-      "updatedAt": "2026-11-25T01:17:54.586Z"
-    },
-    {
-      "id": "pv2-gam-11",
-      "title": "性能与包体优化",
-      "category": "游戏开发",
-      "tags": [
-        "性能",
-        "包体",
-        "优化"
-      ],
-      "scenario": "游戏卡顿、发热、包太大下载率低",
-      "body": "请给出性能与包体优化方案：\n\n包体：\n- 首包只放启动必需资源，其余分包或远程加载\n- 纹理压缩（按平台选择格式），图集合并\n- 音频压缩为流式或低码率，长音频不打包内\n- 重复资源去重，删除未引用资源\n\n运行时：\n- 目标帧率与降级策略（低端机自动降画质）\n- 对象池复用（子弹、特效、飘字）\n- 减少运行时 GC：避免频繁创建临时对象\n- Draw Call 合并，材质共享\n- 纹理内存上限，及时释放切场景资源\n\n发热与耗电：\n- 限制同屏特效数量\n- 后台时暂停渲染与逻辑\n\n请输出：\n- 优化优先级清单（按 ROI 排序）\n- 需要监控的指标（FPS、内存、包体、加载时长）\n- 低端机适配的降级档位",
-      "note": "包体每减少 10MB，下载转化通常会有可感知的提升。",
-      "favorite": false,
-      "copyCount": 0,
-      "lastUsedAt": "",
-      "createdAt": "2026-11-26T12:17:54.586Z",
-      "updatedAt": "2026-11-26T12:17:54.586Z"
-    },
-    {
-      "id": "pv2-vid-12",
-      "title": "生成失败排查清单",
-      "category": "AI 视频",
-      "tags": [
-        "排查",
-        "调试",
-        "质量"
-      ],
-      "scenario": "视频出来总是糊、变形、动不起来",
-      "body": "按现象对号入座：\n\n1. 动作糊成一团 → 一条提示词里写了多个动作。拆成多段，每段一个动作。\n2. 主体漂移 / 变形 → 缺参考图。改用图生视频，锁住首帧。\n3. 镜头乱晃 → 运镜词冲突（推 + 摇 + 环绕同时写）。只留一个。\n4. 画面太\"平\" → 没有光位和景深。补侧逆光 + 浅景深。\n5. 人物变脸 → 参考图不清晰或权重不足。换正脸高清图。\n6. 动作不连贯 → 时长太长。缩短到 5 秒，或拆段。\n7. 风格漂移 → 风格词堆太多。只留一个主风格。\n8. 出现多余物件 → 加负面词：extra objects, clutter, duplicate。\n\n通用兜底：先用最简单的一句验证动作，再逐层加细节。",
-      "note": "大多数「模型不行」其实是提示词里同时写了互相冲突的指令。",
-      "favorite": false,
-      "copyCount": 0,
-      "lastUsedAt": "",
-      "createdAt": "2026-11-26T17:17:54.586Z",
-      "updatedAt": "2026-11-26T17:17:54.586Z"
-    },
-    {
-      "id": "pv2-mp-12",
-      "title": "上线前检查清单",
-      "category": "小程序开发",
-      "tags": [
-        "上线",
-        "发布",
-        "检查"
-      ],
-      "scenario": "要发版了，怕漏掉配置导致线上出问题",
-      "body": "请按以下清单做上线前检查，逐项打勾：\n\n配置：\n□ 生产环境域名已在小程序后台配置（request / uploadFile / downloadFile）\n□ 服务器域名使用 https，证书有效\n□ app.json 中页面路径与实际文件一致\n□ 隐私协议、用户协议链接可访问\n□ 版本号与更新说明已填写\n\n功能：\n□ 核心流程（登录、下单、支付、退款）完整走通\n□ 空数据、网络异常、权限拒绝三种情况都有兜底\n□ 所有跳转路径存在，无死链\n□ 分享、订阅消息、地图等能力已在真机验证\n\n数据：\n□ 生产库与测试库分离\n□ 无用测试数据已清理\n□ 埋点已上线并能收到数据\n\n体验：\n□ 首屏加载 < 3 秒\n□ 无 console 报错\n□ 弱网下不白屏\n\n回滚：\n□ 保留上一版本可快速回退\n□ 有值班人和应急联系方式",
-      "note": "上线清单最大的价值是把\"我以为配好了\"变成\"我确认过了\"。",
-      "favorite": false,
-      "copyCount": 0,
-      "lastUsedAt": "",
-      "createdAt": "2026-11-27T03:17:54.586Z",
-      "updatedAt": "2026-11-27T03:17:54.586Z"
-    },
-    {
-      "id": "pv2-ec-12",
-      "title": "对比测评文案（客观框架）",
-      "category": "电商文案",
-      "tags": [
-        "测评",
-        "对比",
-        "信任"
-      ],
-      "scenario": "要写对比内容，写成了自夸广告没人信",
-      "body": "请写一篇对比测评文案，对象是「{本产品}」与「{对比对象}」。\n\n结构：\n1. 测试条件（怎么测的、测了几次、什么环境）——先建立可信度\n2. 对比维度（4 个，每个维度给出双方表现）\n3. 各自的适用场景（明确说对方在什么情况下更好）\n4. 结论（一句话，说明什么人选哪个）\n\n写作要求：\n- 至少承认对手一个真实优势\n- 数据给口径（怎么量的、单位、次数）\n- 不用\"碾压\"\"吊打\"\"完胜\"\n- 主观感受标注为主观（\"我个人觉得\"）\n- 不引用无法核实的第三方数据\n\n合规提醒：\n- 不使用绝对化用语\n- 不与竞品做贬损性比较\n- 涉及功效的表述需有依据\n\n产品信息：\n{粘贴}",
-      "note": "对比内容里承认对方一个优点，可信度会明显提升。",
-      "favorite": false,
-      "copyCount": 0,
-      "lastUsedAt": "",
-      "createdAt": "2026-11-27T05:47:54.586Z",
-      "updatedAt": "2026-11-27T05:47:54.586Z"
-    },
-    {
-      "id": "pv-img-01",
-      "title": "通用生图六要素填空模板",
-      "category": "AI 图像",
-      "tags": [
-        "文生图",
-        "公式",
-        "通用"
-      ],
-      "scenario": "任何文生图平台的起手模板，把模糊想法变成模型能执行的描述",
-      "body": "【主体】谁 / 什么：年龄、外貌、动作、姿态、服饰\n【环境】地点、时间、天气、周围元素\n【风格】写实摄影 / 3D 渲染 / 二次元 / 水彩 / 国潮插画\n【光影】光源方向、光质（柔光 / 硬光 / 逆光）、色调\n【构图】景别（特写 / 半身 / 全身 / 远景）、机位（平视 / 俯拍 / 仰拍）、镜头（35mm / 85mm / 微距）\n【质量】8K、超精细、电影级质感\n\n填充示例：\n一位 28 岁女性，短发，米色针织衫，侧身回眸，手扶窗框 ｜\n老城咖啡馆靠窗座位，午后，窗外有梧桐落叶 ｜\n写实摄影，胶片颗粒 ｜\n柔和侧逆光，暖调，窗棂投影落在桌面上 ｜\n半身特写，平视，85mm 浅景深 ｜\n超精细，4K，电影级质感\n\n使用顺序：先写主体和环境，确认画面对了，再叠加风格、光影、构图。一次只改一个维度。",
-      "note": "六个维度一次全塞容易互相打架。先画面后质感、逐维调试，命中率明显更高。",
-      "favorite": false,
-      "copyCount": 0,
-      "lastUsedAt": "",
-      "createdAt": "2026-11-27T13:17:54.586Z",
-      "updatedAt": "2026-11-27T13:17:54.586Z"
-    },
-    {
-      "id": "pv-vid-05",
-      "title": "镜头语言速查（景别 · 运镜 · 光线）",
-      "category": "AI 视频",
-      "tags": [
-        "镜头语言",
-        "速查",
-        "术语"
-      ],
-      "scenario": "写提示词时选词，避免只会写「镜头很美」",
-      "body": "景别：\n大远景（交代环境）/ 远景（人物全身 + 环境）/ 全景（人物全身）/ 中景（腰部以上）/ 近景（胸部以上）/ 特写（面部或局部）/ 微距（细节）\n\n视角：\n平视（客观）/ 俯拍（渺小、全貌）/ 仰拍（压迫、崇高）/ 过肩（对话）/ 主观视角（代入）\n\n运镜：\n推（靠近，强调）/ 拉（远离，交代）/ 摇（水平扫视）/ 移（平行跟随）/ 跟（贴身跟随）/ 环绕（展示全貌）/ 升降（垂直起落）/ 手持（真实感、紧张）\n\n光线：\n黄金时刻（暖、柔）/ 蓝调时刻（冷、静）/ 顶光（压抑）/ 侧逆光（轮廓、通透）/ 伦勃朗光（戏剧人像）/ 霓虹（赛博、夜街）/ 丁达尔（光束、神圣感）\n\n用法：一条提示词里景别、运镜、光线各取一个，不要叠加同类词。",
-      "note": "",
-      "favorite": false,
-      "copyCount": 0,
-      "lastUsedAt": "",
-      "createdAt": "2026-11-28T11:47:54.586Z",
-      "updatedAt": "2026-11-28T11:47:54.586Z"
+      "createdAt": "2026-11-16T04:30:00Z",
+      "updatedAt": "2026-11-16T04:30:00Z"
     }
   ]
 }
