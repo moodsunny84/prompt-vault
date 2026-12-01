@@ -461,7 +461,7 @@ aside::-webkit-scrollbar-thumb{background:var(--border-strong);border-radius:99p
     </div>
 
     <div class="top-actions">
-      <button class="btn ghost" id="btnGroup" title="加入微信社群，第一时间收到新提示词" hidden><span class="lbl">加群</span></button>
+      <button class="btn ghost" id="btnGroup" title="扫码加我微信，拉你进提示词更新群" hidden><span class="lbl">加微信</span></button>
       <button class="btn ghost filter-toggle" id="btnFilter" title="筛选与统计"><span class="lbl">筛选</span></button>
       <button class="btn" id="btnImport" title="从 JSON 备份导入"><span class="lbl">导入</span></button>
       <button class="btn" id="btnExport" title="导出 JSON 备份"><span class="lbl">导出</span></button>
@@ -474,10 +474,10 @@ aside::-webkit-scrollbar-thumb{background:var(--border-strong);border-radius:99p
 <div class="grp-mask" id="grpMask">
   <div class="grp-card">
     <button class="grp-close" id="grpClose" aria-label="关闭">×</button>
-    <h3>加入微信社群</h3>
-    <p>群里同步更新提醒、新提示词首发，也可以直接说要什么提示词。</p>
-    <div class="grp-qr" id="grpQr"><span>群二维码待上传</span></div>
-    <div class="grp-tip">微信扫码加入 · 仅用于提示词更新分享</div>
+    <h3>扫码加我微信</h3>
+    <p>加我后拉你进更新群：新提示词首发、更新提醒，也可以直接说你要什么提示词。</p>
+    <div class="grp-qr" id="grpQr"><span>二维码加载中</span></div>
+    <div class="grp-tip">微信扫码添加 · 通过后拉你进更新群</div>
   </div>
 </div>
 
@@ -4477,7 +4477,7 @@ function loadDiskData(cb){
   var closeBtn = document.getElementById('grpClose');
   if (!btn || !mask) return;
 
-  var QR_SRC = 'wechat-group.png';
+  var QR_SRC = 'wechat-group.jpg';
 
   // 没有二维码图片时不显示入口，避免点了是空的
   var probe = new Image();
