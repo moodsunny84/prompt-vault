@@ -3820,10 +3820,6 @@ function openEditor(id){
     tags: [], scenario: '', body: '', note: '', favorite: false
   };
 
-  var catOptions = Array.from(new Set(DEFAULT_CATS.concat(state.prompts.map(function(x){ return x.category; }))))
-    .filter(Boolean)
-    .map(function(c){ return '<option value="' + escHTML(c) + '"></option>'; }).join('');
-
   openModal(
     '<div class="modal-head">' +
       '<div><h2>' + (isNew ? '新增提示词' : '编辑提示词') + '</h2>' +
@@ -3835,8 +3831,8 @@ function openEditor(id){
         '<input class="f-input" id="f-title" maxlength="120" placeholder="例如：会议纪要结构化整理"></div>' +
       '<div class="grid2">' +
         '<div class="field"><label>分类</label>' +
-          '<input class="f-input" id="f-category" list="catOptions" maxlength="24" placeholder="如：办公">' +
-          '<datalist id="catOptions">' + catOptions + '</datalist></div>' +
+          '<select class="sel" id="f-category" style="width:100%"></select>' +
+          '<input class="f-input" id="f-category-new" maxlength="24" placeholder="输入新分类名，如：门店运营" style="display:none;margin-top:6px"></div>' +
         '<div class="field"><label>标签</label>' +
           '<input class="f-input" id="f-tags" placeholder="用逗号分隔，如：会议,纪要,结构化">' +
           '<div class="tag-preview" id="tagPreview"></div></div>' +
@@ -3857,6 +3853,7 @@ function openEditor(id){
     function(m){
       var fTitle = m.querySelector('#f-title');
       var fCat = m.querySelector('#f-category');
+      var fCatNew = m.querySelector('#f-category-new');
       var fTags = m.querySelector('#f-tags');
       var fSc = m.querySelector('#f-scenario');
       var fBody = m.querySelector('#f-body');
@@ -3866,7 +3863,20 @@ function openEditor(id){
       var counter = m.querySelector('#bodyCount');
 
       fTitle.value = d.title;
-      fCat.value = d.category;
+      // 分类下拉：现有分类 + 新建入口
+      var catList = Array.from(new Set(DEFAULT_CATS.concat(state.prompts.map(function(x){ return x.category; }))))
+        .filter(Boolean)
+        .sort(function(a, b){ return a.localeCompare(b, 'zh-Hans-CN'); });
+      if (d.category && catList.indexOf(d.category) < 0) catList.push(d.category);
+      fCat.innerHTML = catList.map(function(c){
+        return '<option value="' + escHTML(c) + '">' + escHTML(c) + '</option>';
+      }).join('') + '<option value="__new__">+ 新建分类…</option>';
+      fCat.value = d.category && catList.indexOf(d.category) >= 0 ? d.category : (catList.length ? catList[0] : '__new__');
+      fCat.addEventListener('change', function(){
+        var isNew = fCat.value === '__new__';
+        fCatNew.style.display = isNew ? '' : 'none';
+        if (isNew) fCatNew.focus();
+      });
       fTags.value = d.tags.join(', ');
       fSc.value = d.scenario;
       fBody.value = d.body;
@@ -3895,7 +3905,7 @@ function openEditor(id){
         var now = new Date().toISOString();
         var payload = {
           title: title,
-          category: fCat.value.trim() || '其他',
+          category: (fCat.value === '__new__' ? fCatNew.value.trim() : fCat.value.trim()) || '其他',
           tags: parseTags(fTags.value),
           scenario: fSc.value.trim(),
           body: fBody.value,
