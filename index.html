@@ -580,10 +580,11 @@ var DEFAULT_CATS = ['AI 写作','AI 图像','AI 视频','AI 音乐','AI 小说',
 
 /* ===== 分类锁定（2026-12 定稿）：只保留下面这一组，不再新增 =====
    任何历史叫法都在 lockCat() 里并入这八类，页面上不出现第九类 */
-var LOCKED_CATS = ['电商运营','小说制作','程序开发','游戏开发','其他','视频制作','音乐制作','图像制作'];
+var LOCKED_CATS = ['电商运营','小说制作','程序开发','游戏开发','创业经营','视频制作','音乐制作','图像制作'];
 var LOCK_ALIAS = {
-  '电商文案': '电商运营', '电商图片': '电商运营', '创业经营': '电商运营', '营销': '电商运营',
-  'AI 写作': '其他', '通用写作': '其他', '写作': '其他', '办公': '其他', '教学': '其他', '分析': '其他',
+  '电商文案': '电商运营', '电商图片': '电商运营', '营销': '电商运营',
+  '其他': '创业经营', 'AI 写作': '创业经营', '通用写作': '创业经营', '写作': '创业经营',
+  '办公': '创业经营', '教学': '创业经营', '分析': '创业经营',
   'AI 图像': '图像制作',
   'AI 视频': '视频制作',
   'AI 音乐': '音乐制作',
@@ -595,16 +596,16 @@ function lockCat(name){
   if (LOCKED_CATS.indexOf(name) >= 0) return name;
   if (state && Array.isArray(state.cats) && state.cats.indexOf(name) >= 0) return name;  // 手动新增的备用分类
   if (LOCK_ALIAS[name]) return LOCK_ALIAS[name];
-  return '其他';
+  return '创业经营';
 }
 
 /* 旧分类归一：第一版的默认分类（写作 / 办公 / 教学 / 分析 / 营销 / 编程）
    按内容语义并入已锁定的八类，条目本身不做任何改动 */
 var CAT_MERGE = {
-  '写作': '其他',
-  '办公': '其他',
-  '教学': '其他',
-  '分析': '其他',
+  '写作': '创业经营',
+  '办公': '创业经营',
+  '教学': '创业经营',
+  '分析': '创业经营',
   '营销': '电商运营',
   '编程': '程序开发'
 };
@@ -3920,7 +3921,7 @@ function openEditor(id){
       fCat.innerHTML = catList.map(function(c){
         return '<option value="' + escHTML(c) + '">' + escHTML(c) + '</option>';
       }).join('');
-      fCat.value = (d.category && catList.indexOf(d.category) >= 0) ? d.category : (catList[0] || '其他');
+      fCat.value = (d.category && catList.indexOf(d.category) >= 0) ? d.category : (catList[0] || '创业经营');
       fTags.value = d.tags.join(', ');
       fSc.value = d.scenario;
       fBody.value = d.body;
@@ -3949,7 +3950,7 @@ function openEditor(id){
         var now = new Date().toISOString();
         var payload = {
           title: title,
-          category: fCat.value.trim() || '其他',
+          category: fCat.value.trim() || '创业经营',
           tags: parseTags(fTags.value),
           scenario: fSc.value.trim(),
           body: fBody.value,
