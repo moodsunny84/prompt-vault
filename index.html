@@ -603,6 +603,35 @@ function mergeLegacyCategories(){
   return n;
 }
 
+/* 分类清单：state.cats 是人工维护的一份，实际下拉再并上条目里在用的分类 */
+function cleanCats(list){
+  var out = [], seen = {};
+  (list || []).forEach(function(c){
+    c = String(c || '').trim().slice(0, 24);
+    if (!c || seen[c]) return;
+    seen[c] = 1;
+    out.push(c);
+  });
+  return out;
+}
+function sortCats(list){
+  return list.slice().sort(function(a, b){ return a.localeCompare(b, 'zh-Hans-CN'); });
+}
+function usedCats(){
+  var set = {};
+  state.prompts.forEach(function(p){ if (p.category) set[p.category] = 1; });
+  return sortCats(Object.keys(set));
+}
+function allCats(){
+  return sortCats(cleanCats((state.cats || []).concat(usedCats())));
+}
+function registerCat(name){
+  name = String(name || '').trim().slice(0, 24);
+  if (!name) return;
+  if (!state.cats) state.cats = [];
+  if (state.cats.indexOf(name) < 0) state.cats.push(name);
+}
+
 function escHTML(s){
   return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){
     return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
@@ -700,7 +729,8 @@ var state = {
   sort: 'updated_desc',
   pinFav: false,
   tagExpand: false,
-  smart: true
+  smart: true,
+  cats: []                // 人工维护的分类清单（其余从条目里自动汇总）
 };
 
 /* ================= DOM ================= */
@@ -788,7 +818,7 @@ function packData(){
     updatedAt: new Date().toISOString(),
     prompts: state.prompts,
     deleted: state.deleted,
-    settings: { sort: state.sort, pinFav: state.pinFav }
+    settings: { sort: state.sort, pinFav: state.pinFav, cats: state.cats }
   };
 }
 
@@ -848,6 +878,7 @@ function load(){
     if (data && data.settings){
       if (data.settings.sort) state.sort = data.settings.sort;
       state.pinFav = !!data.settings.pinFav;
+      if (Array.isArray(data.settings.cats)) state.cats = cleanCats(data.settings.cats);
     }
     if (data && Array.isArray(data.deleted)) state.deleted = data.deleted;
     return arr.map(normalize);
@@ -3832,7 +3863,7 @@ function openEditor(id){
       '<div class="grid2">' +
         '<div class="field"><label>分类</label>' +
           '<select class="sel" id="f-category" style="width:100%"></select>' +
-          '<input class="f-input" id="f-category-new" maxlength="24" placeholder="输入新分类名，如：门店运营" style="display:none;margin-top:6px"></div>' +
+          '<div class="hint" style="margin-top:4px">分类只能在侧栏「管理」里新增或改名</div></div>' +
         '<div class="field"><label>标签</label>' +
           '<input class="f-input" id="f-tags" placeholder="用逗号分隔，如：会议,纪要,结构化">' +
           '<div class="tag-preview" id="tagPreview"></div></div>' +
@@ -3853,7 +3884,6 @@ function openEditor(id){
     function(m){
       var fTitle = m.querySelector('#f-title');
       var fCat = m.querySelector('#f-category');
-      var fCatNew = m.querySelector('#f-category-new');
       var fTags = m.querySelector('#f-tags');
       var fSc = m.querySelector('#f-scenario');
       var fBody = m.querySelector('#f-body');
@@ -3863,20 +3893,12 @@ function openEditor(id){
       var counter = m.querySelector('#bodyCount');
 
       fTitle.value = d.title;
-      // 分类下拉：现有分类 + 新建入口
-      var catList = Array.from(new Set(DEFAULT_CATS.concat(state.prompts.map(function(x){ return x.category; }))))
-        .filter(Boolean)
-        .sort(function(a, b){ return a.localeCompare(b, 'zh-Hans-CN'); });
-      if (d.category && catList.indexOf(d.category) < 0) catList.push(d.category);
+      // 分类下拉：只列现有分类；新增 / 改名统一在侧栏「管理」里做
+      var catList = allCats();
       fCat.innerHTML = catList.map(function(c){
         return '<option value="' + escHTML(c) + '">' + escHTML(c) + '</option>';
-      }).join('') + '<option value="__new__">+ 新建分类…</option>';
-      fCat.value = d.category && catList.indexOf(d.category) >= 0 ? d.category : (catList.length ? catList[0] : '__new__');
-      fCat.addEventListener('change', function(){
-        var isNew = fCat.value === '__new__';
-        fCatNew.style.display = isNew ? '' : 'none';
-        if (isNew) fCatNew.focus();
-      });
+      }).join('');
+      fCat.value = (d.category && catList.indexOf(d.category) >= 0) ? d.category : (catList[0] || '其他');
       fTags.value = d.tags.join(', ');
       fSc.value = d.scenario;
       fBody.value = d.body;
@@ -3905,7 +3927,7 @@ function openEditor(id){
         var now = new Date().toISOString();
         var payload = {
           title: title,
-          category: (fCat.value === '__new__' ? fCatNew.value.trim() : fCat.value.trim()) || '其他',
+          category: fCat.value.trim() || '其他',
           tags: parseTags(fTags.value),
           scenario: fSc.value.trim(),
           body: fBody.value,
@@ -3921,6 +3943,7 @@ function openEditor(id){
           state.prompts.unshift(np);
           newId = np.id;
         }
+        registerCat(payload.category);
         if (!save()) return;
         closeModal();
         renderAll();
@@ -4102,11 +4125,16 @@ function manageBodyHTML(){
     catMap[p.category] = (catMap[p.category] || 0) + 1;
     p.tags.forEach(function(t){ tagMap[t] = (tagMap[t] || 0) + 1; });
   });
-  var cats = Object.keys(catMap).sort(function(a, b){ return a.localeCompare(b, 'zh-Hans-CN'); });
+  var cats = allCats();
   var tags = Object.keys(tagMap).sort(function(a, b){ return (tagMap[b] - tagMap[a]) || a.localeCompare(b, 'zh-Hans-CN'); });
 
+  var addRow = '<div style="display:flex;gap:8px;margin:0 0 12px">' +
+    '<input class="f-input" id="mngNewCat" maxlength="24" placeholder="新增一个分类，例如：门店运营" style="flex:1">' +
+    '<button class="btn sm primary" id="mngAddCat" style="white-space:nowrap">新增分类</button>' +
+    '</div>';
+
   var catRows = cats.length
-    ? '<div class="mng-list">' + cats.map(function(c){ return mngRowHTML('cat', c, catMap[c]); }).join('') + '</div>'
+    ? '<div class="mng-list">' + cats.map(function(c){ return mngRowHTML('cat', c, catMap[c] || 0); }).join('') + '</div>'
     : '<p class="mng-empty">暂无分类</p>';
   var tagRows = tags.length
     ? '<div class="mng-list">' + tags.map(function(t){ return mngRowHTML('tag', t, tagMap[t]); }).join('') + '</div>'
@@ -4114,6 +4142,7 @@ function manageBodyHTML(){
 
   return '<div class="mng-sec"><h3>分类 <span>' + cats.length + ' 个</span></h3>' +
     '<p class="mng-tip">改完点「应用」立即生效。改成已有分类名即为合并；删除会把该分类下的条目移入「其他」。</p>' +
+    addRow +
     catRows + '</div>' +
     '<div class="mng-sec" style="margin-top:20px;padding-top:18px;border-top:1px dashed var(--border)">' +
     '<h3>标签 <span>' + tags.length + ' 个</span></h3>' +
@@ -4143,6 +4172,11 @@ function openManage(){
   });
   el.modal.onclick = function(e){
     if (e.target.closest('[data-close]')){ closeModal(); return; }
+    if (e.target.closest('#mngAddCat')){
+      var nw = document.getElementById('mngNewCat');
+      addCategory(nw ? nw.value : '');
+      return;
+    }
     var row = e.target.closest('.mng-row');
     if (!row) return;
     var isApply = e.target.closest('[data-apply]');
@@ -4160,15 +4194,28 @@ function openManage(){
   paintManage();
 }
 
+function addCategory(name){
+  name = String(name || '').trim().slice(0, 24);
+  if (!name){ toast('请先输入分类名'); return; }
+  if (allCats().indexOf(name) >= 0){ toast('分类「' + name + '」已存在', { duration: 2000 }); return; }
+  registerCat(name);
+  save();
+  renderAll();
+  paintManage();
+  toast('已新增分类「' + name + '」，编辑提示词时即可选中');
+}
+
 function renameCategory(orig, next){
   if (!next){ toast('分类名不能为空'); return; }
   if (next === orig){ toast('分类名没有变化', { duration: 1600 }); return; }
-  var exists = state.prompts.some(function(p){ return p.category === next; });
+  var exists = allCats().indexOf(next) >= 0;
   var now = new Date().toISOString(), n = 0;
   state.prompts.forEach(function(p){
     if (p.category === orig){ p.category = next; p.updatedAt = now; n++; }
   });
   if (state.filters.category === orig) state.filters.category = next;
+  var ci = (state.cats || []).indexOf(orig);
+  if (ci >= 0){ state.cats[ci] = next; state.cats = cleanCats(state.cats); } else registerCat(next);
   save();
   renderAll();
   paintManage();
@@ -4180,10 +4227,11 @@ function dropCategory(orig){
     if (p.category === orig){ p.category = '其他'; p.updatedAt = now; n++; }
   });
   if (state.filters.category === orig) state.filters.category = 'all';
+  state.cats = (state.cats || []).filter(function(c){ return c !== orig; });
   save();
   renderAll();
   paintManage();
-  toast('已删除分类「' + orig + '」，' + n + ' 条移入「其他」');
+  toast('已删除分类「' + orig + '」，' + (n ? n + ' 条移入「其他」' : '该分类下没有条目'));
 }
 function renameTag(orig, next){
   next = String(next || '').replace(/^#/, '').trim();
@@ -4551,6 +4599,7 @@ function loadDiskData(cb){
       if (pack.settings){
         if (pack.settings.sort) state.sort = pack.settings.sort;
         state.pinFav = !!pack.settings.pinFav;
+        if (Array.isArray(pack.settings.cats)) state.cats = cleanCats(pack.settings.cats);
       }
 
       // 服务没开的时候在浏览器里改的东西，在这里捞回来
