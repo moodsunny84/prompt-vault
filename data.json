@@ -2,13 +2,13 @@
   "app": "PromptVault",
   "version": 1,
   "scope": "全部",
-  "exportedAt": "2026-12-02T01:16:42.023Z",
+  "exportedAt": "2026-12-02T01:39:01.848Z",
   "count": 130,
   "prompts": [
     {
       "id": "pv2-img-01",
       "title": "风格词库速查（写实 / 插画 / 3D / 胶片）",
-      "category": "AI 图像",
+      "category": "图像制作",
       "tags": [
         "风格",
         "词库",
@@ -21,12 +21,12 @@
       "copyCount": 0,
       "lastUsedAt": "",
       "createdAt": "2026-12-01T02:00:00Z",
-      "updatedAt": "2026-12-01T02:00:00Z"
+      "updatedAt": "2026-12-02T01:35:12.693Z"
     },
     {
       "id": "pv2-vid-01",
       "title": "15 秒产品广告分镜（可批量生成）",
-      "category": "AI 视频",
+      "category": "视频制作",
       "tags": [
         "广告",
         "分镜",
@@ -39,12 +39,12 @@
       "copyCount": 0,
       "lastUsedAt": "",
       "createdAt": "2026-11-30T23:30:00Z",
-      "updatedAt": "2026-11-30T23:30:00Z"
+      "updatedAt": "2026-12-02T01:33:30.404Z"
     },
     {
       "id": "pv2-mus-01",
       "title": "纯音乐 / BGM（instrumental, no vocals）",
-      "category": "AI 音乐",
+      "category": "音乐制作",
       "tags": [
         "纯音乐",
         "BGM",
@@ -57,12 +57,12 @@
       "copyCount": 0,
       "lastUsedAt": "",
       "createdAt": "2026-11-30T21:00:00Z",
-      "updatedAt": "2026-11-30T21:00:00Z"
+      "updatedAt": "2026-12-02T01:35:25.575Z"
     },
     {
       "id": "pv2-nov-01",
       "title": "开篇黄金三章",
-      "category": "AI 小说",
+      "category": "小说制作",
       "tags": [
         "开篇",
         "留存",
@@ -75,12 +75,12 @@
       "copyCount": 0,
       "lastUsedAt": "",
       "createdAt": "2026-11-30T18:30:00Z",
-      "updatedAt": "2026-11-30T18:30:00Z"
+      "updatedAt": "2026-12-02T01:35:19.515Z"
     },
     {
       "id": "pv2-wri-01",
       "title": "周报 / 工作总结（结果导向）",
-      "category": "AI 写作",
+      "category": "其他",
       "tags": [
         "周报",
         "总结",
@@ -89,16 +89,16 @@
       "scenario": "每周写周报，写成流水账没人看",
       "body": "请把我的零散记录整理成一份周报，要求结果导向：\n\n结构：\n1. 本周核心结果（3 条以内，每条一句话，带数据）\n2. 关键进展（做了什么 → 带来什么变化）\n3. 问题与风险（只写需要别人知道的，附上我已有的应对）\n4. 下周计划（3 条，每条可交付、可验证）\n5. 需要的支持（明确到人和时间，不写\"希望得到支持\"）\n\n改写要求：\n- 删掉\"参与了\"\"协助了\"这类无结果动词，换成具体产出\n- 每个成果后面加一个量化或可验证的标记\n- 不写过程细节，除非它解释了一个结果\n- 全文控制在 400 字内，领导只读前 5 行\n\n我的原始记录：\n{粘贴} ",
       "note": "周报的价值不在\"我都干了什么\"，而在\"因为你我这边发生了什么变化\"。",
-      "favorite": true,
+      "favorite": false,
       "copyCount": 0,
       "lastUsedAt": "",
       "createdAt": "2026-11-30T16:00:00Z",
-      "updatedAt": "2026-11-30T16:00:00Z"
+      "updatedAt": "2026-12-02T01:35:27.720Z"
     },
     {
       "id": "pv2-mp-01",
       "title": "登录授权：静默 + 主动两步",
-      "category": "小程序开发",
+      "category": "程序开发",
       "tags": [
         "登录",
         "授权",
@@ -111,12 +111,12 @@
       "copyCount": 0,
       "lastUsedAt": "",
       "createdAt": "2026-11-30T13:30:00Z",
-      "updatedAt": "2026-11-30T13:30:00Z"
+      "updatedAt": "2026-12-02T01:33:57.136Z"
     },
     {
       "id": "pv2-ec-01",
       "title": "商品标题（搜索词布局）",
-      "category": "电商文案",
+      "category": "创业经营",
       "tags": [
         "标题",
         "搜索词",
@@ -129,12 +129,12 @@
       "copyCount": 0,
       "lastUsedAt": "",
       "createdAt": "2026-11-30T11:00:00Z",
-      "updatedAt": "2026-11-30T11:00:00Z"
+      "updatedAt": "2026-12-02T01:34:58.371Z"
     },
     {
       "id": "pv2-eci-01",
       "title": "模特上身图（服饰类）",
-      "category": "电商图片",
+      "category": "电商运营",
       "tags": [
         "模特",
         "服饰",
@@ -147,7 +147,7 @@
       "copyCount": 0,
       "lastUsedAt": "",
       "createdAt": "2026-11-30T08:30:00Z",
-      "updatedAt": "2026-11-30T08:30:00Z"
+      "updatedAt": "2026-12-02T01:34:14.081Z"
     },
     {
       "id": "pv2-gam-01",
@@ -170,7 +170,7 @@
     {
       "id": "pv2-img-02",
       "title": "光影控制：七种布光写法",
-      "category": "AI 图像",
+      "category": "图像制作",
       "tags": [
         "光影",
         "布光",
@@ -183,12 +183,12 @@
       "copyCount": 0,
       "lastUsedAt": "",
       "createdAt": "2026-11-30T03:30:00Z",
-      "updatedAt": "2026-11-30T03:30:00Z"
+      "updatedAt": "2026-12-02T01:35:12.693Z"
     },
     {
       "id": "pv2-vid-02",
       "title": "口播数字人：台词与口型对齐",
-      "category": "AI 视频",
+      "category": "视频制作",
       "tags": [
         "口播",
         "数字人",
@@ -201,12 +201,12 @@
       "copyCount": 0,
       "lastUsedAt": "",
       "createdAt": "2026-11-30T01:00:00Z",
-      "updatedAt": "2026-11-30T01:00:00Z"
+      "updatedAt": "2026-12-02T01:33:30.404Z"
     },
     {
       "id": "pv2-mus-02",
       "title": "15 秒广告 Jingle",
-      "category": "AI 音乐",
+      "category": "音乐制作",
       "tags": [
         "广告",
         "Jingle",
@@ -219,12 +219,12 @@
       "copyCount": 0,
       "lastUsedAt": "",
       "createdAt": "2026-11-29T22:30:00Z",
-      "updatedAt": "2026-11-29T22:30:00Z"
+      "updatedAt": "2026-12-02T01:35:25.575Z"
     },
     {
       "id": "pv2-nov-02",
       "title": "对话戏：去掉说明腔",
-      "category": "AI 小说",
+      "category": "小说制作",
       "tags": [
         "对话",
         "自然",
@@ -237,12 +237,12 @@
       "copyCount": 0,
       "lastUsedAt": "",
       "createdAt": "2026-11-29T20:00:00Z",
-      "updatedAt": "2026-11-29T20:00:00Z"
+      "updatedAt": "2026-12-02T01:35:19.515Z"
     },
     {
       "id": "pv2-wri-02",
       "title": "向上汇报材料（结论先行）",
-      "category": "AI 写作",
+      "category": "其他",
       "tags": [
         "汇报",
         "汇报材料",
@@ -255,30 +255,30 @@
       "copyCount": 0,
       "lastUsedAt": "",
       "createdAt": "2026-11-29T17:30:00Z",
-      "updatedAt": "2026-11-29T17:30:00Z"
+      "updatedAt": "2026-12-02T01:35:27.720Z"
     },
     {
       "id": "pv2-mp-02",
       "title": "支付接入与合规提醒",
-      "category": "小程序开发",
+      "category": "程序开发",
       "tags": [
         "支付",
         "微信支付",
         "合规"
       ],
-      "scenario": "要做支付，不清楚哪些能卖、哪些要走虚拟支付",
+      "scenario": "要做支付，��清楚哪些能卖、哪些要走虚拟支付",
       "body": "请梳理小程序的支付方案，注意以下合规边界：\n\n实体商品 / 线下服务：\n- 可接入微信支付（wx.requestPayment）\n- 需要商户号、下单接口、支付回调校验、订单状态机\n\n虚拟商品（代币、解锁内容、会员订阅、打赏、虚拟礼物）：\n- 必须使用小程序虚拟支付能力\n- 不得引导用户到 App、公众号、H5、个人号、网站完成支付\n- iOS 端不得出现任何虚拟支付入口或引导文案\n- 违规可能导致支付接口、搜索、打开能力被阶梯处置\n\n代码要求：\n- 下单参数由后端签名，前端不参与签名\n- 支付回调必须验签 + 幂等处理\n- 订单状态以服务端为准，前端不自行置为已支付\n\n请输出：支付流程图、订单状态机、异常场景（重复支付、掉单、超时）处理方案。",
       "note": "虚拟支付的坑最多，类目和支付方式在开发前就要定死。",
       "favorite": true,
       "copyCount": 0,
       "lastUsedAt": "",
       "createdAt": "2026-11-29T15:00:00Z",
-      "updatedAt": "2026-11-29T15:00:00Z"
+      "updatedAt": "2026-12-02T01:33:57.136Z"
     },
     {
       "id": "pv2-ec-02",
       "title": "主图角标文案（留字位）",
-      "category": "电商文案",
+      "category": "创业经营",
       "tags": [
         "主图",
         "角标",
@@ -291,12 +291,12 @@
       "copyCount": 0,
       "lastUsedAt": "",
       "createdAt": "2026-11-29T12:30:00Z",
-      "updatedAt": "2026-11-29T12:30:00Z"
+      "updatedAt": "2026-12-02T01:34:58.371Z"
     },
     {
       "id": "pv2-eci-02",
       "title": "平铺图（俯拍陈列）",
-      "category": "电商图片",
+      "category": "电商运营",
       "tags": [
         "平铺",
         "俯拍",
@@ -309,7 +309,7 @@
       "copyCount": 0,
       "lastUsedAt": "",
       "createdAt": "2026-11-29T10:00:00Z",
-      "updatedAt": "2026-11-29T10:00:00Z"
+      "updatedAt": "2026-12-02T01:34:14.081Z"
     },
     {
       "id": "pv2-gam-02",
@@ -332,7 +332,7 @@
     {
       "id": "pv2-vid-03",
       "title": "一镜到底（one-take）写法",
-      "category": "AI 视频",
+      "category": "视频制作",
       "tags": [
         "一镜到底",
         "长镜头",
@@ -345,12 +345,12 @@
       "copyCount": 0,
       "lastUsedAt": "",
       "createdAt": "2026-11-29T02:30:00Z",
-      "updatedAt": "2026-11-29T02:30:00Z"
+      "updatedAt": "2026-12-02T01:33:30.404Z"
     },
     {
       "id": "pv2-mus-03",
       "title": "翻唱改编：换曲风保旋律",
-      "category": "AI 音乐",
+      "category": "音乐制作",
       "tags": [
         "翻唱",
         "改编",
@@ -363,12 +363,12 @@
       "copyCount": 0,
       "lastUsedAt": "",
       "createdAt": "2026-11-29T00:00:00Z",
-      "updatedAt": "2026-11-29T00:00:00Z"
+      "updatedAt": "2026-12-02T01:35:25.575Z"
     },
     {
       "id": "pv2-nov-03",
       "title": "场景描写：五感落地",
-      "category": "AI 小说",
+      "category": "小说制作",
       "tags": [
         "描写",
         "场景",
@@ -381,12 +381,12 @@
       "copyCount": 0,
       "lastUsedAt": "",
       "createdAt": "2026-11-28T21:30:00Z",
-      "updatedAt": "2026-11-28T21:30:00Z"
+      "updatedAt": "2026-12-02T01:35:19.515Z"
     },
     {
       "id": "pv2-wri-03",
       "title": "演讲稿（口语 + 节奏）",
-      "category": "AI 写作",
+      "category": "其他",
       "tags": [
         "演讲稿",
         "口语",
@@ -399,12 +399,12 @@
       "copyCount": 0,
       "lastUsedAt": "",
       "createdAt": "2026-11-28T19:00:00Z",
-      "updatedAt": "2026-11-28T19:00:00Z"
+      "updatedAt": "2026-12-02T01:35:27.720Z"
     },
     {
       "id": "pv2-mp-03",
       "title": "订阅消息：一次说清触发时机",
-      "category": "小程序开发",
+      "category": "程序开发",
       "tags": [
         "订阅消息",
         "推送",
@@ -417,12 +417,12 @@
       "copyCount": 0,
       "lastUsedAt": "",
       "createdAt": "2026-11-28T16:30:00Z",
-      "updatedAt": "2026-11-28T16:30:00Z"
+      "updatedAt": "2026-12-02T01:33:57.136Z"
     },
     {
       "id": "pv2-ec-03",
       "title": "短视频带货脚本（30 秒）",
-      "category": "电商文案",
+      "category": "创业经营",
       "tags": [
         "带货",
         "脚本",
@@ -435,12 +435,12 @@
       "copyCount": 0,
       "lastUsedAt": "",
       "createdAt": "2026-11-28T14:00:00Z",
-      "updatedAt": "2026-11-28T14:00:00Z"
+      "updatedAt": "2026-12-02T01:34:58.371Z"
     },
     {
       "id": "pv2-eci-03",
       "title": "材质细节特写",
-      "category": "电商图片",
+      "category": "电商运营",
       "tags": [
         "细节",
         "材质",
@@ -453,7 +453,7 @@
       "copyCount": 0,
       "lastUsedAt": "",
       "createdAt": "2026-11-28T11:30:00Z",
-      "updatedAt": "2026-11-28T11:30:00Z"
+      "updatedAt": "2026-12-02T01:34:14.081Z"
     },
     {
       "id": "pv2-gam-03",
@@ -476,7 +476,7 @@
     {
       "id": "pv2-vid-04",
       "title": "多镜头连贯：同一角色跨镜不崩",
-      "category": "AI 视频",
+      "category": "视频制作",
       "tags": [
         "连贯",
         "角色",
@@ -489,12 +489,12 @@
       "copyCount": 0,
       "lastUsedAt": "",
       "createdAt": "2026-11-28T04:00:00Z",
-      "updatedAt": "2026-11-28T04:00:00Z"
+      "updatedAt": "2026-12-02T01:33:30.404Z"
     },
     {
       "id": "pv2-mus-04",
       "title": "说唱 Flow 控制",
-      "category": "AI 音乐",
+      "category": "音乐制作",
       "tags": [
         "说唱",
         "flow",
@@ -507,30 +507,30 @@
       "copyCount": 0,
       "lastUsedAt": "",
       "createdAt": "2026-11-28T01:30:00Z",
-      "updatedAt": "2026-11-28T01:30:00Z"
+      "updatedAt": "2026-12-02T01:35:25.575Z"
     },
     {
       "id": "pv2-nov-04",
       "title": "爽点设计：打脸与逆袭",
-      "category": "AI 小说",
+      "category": "小说制作",
       "tags": [
         "爽点",
         "打脸",
         "节奏"
       ],
       "scenario": "读者说\"不爽\"，章节平淡没有情绪起伏",
-      "body": "设计一个完整的爽点段落，按四拍写：\n\n拍 1 铺垫压抑（30% 篇幅）\n- 对手明确轻视、公开贬低、当众设局\n- 主角处于弱势，且这个弱势是读者能共情的（能力被质疑、身份被看低）\n- 关键：让读者憋一口气\n\n拍 2 反击（40%）\n- 主角用已有的能力或信息反击，不做无准备的爆发\n- 反击要\"精准打脸\"：打对方最在乎的那一点\n- 围观者反应要写，爽感一半来自他人的反应\n\n拍 3 升级危机（20%）\n- 打脸成功后立刻引出更大的对手或规则\n- 让爽感不至于提前结束\n\n拍 4 悬念（10%）\n- 章末抛一个新问题\n\n要点：\n- 每章至少一个小爽点，每 3-5 章一个大爽点\n- 爽点之间要有压抑，全程爽会腻\n- 打脸的对象必须在前文被明确立起来过",
+      "body": "设计一个完整的爽点段落，按四拍写：\n\n拍 1 铺垫压抑（30% 篇幅）\n- 对手明确轻视、公开贬低、当众设局\n- 主角处于弱势，且这个弱势是���者能共情的（能力被质疑、身份被看低）\n- 关键：让读者憋一口气\n\n拍 2 反击（40%）\n- 主角用已有的能力或信息反击，不做无准备的爆发\n- 反击要\"精准打脸\"：打对方最在乎的那一点\n- 围观者反应要写，爽感一半来自他人的反应\n\n拍 3 升级危机（20%）\n- 打脸成功后立刻引出更大的对手或规则\n- 让爽感不至于提前结束\n\n拍 4 悬念（10%）\n- 章末抛一个新问题\n\n要点：\n- 每章至少一个小爽点，每 3-5 章一个大爽点\n- 爽点之间要有压抑，全程爽会腻\n- 打脸的对象必须在前文被明确立起来过",
       "note": "AI 写爽点最大的问题是节奏太均匀，必须显式标注\"这里要快、这里要慢\"。",
       "favorite": true,
       "copyCount": 0,
       "lastUsedAt": "",
       "createdAt": "2026-11-27T23:00:00Z",
-      "updatedAt": "2026-11-27T23:00:00Z"
+      "updatedAt": "2026-12-02T01:35:19.515Z"
     },
     {
       "id": "pv2-wri-04",
       "title": "简历优化（成果量化）",
-      "category": "AI 写作",
+      "category": "其他",
       "tags": [
         "简历",
         "求职",
@@ -543,12 +543,12 @@
       "copyCount": 0,
       "lastUsedAt": "",
       "createdAt": "2026-11-27T20:30:00Z",
-      "updatedAt": "2026-11-27T20:30:00Z"
+      "updatedAt": "2026-12-02T01:35:27.720Z"
     },
     {
       "id": "pv2-mp-04",
       "title": "云开发数据模型设计",
-      "category": "小程序开发",
+      "category": "程序开发",
       "tags": [
         "云开发",
         "数据库",
@@ -561,12 +561,12 @@
       "copyCount": 0,
       "lastUsedAt": "",
       "createdAt": "2026-11-27T18:00:00Z",
-      "updatedAt": "2026-11-27T18:00:00Z"
+      "updatedAt": "2026-12-02T01:33:57.136Z"
     },
     {
       "id": "pv2-ec-04",
       "title": "直播开场 5 分钟留人话术",
-      "category": "电商文案",
+      "category": "创业经营",
       "tags": [
         "直播",
         "开场",
@@ -579,12 +579,12 @@
       "copyCount": 0,
       "lastUsedAt": "",
       "createdAt": "2026-11-27T15:30:00Z",
-      "updatedAt": "2026-11-27T15:30:00Z"
+      "updatedAt": "2026-12-02T01:34:58.371Z"
     },
     {
       "id": "pv2-eci-04",
       "title": "使用前后对比图",
-      "category": "电商图片",
+      "category": "电商运营",
       "tags": [
         "对比",
         "效果",
@@ -597,7 +597,7 @@
       "copyCount": 0,
       "lastUsedAt": "",
       "createdAt": "2026-11-27T13:00:00Z",
-      "updatedAt": "2026-11-27T13:00:00Z"
+      "updatedAt": "2026-12-02T01:34:14.081Z"
     },
     {
       "id": "pv2-gam-04",
@@ -620,7 +620,7 @@
     {
       "id": "pv2-img-05",
       "title": "换背景保主体（商品 / 人像通用）",
-      "category": "AI 图像",
+      "category": "图像制作",
       "tags": [
         "换背景",
         "图生图",
@@ -633,12 +633,12 @@
       "copyCount": 0,
       "lastUsedAt": "",
       "createdAt": "2026-11-27T08:00:00Z",
-      "updatedAt": "2026-11-27T08:00:00Z"
+      "updatedAt": "2026-12-02T01:35:12.693Z"
     },
     {
       "id": "pv2-vid-05",
       "title": "视频延长 / 续写镜头",
-      "category": "AI 视频",
+      "category": "视频制作",
       "tags": [
         "延长",
         "续写",
@@ -651,12 +651,12 @@
       "copyCount": 0,
       "lastUsedAt": "",
       "createdAt": "2026-11-27T05:30:00Z",
-      "updatedAt": "2026-11-27T05:30:00Z"
+      "updatedAt": "2026-12-02T01:33:30.404Z"
     },
     {
       "id": "pv2-mus-05",
       "title": "副歌爆发：情绪曲线设计",
-      "category": "AI 音乐",
+      "category": "音乐制作",
       "tags": [
         "副歌",
         "情绪",
@@ -669,12 +669,12 @@
       "copyCount": 0,
       "lastUsedAt": "",
       "createdAt": "2026-11-27T03:00:00Z",
-      "updatedAt": "2026-11-27T03:00:00Z"
+      "updatedAt": "2026-12-02T01:35:25.575Z"
     },
     {
       "id": "pv2-nov-05",
       "title": "反转设计：认知重构",
-      "category": "AI 小说",
+      "category": "小说制作",
       "tags": [
         "反转",
         "悬疑",
@@ -687,12 +687,12 @@
       "copyCount": 0,
       "lastUsedAt": "",
       "createdAt": "2026-11-27T00:30:00Z",
-      "updatedAt": "2026-11-27T00:30:00Z"
+      "updatedAt": "2026-12-02T01:35:19.515Z"
     },
     {
       "id": "pv2-wri-05",
       "title": "通知 / 公告（一次说清）",
-      "category": "AI 写作",
+      "category": "其他",
       "tags": [
         "通知",
         "公告",
@@ -705,12 +705,12 @@
       "copyCount": 0,
       "lastUsedAt": "",
       "createdAt": "2026-11-26T22:00:00Z",
-      "updatedAt": "2026-11-26T22:00:00Z"
+      "updatedAt": "2026-12-02T01:35:27.720Z"
     },
     {
       "id": "pv2-mp-05",
       "title": "列表分页与性能优化",
-      "category": "小程序开发",
+      "category": "程序开发",
       "tags": [
         "性能",
         "分页",
@@ -723,12 +723,12 @@
       "copyCount": 0,
       "lastUsedAt": "",
       "createdAt": "2026-11-26T19:30:00Z",
-      "updatedAt": "2026-11-26T19:30:00Z"
+      "updatedAt": "2026-12-02T01:33:57.136Z"
     },
     {
       "id": "pv2-ec-05",
       "title": "逼单话术（三招组合）",
-      "category": "电商文案",
+      "category": "创业经营",
       "tags": [
         "直播",
         "逼单",
@@ -741,12 +741,12 @@
       "copyCount": 0,
       "lastUsedAt": "",
       "createdAt": "2026-11-26T17:00:00Z",
-      "updatedAt": "2026-11-26T17:00:00Z"
+      "updatedAt": "2026-12-02T01:34:58.371Z"
     },
     {
       "id": "pv2-eci-05",
       "title": "礼盒与包装图",
-      "category": "电商图片",
+      "category": "电商运营",
       "tags": [
         "礼盒",
         "包装",
@@ -759,7 +759,7 @@
       "copyCount": 0,
       "lastUsedAt": "",
       "createdAt": "2026-11-26T14:30:00Z",
-      "updatedAt": "2026-11-26T14:30:00Z"
+      "updatedAt": "2026-12-02T01:34:14.081Z"
     },
     {
       "id": "pv2-gam-05",
@@ -771,7 +771,7 @@
         "曲线"
       ],
       "scenario": "升级太快或太慢，玩家前期爽后期疲",
-      "body": "请设计等级成长曲线：\n\n基础公式：\nxp_required(level) = base * level^exponent\n\n指数选择即表达：\n- 1.0 线性：可预测、稳定，容易腻\n- 1.5 温和：RPG 常用起点，成长感清晰\n- 2.0 标准：MMO 常见，中后期需要投入\n- 2.5 硬核：长期目标，适合核心向\n- 指数型：放置类核心，需严格控制 ratio\n- 对数型：递减收益，用于软上限\n- S 曲线（logistic）：慢起 - 中快 - 平台，适合长线\n- 阶梯型：清晰的\"时代感\"，但过渡突兀\n\n设计要求：\n- 前 10 级 15 分钟内完成（首日体验）\n- 每级所需经验增幅控制在 1.1-1.3 倍\n- 玩家感知的是\"相邻等级差值\"，不是累计总量\n- 关键节点（10/30/50 级）设计里程碑奖励\n\n请输出：\n1. 前 50 级的经验表\n2. 一条曲线图说明\n3. 三个需要警惕的断点（玩家会在这里流失）",
+      "body": "请设计等级成长曲线：\n\n基础公式：\nxp_required(level) = base * level^exponent\n\n指数选择即表达：\n- 1.0 线性：可预测、稳定，容易腻\n- 1.5 温和：RPG 常用起点，成长感清晰\n- 2.0 标准：MMO 常见，中后期需要投入\n- 2.5 硬核：长期目标，适合核心向\n- 指数型：��置类核心，需严格控制 ratio\n- 对数型：递减收益，用于软上限\n- S 曲线（logistic）：慢起 - 中快 - 平台，适合长线\n- 阶梯型：清晰的\"时代感\"，但过渡突兀\n\n设计要求：\n- 前 10 级 15 分钟内完成（首日体验）\n- 每级所需经验增幅控制在 1.1-1.3 倍\n- 玩家感知的是\"相邻等级差值\"，不是累计总量\n- 关键节点（10/30/50 级）设计里程碑奖励\n\n请输出：\n1. 前 50 级的经验表\n2. 一条曲线图说明\n3. 三个需要警惕的断点（玩家会在这里流失）",
       "note": "曲线选择本身就是设计语言，先想清楚\"要多快让玩家感到变强\"。",
       "favorite": true,
       "copyCount": 0,
@@ -782,7 +782,7 @@
     {
       "id": "pv2-vid-06",
       "title": "竖屏短剧开场 3 秒",
-      "category": "AI 视频",
+      "category": "视频制作",
       "tags": [
         "短剧",
         "开场",
@@ -795,12 +795,12 @@
       "copyCount": 0,
       "lastUsedAt": "",
       "createdAt": "2026-11-26T07:00:00Z",
-      "updatedAt": "2026-11-26T07:00:00Z"
+      "updatedAt": "2026-12-02T01:33:30.404Z"
     },
     {
       "id": "pv2-mus-06",
       "title": "歌词押韵与字数控制",
-      "category": "AI 音乐",
+      "category": "音乐制作",
       "tags": [
         "歌词",
         "押韵",
@@ -813,12 +813,12 @@
       "copyCount": 0,
       "lastUsedAt": "",
       "createdAt": "2026-11-26T04:30:00Z",
-      "updatedAt": "2026-11-26T04:30:00Z"
+      "updatedAt": "2026-12-02T01:35:25.575Z"
     },
     {
       "id": "pv2-nov-06",
       "title": "章末钩子：四种收尾方式",
-      "category": "AI 小说",
+      "category": "小说制作",
       "tags": [
         "钩子",
         "章末",
@@ -831,12 +831,12 @@
       "copyCount": 0,
       "lastUsedAt": "",
       "createdAt": "2026-11-26T02:00:00Z",
-      "updatedAt": "2026-11-26T02:00:00Z"
+      "updatedAt": "2026-12-02T01:35:19.515Z"
     },
     {
       "id": "pv2-wri-06",
       "title": "课程 / 培训大纲",
-      "category": "AI 写作",
+      "category": "其他",
       "tags": [
         "课程",
         "大纲",
@@ -849,12 +849,12 @@
       "copyCount": 0,
       "lastUsedAt": "",
       "createdAt": "2026-11-25T23:30:00Z",
-      "updatedAt": "2026-11-25T23:30:00Z"
+      "updatedAt": "2026-12-02T01:35:27.720Z"
     },
     {
       "id": "pv2-mp-06",
       "title": "审核驳回自查清单",
-      "category": "小程序开发",
+      "category": "程序开发",
       "tags": [
         "审核",
         "合规",
@@ -867,12 +867,12 @@
       "copyCount": 0,
       "lastUsedAt": "",
       "createdAt": "2026-11-25T21:00:00Z",
-      "updatedAt": "2026-11-25T21:00:00Z"
+      "updatedAt": "2026-12-02T01:33:57.136Z"
     },
     {
       "id": "pv2-ec-06",
       "title": "评价回复（差评与好评都覆盖）",
-      "category": "电商文案",
+      "category": "创业经营",
       "tags": [
         "评价",
         "客服",
@@ -885,12 +885,12 @@
       "copyCount": 0,
       "lastUsedAt": "",
       "createdAt": "2026-11-25T18:30:00Z",
-      "updatedAt": "2026-11-25T18:30:00Z"
+      "updatedAt": "2026-12-02T01:34:58.371Z"
     },
     {
       "id": "pv2-eci-06",
       "title": "赠品 / 套装组合图",
-      "category": "电商图片",
+      "category": "电商运营",
       "tags": [
         "套装",
         "赠品",
@@ -903,7 +903,7 @@
       "copyCount": 0,
       "lastUsedAt": "",
       "createdAt": "2026-11-25T16:00:00Z",
-      "updatedAt": "2026-11-25T16:00:00Z"
+      "updatedAt": "2026-12-02T01:34:14.081Z"
     },
     {
       "id": "pv2-gam-06",
@@ -926,7 +926,7 @@
     {
       "id": "pv2-mus-07",
       "title": "编曲层次：前奏 / 间奏 / 尾奏",
-      "category": "AI 音乐",
+      "category": "音乐制作",
       "tags": [
         "编曲",
         "层次",
@@ -939,12 +939,12 @@
       "copyCount": 0,
       "lastUsedAt": "",
       "createdAt": "2026-11-25T06:00:00Z",
-      "updatedAt": "2026-11-25T06:00:00Z"
+      "updatedAt": "2026-12-02T01:35:25.575Z"
     },
     {
       "id": "pv2-nov-07",
       "title": "人物弧光：让角色真的变了",
-      "category": "AI 小说",
+      "category": "小说制作",
       "tags": [
         "人物",
         "成长",
@@ -957,12 +957,12 @@
       "copyCount": 0,
       "lastUsedAt": "",
       "createdAt": "2026-11-25T03:30:00Z",
-      "updatedAt": "2026-11-25T03:30:00Z"
+      "updatedAt": "2026-12-02T01:35:19.515Z"
     },
     {
       "id": "pv2-wri-07",
       "title": "小红书笔记（口语 + 结构）",
-      "category": "AI 写作",
+      "category": "其他",
       "tags": [
         "小红书",
         "种草",
@@ -975,12 +975,12 @@
       "copyCount": 0,
       "lastUsedAt": "",
       "createdAt": "2026-11-25T01:00:00Z",
-      "updatedAt": "2026-11-25T01:00:00Z"
+      "updatedAt": "2026-12-02T01:35:27.720Z"
     },
     {
       "id": "pv2-mp-07",
       "title": "分享卡片与裂变路径",
-      "category": "小程序开发",
+      "category": "程序开发",
       "tags": [
         "分享",
         "裂变",
@@ -993,12 +993,12 @@
       "copyCount": 0,
       "lastUsedAt": "",
       "createdAt": "2026-11-24T22:30:00Z",
-      "updatedAt": "2026-11-24T22:30:00Z"
+      "updatedAt": "2026-12-02T01:33:57.136Z"
     },
     {
       "id": "pv2-ec-07",
       "title": "客服售前话术（问一句答三句）",
-      "category": "电商文案",
+      "category": "创业经营",
       "tags": [
         "客服",
         "售前",
@@ -1011,25 +1011,25 @@
       "copyCount": 0,
       "lastUsedAt": "",
       "createdAt": "2026-11-24T20:00:00Z",
-      "updatedAt": "2026-11-24T20:00:00Z"
+      "updatedAt": "2026-12-02T01:34:58.371Z"
     },
     {
       "id": "pv2-eci-07",
       "title": "尺寸对照图（给人参照物）",
-      "category": "电商图片",
+      "category": "电商运营",
       "tags": [
         "尺寸",
         "比例",
         "信息图"
       ],
       "scenario": "用户总问\"多大\"，退货因为尺寸不符",
-      "body": "生成一张尺寸参照图：\n\n商品：{商品}，正面平视，比例真实\n参照物：{人手 / A4 纸 / 常见水杯 / 硬币}，与商品同框且比例正确\n标注区：商品旁边留白，用于后期标注长宽高数值\n视角：正视图，无透视变形（不要用广角）\n背景：纯色，无干扰\n比例：1:1 或 4:3\n\n要求：\n- 商品与参照物的相对大小必须符合真实尺寸\n- 商品占画面 65-75%，留出标注空间\n- 光线均匀，不产生误导性阴影\n\n后期：\n- 标注长宽高的具体数值（单位统一）\n- 可加\"手工测量，误差 1-2cm\"的说明\n- 可加身高体重对照表（服饰类）\n\n不要：夸张透视、参照物与商品比例失真。",
+      "body": "生成一张尺寸参照图：\n\n商品：{商品}，正面平视，比例真实\n参照物���{人手 / A4 纸 / 常见水杯 / 硬币}，与商品同框且比例正确\n标注区：商品旁边留白，用于后期标注长宽高数值\n视角：正视图，无透视变形（不要用广角）\n背景：纯色，无干扰\n比例：1:1 或 4:3\n\n要求：\n- 商品与参照物的相对大小必须符合真实尺寸\n- 商品占画面 65-75%，留出标注空间\n- 光线均匀，不产生误导性阴影\n\n后期：\n- 标注长宽高的具体数值（单位统一）\n- 可加\"手工测量，误差 1-2cm\"的说明\n- 可加身高体重对照表（服饰类）\n\n不要：夸张透视、参照物与商品比例失真。",
       "note": "尺寸图能显著降低退货率，比任何文案都管用。",
       "favorite": false,
       "copyCount": 0,
       "lastUsedAt": "",
       "createdAt": "2026-11-24T17:30:00Z",
-      "updatedAt": "2026-11-24T17:30:00Z"
+      "updatedAt": "2026-12-02T01:34:14.081Z"
     },
     {
       "id": "pv2-gam-07",
@@ -1052,7 +1052,7 @@
     {
       "id": "pv2-img-08",
       "title": "老照片修复与上色",
-      "category": "AI 图像",
+      "category": "图像制作",
       "tags": [
         "修复",
         "上色",
@@ -1065,12 +1065,12 @@
       "copyCount": 0,
       "lastUsedAt": "",
       "createdAt": "2026-11-24T12:30:00Z",
-      "updatedAt": "2026-11-24T12:30:00Z"
+      "updatedAt": "2026-12-02T01:35:12.693Z"
     },
     {
       "id": "pv2-vid-08",
       "title": "动作戏镜头（打斗 / 追逐）",
-      "category": "AI 视频",
+      "category": "视频制作",
       "tags": [
         "动作",
         "打斗",
@@ -1083,12 +1083,12 @@
       "copyCount": 0,
       "lastUsedAt": "",
       "createdAt": "2026-11-24T10:00:00Z",
-      "updatedAt": "2026-11-24T10:00:00Z"
+      "updatedAt": "2026-12-02T01:33:30.404Z"
     },
     {
       "id": "pv2-nov-08",
       "title": "伏笔埋设与回收",
-      "category": "AI 小说",
+      "category": "小说制作",
       "tags": [
         "伏笔",
         "结构",
@@ -1101,12 +1101,12 @@
       "copyCount": 0,
       "lastUsedAt": "",
       "createdAt": "2026-11-24T05:00:00Z",
-      "updatedAt": "2026-11-24T05:00:00Z"
+      "updatedAt": "2026-12-02T01:35:19.515Z"
     },
     {
       "id": "pv2-wri-08",
       "title": "知乎回答（先给结论）",
-      "category": "AI 写作",
+      "category": "其他",
       "tags": [
         "知乎",
         "长回答",
@@ -1119,12 +1119,12 @@
       "copyCount": 0,
       "lastUsedAt": "",
       "createdAt": "2026-11-24T02:30:00Z",
-      "updatedAt": "2026-11-24T02:30:00Z"
+      "updatedAt": "2026-12-02T01:35:27.720Z"
     },
     {
       "id": "pv2-mp-08",
       "title": "定位与地图功能",
-      "category": "小程序开发",
+      "category": "程序开发",
       "tags": [
         "定位",
         "地图",
@@ -1137,12 +1137,12 @@
       "copyCount": 0,
       "lastUsedAt": "",
       "createdAt": "2026-11-24T00:00:00Z",
-      "updatedAt": "2026-11-24T00:00:00Z"
+      "updatedAt": "2026-12-02T01:33:57.136Z"
     },
     {
       "id": "pv2-ec-08",
       "title": "售后安抚话术",
-      "category": "电商文案",
+      "category": "创业经营",
       "tags": [
         "售后",
         "安抚",
@@ -1155,12 +1155,12 @@
       "copyCount": 0,
       "lastUsedAt": "",
       "createdAt": "2026-11-23T21:30:00Z",
-      "updatedAt": "2026-11-23T21:30:00Z"
+      "updatedAt": "2026-12-02T01:34:58.371Z"
     },
     {
       "id": "pv2-eci-08",
       "title": "多姿势模特一致性",
-      "category": "电商图片",
+      "category": "电商运营",
       "tags": [
         "一致性",
         "模特",
@@ -1173,7 +1173,7 @@
       "copyCount": 0,
       "lastUsedAt": "",
       "createdAt": "2026-11-23T19:00:00Z",
-      "updatedAt": "2026-11-23T19:00:00Z"
+      "updatedAt": "2026-12-02T01:34:14.081Z"
     },
     {
       "id": "pv2-gam-08",
@@ -1196,7 +1196,7 @@
     {
       "id": "pv2-img-09",
       "title": "LOGO 与图标生成",
-      "category": "AI 图像",
+      "category": "图像制作",
       "tags": [
         "LOGO",
         "图标",
@@ -1209,12 +1209,12 @@
       "copyCount": 0,
       "lastUsedAt": "",
       "createdAt": "2026-11-23T19:17:54.586Z",
-      "updatedAt": "2026-11-23T19:17:54.586Z"
+      "updatedAt": "2026-12-02T01:35:12.693Z"
     },
     {
       "id": "pv2-vid-09",
       "title": "五种转场手法（可写进提示词）",
-      "category": "AI 视频",
+      "category": "视频制作",
       "tags": [
         "转场",
         "剪辑",
@@ -1227,12 +1227,12 @@
       "copyCount": 0,
       "lastUsedAt": "",
       "createdAt": "2026-11-23T21:47:54.586Z",
-      "updatedAt": "2026-11-23T21:47:54.586Z"
+      "updatedAt": "2026-12-02T01:33:30.404Z"
     },
     {
       "id": "pv2-nov-09",
       "title": "悬疑推理：线索公平性",
-      "category": "AI 小说",
+      "category": "小说制作",
       "tags": [
         "悬疑",
         "推理",
@@ -1245,12 +1245,12 @@
       "copyCount": 0,
       "lastUsedAt": "",
       "createdAt": "2026-11-24T02:47:54.586Z",
-      "updatedAt": "2026-11-24T02:47:54.586Z"
+      "updatedAt": "2026-12-02T01:35:19.515Z"
     },
     {
       "id": "pv2-wri-09",
       "title": "新闻通稿 / 品牌稿",
-      "category": "AI 写作",
+      "category": "其他",
       "tags": [
         "通稿",
         "品牌",
@@ -1263,12 +1263,12 @@
       "copyCount": 0,
       "lastUsedAt": "",
       "createdAt": "2026-11-24T05:17:54.586Z",
-      "updatedAt": "2026-11-24T05:17:54.586Z"
+      "updatedAt": "2026-12-02T01:35:27.720Z"
     },
     {
       "id": "pv2-mp-09",
       "title": "表单校验与提交防错",
-      "category": "小程序开发",
+      "category": "程序开发",
       "tags": [
         "表单",
         "校验",
@@ -1281,12 +1281,12 @@
       "copyCount": 0,
       "lastUsedAt": "",
       "createdAt": "2026-11-24T07:47:54.586Z",
-      "updatedAt": "2026-11-24T07:47:54.586Z"
+      "updatedAt": "2026-12-02T01:33:57.136Z"
     },
     {
       "id": "pv2-ec-09",
       "title": "促销活动文案（利益点清晰）",
-      "category": "电商文案",
+      "category": "创业经营",
       "tags": [
         "促销",
         "活动",
@@ -1299,12 +1299,12 @@
       "copyCount": 0,
       "lastUsedAt": "",
       "createdAt": "2026-11-24T10:17:54.586Z",
-      "updatedAt": "2026-11-24T10:17:54.586Z"
+      "updatedAt": "2026-12-02T01:34:58.371Z"
     },
     {
       "id": "pv2-eci-09",
       "title": "服饰换色与换装",
-      "category": "电商图片",
+      "category": "电商运营",
       "tags": [
         "换色",
         "换装",
@@ -1317,7 +1317,7 @@
       "copyCount": 0,
       "lastUsedAt": "",
       "createdAt": "2026-11-24T12:47:54.586Z",
-      "updatedAt": "2026-11-24T12:47:54.586Z"
+      "updatedAt": "2026-12-02T01:34:14.081Z"
     },
     {
       "id": "pv2-gam-09",
@@ -1340,7 +1340,7 @@
     {
       "id": "pv2-img-10",
       "title": "室内设计方案图（可交付客户）",
-      "category": "AI 图像",
+      "category": "图像制作",
       "tags": [
         "室内设计",
         "方案图",
@@ -1353,12 +1353,12 @@
       "copyCount": 0,
       "lastUsedAt": "",
       "createdAt": "2026-11-24T17:47:54.586Z",
-      "updatedAt": "2026-11-24T17:47:54.586Z"
+      "updatedAt": "2026-12-02T01:35:12.693Z"
     },
     {
       "id": "pv2-vid-10",
       "title": "音画同步：对白 / 环境声 / 音效",
-      "category": "AI 视频",
+      "category": "视频制作",
       "tags": [
         "声音",
         "对白",
@@ -1371,12 +1371,12 @@
       "copyCount": 0,
       "lastUsedAt": "",
       "createdAt": "2026-11-24T20:17:54.586Z",
-      "updatedAt": "2026-11-24T20:17:54.586Z"
+      "updatedAt": "2026-12-02T01:33:30.404Z"
     },
     {
       "id": "pv2-mus-10",
       "title": "方言与戏曲元素",
-      "category": "AI 音乐",
+      "category": "音乐制作",
       "tags": [
         "方言",
         "戏曲",
@@ -1389,12 +1389,12 @@
       "copyCount": 0,
       "lastUsedAt": "",
       "createdAt": "2026-11-24T22:47:54.586Z",
-      "updatedAt": "2026-11-24T22:47:54.586Z"
+      "updatedAt": "2026-12-02T01:35:25.575Z"
     },
     {
       "id": "pv2-wri-10",
       "title": "产品说明书 / 操作指引",
-      "category": "AI 写作",
+      "category": "其他",
       "tags": [
         "说明书",
         "指引",
@@ -1407,12 +1407,12 @@
       "copyCount": 0,
       "lastUsedAt": "",
       "createdAt": "2026-11-25T03:47:54.586Z",
-      "updatedAt": "2026-11-25T03:47:54.586Z"
+      "updatedAt": "2026-12-02T01:35:27.720Z"
     },
     {
       "id": "pv2-mp-10",
       "title": "埋点与数据看板",
-      "category": "小程序开发",
+      "category": "程序开发",
       "tags": [
         "埋点",
         "数据",
@@ -1425,12 +1425,12 @@
       "copyCount": 0,
       "lastUsedAt": "",
       "createdAt": "2026-11-25T06:17:54.586Z",
-      "updatedAt": "2026-11-25T06:17:54.586Z"
+      "updatedAt": "2026-12-02T01:33:57.136Z"
     },
     {
       "id": "pv2-ec-10",
       "title": "私域社群文案（不像广告）",
-      "category": "电商文案",
+      "category": "创业经营",
       "tags": [
         "私域",
         "社群",
@@ -1443,12 +1443,12 @@
       "copyCount": 0,
       "lastUsedAt": "",
       "createdAt": "2026-11-25T08:47:54.586Z",
-      "updatedAt": "2026-11-25T08:47:54.586Z"
+      "updatedAt": "2026-12-02T01:34:58.371Z"
     },
     {
       "id": "pv2-eci-10",
       "title": "食品与饮品食欲感图",
-      "category": "电商图片",
+      "category": "电商运营",
       "tags": [
         "美食",
         "食欲",
@@ -1461,7 +1461,7 @@
       "copyCount": 0,
       "lastUsedAt": "",
       "createdAt": "2026-11-25T11:17:54.586Z",
-      "updatedAt": "2026-11-25T11:17:54.586Z"
+      "updatedAt": "2026-12-02T01:34:14.081Z"
     },
     {
       "id": "pv2-gam-10",
@@ -1484,7 +1484,7 @@
     {
       "id": "pv2-img-11",
       "title": "批量一致性：同款换色换角度",
-      "category": "AI 图像",
+      "category": "图像制作",
       "tags": [
         "批量",
         "一致性",
@@ -1497,12 +1497,12 @@
       "copyCount": 0,
       "lastUsedAt": "",
       "createdAt": "2026-11-25T16:17:54.586Z",
-      "updatedAt": "2026-11-25T16:17:54.586Z"
+      "updatedAt": "2026-12-02T01:35:12.693Z"
     },
     {
       "id": "pv2-vid-11",
       "title": "用参考视频驱动运镜",
-      "category": "AI 视频",
+      "category": "视频制作",
       "tags": [
         "视频参考",
         "运镜",
@@ -1515,12 +1515,12 @@
       "copyCount": 0,
       "lastUsedAt": "",
       "createdAt": "2026-11-25T18:47:54.586Z",
-      "updatedAt": "2026-11-25T18:47:54.586Z"
+      "updatedAt": "2026-12-02T01:33:30.404Z"
     },
     {
       "id": "pv2-mus-11",
       "title": "按画面卡点配乐",
-      "category": "AI 音乐",
+      "category": "音乐制作",
       "tags": [
         "卡点",
         "配乐",
@@ -1533,12 +1533,12 @@
       "copyCount": 0,
       "lastUsedAt": "",
       "createdAt": "2026-11-25T21:17:54.586Z",
-      "updatedAt": "2026-11-25T21:17:54.586Z"
+      "updatedAt": "2026-12-02T01:35:25.575Z"
     },
     {
       "id": "pv2-nov-11",
       "title": "设定命名与名词表",
-      "category": "AI 小说",
+      "category": "小说制作",
       "tags": [
         "设定",
         "命名",
@@ -1551,12 +1551,12 @@
       "copyCount": 0,
       "lastUsedAt": "",
       "createdAt": "2026-11-25T23:47:54.586Z",
-      "updatedAt": "2026-11-25T23:47:54.586Z"
+      "updatedAt": "2026-12-02T01:35:19.515Z"
     },
     {
       "id": "pv2-wri-11",
       "title": "会议议程与纪要",
-      "category": "AI 写作",
+      "category": "其他",
       "tags": [
         "会议",
         "议程",
@@ -1569,12 +1569,12 @@
       "copyCount": 0,
       "lastUsedAt": "",
       "createdAt": "2026-11-26T02:17:54.586Z",
-      "updatedAt": "2026-11-26T02:17:54.586Z"
+      "updatedAt": "2026-12-02T01:35:27.720Z"
     },
     {
       "id": "pv2-mp-11",
       "title": "界面规范与组件复用",
-      "category": "小程序开发",
+      "category": "程序开发",
       "tags": [
         "UI",
         "规范",
@@ -1587,12 +1587,12 @@
       "copyCount": 0,
       "lastUsedAt": "",
       "createdAt": "2026-11-26T04:47:54.586Z",
-      "updatedAt": "2026-11-26T04:47:54.586Z"
+      "updatedAt": "2026-12-02T01:33:57.136Z"
     },
     {
       "id": "pv2-ec-11",
       "title": "新品首发文案",
-      "category": "电商文案",
+      "category": "创业经营",
       "tags": [
         "新品",
         "首发",
@@ -1605,12 +1605,12 @@
       "copyCount": 0,
       "lastUsedAt": "",
       "createdAt": "2026-11-26T07:17:54.586Z",
-      "updatedAt": "2026-11-26T07:17:54.586Z"
+      "updatedAt": "2026-12-02T01:34:58.371Z"
     },
     {
       "id": "pv2-eci-11",
       "title": "透明底产品图与自然投影",
-      "category": "电商图片",
+      "category": "电商运营",
       "tags": [
         "透明底",
         "抠图",
@@ -1623,12 +1623,12 @@
       "copyCount": 0,
       "lastUsedAt": "",
       "createdAt": "2026-11-26T09:47:54.586Z",
-      "updatedAt": "2026-11-26T09:47:54.586Z"
+      "updatedAt": "2026-12-02T01:34:14.081Z"
     },
     {
       "id": "pv2-img-12",
       "title": "参考图风格锁定（图生图 + 风格参考）",
-      "category": "AI 图像",
+      "category": "图像制作",
       "tags": [
         "参考图",
         "风格",
@@ -1641,12 +1641,12 @@
       "copyCount": 0,
       "lastUsedAt": "",
       "createdAt": "2026-11-26T14:47:54.586Z",
-      "updatedAt": "2026-11-26T14:47:54.586Z"
+      "updatedAt": "2026-12-02T01:35:12.693Z"
     },
     {
       "id": "pv2-mus-12",
       "title": "Extend 续写：把歌接长",
-      "category": "AI 音乐",
+      "category": "音乐制作",
       "tags": [
         "Extend",
         "续写",
@@ -1659,12 +1659,12 @@
       "copyCount": 0,
       "lastUsedAt": "",
       "createdAt": "2026-11-26T19:47:54.586Z",
-      "updatedAt": "2026-11-26T19:47:54.586Z"
+      "updatedAt": "2026-12-02T01:35:25.575Z"
     },
     {
       "id": "pv2-nov-12",
       "title": "长篇一致性自检",
-      "category": "AI 小说",
+      "category": "小说制作",
       "tags": [
         "一致性",
         "自检",
@@ -1677,12 +1677,12 @@
       "copyCount": 0,
       "lastUsedAt": "",
       "createdAt": "2026-11-26T22:17:54.586Z",
-      "updatedAt": "2026-11-26T22:17:54.586Z"
+      "updatedAt": "2026-12-02T01:35:19.515Z"
     },
     {
       "id": "pv2-wri-12",
       "title": "长文逻辑重构（素材 → 结构）",
-      "category": "AI 写作",
+      "category": "其他",
       "tags": [
         "结构",
         "长文",
@@ -1695,12 +1695,12 @@
       "copyCount": 0,
       "lastUsedAt": "",
       "createdAt": "2026-11-27T00:47:54.586Z",
-      "updatedAt": "2026-11-27T00:47:54.586Z"
+      "updatedAt": "2026-12-02T01:35:27.720Z"
     },
     {
       "id": "pv2-eci-12",
       "title": "主图留字位版式设计",
-      "category": "电商图片",
+      "category": "电商运营",
       "tags": [
         "版式",
         "留白",
@@ -1713,7 +1713,7 @@
       "copyCount": 0,
       "lastUsedAt": "",
       "createdAt": "2026-11-27T08:17:54.586Z",
-      "updatedAt": "2026-11-27T08:17:54.586Z"
+      "updatedAt": "2026-12-02T01:34:14.081Z"
     },
     {
       "id": "pv2-gam-12",
@@ -1736,7 +1736,7 @@
     {
       "id": "pv-img-02",
       "title": "角色一致性设定图（三视图 + 面部特写）",
-      "category": "AI 图像",
+      "category": "图像制作",
       "tags": [
         "角色",
         "一致性",
@@ -1749,12 +1749,12 @@
       "copyCount": 0,
       "lastUsedAt": "",
       "createdAt": "2026-11-27T15:47:54.586Z",
-      "updatedAt": "2026-11-27T15:47:54.586Z"
+      "updatedAt": "2026-12-02T01:35:12.693Z"
     },
     {
       "id": "pv-img-03",
       "title": "照片转插画（保结构改画风）",
-      "category": "AI 图像",
+      "category": "图像制作",
       "tags": [
         "图生图",
         "风格迁移",
@@ -1767,12 +1767,12 @@
       "copyCount": 0,
       "lastUsedAt": "",
       "createdAt": "2026-11-27T18:17:54.586Z",
-      "updatedAt": "2026-11-27T18:17:54.586Z"
+      "updatedAt": "2026-12-02T01:35:12.693Z"
     },
     {
       "id": "pv-img-04",
       "title": "负面提示词清单（人像 / 商品通用）",
-      "category": "AI 图像",
+      "category": "图像制作",
       "tags": [
         "负面提示",
         "质量",
@@ -1785,12 +1785,12 @@
       "copyCount": 0,
       "lastUsedAt": "",
       "createdAt": "2026-11-27T20:47:54.586Z",
-      "updatedAt": "2026-11-27T20:47:54.586Z"
+      "updatedAt": "2026-12-02T01:35:12.693Z"
     },
     {
       "id": "pv-img-05",
       "title": "海报主视觉：留白与文字位预留",
-      "category": "AI 图像",
+      "category": "图像制作",
       "tags": [
         "海报",
         "主视觉",
@@ -1803,12 +1803,12 @@
       "copyCount": 0,
       "lastUsedAt": "",
       "createdAt": "2026-11-27T23:17:54.586Z",
-      "updatedAt": "2026-11-27T23:17:54.586Z"
+      "updatedAt": "2026-12-02T01:35:12.693Z"
     },
     {
       "id": "pv-vid-01",
       "title": "文生视频五要素镜头描述",
-      "category": "AI 视频",
+      "category": "视频制作",
       "tags": [
         "文生视频",
         "运镜",
@@ -1821,12 +1821,12 @@
       "copyCount": 0,
       "lastUsedAt": "",
       "createdAt": "2026-11-28T01:47:54.586Z",
-      "updatedAt": "2026-11-28T01:47:54.586Z"
+      "updatedAt": "2026-12-02T01:33:30.404Z"
     },
     {
       "id": "pv-vid-02",
       "title": "图生视频：锁住首帧，只写动作",
-      "category": "AI 视频",
+      "category": "视频制作",
       "tags": [
         "图生视频",
         "首帧",
@@ -1839,12 +1839,12 @@
       "copyCount": 0,
       "lastUsedAt": "",
       "createdAt": "2026-11-28T04:17:54.586Z",
-      "updatedAt": "2026-11-28T04:17:54.586Z"
+      "updatedAt": "2026-12-02T01:33:30.404Z"
     },
     {
       "id": "pv-vid-03",
       "title": "分镜脚本：把一个故事拆成 5 秒镜头",
-      "category": "AI 视频",
+      "category": "视频制作",
       "tags": [
         "分镜",
         "脚本",
@@ -1857,12 +1857,12 @@
       "copyCount": 0,
       "lastUsedAt": "",
       "createdAt": "2026-11-28T06:47:54.586Z",
-      "updatedAt": "2026-11-28T06:47:54.586Z"
+      "updatedAt": "2026-12-02T01:33:30.404Z"
     },
     {
       "id": "pv-vid-04",
       "title": "首尾帧变形转场",
-      "category": "AI 视频",
+      "category": "视频制作",
       "tags": [
         "首尾帧",
         "转场",
@@ -1875,12 +1875,12 @@
       "copyCount": 0,
       "lastUsedAt": "",
       "createdAt": "2026-11-28T09:17:54.586Z",
-      "updatedAt": "2026-11-28T09:17:54.586Z"
+      "updatedAt": "2026-12-02T01:33:30.404Z"
     },
     {
       "id": "pv-mus-01",
       "title": "Suno 风格提示词五段式",
-      "category": "AI 音乐",
+      "category": "音乐制作",
       "tags": [
         "Suno",
         "风格标签",
@@ -1893,12 +1893,12 @@
       "copyCount": 0,
       "lastUsedAt": "",
       "createdAt": "2026-11-28T14:17:54.586Z",
-      "updatedAt": "2026-11-28T14:17:54.586Z"
+      "updatedAt": "2026-12-02T01:35:25.575Z"
     },
     {
       "id": "pv-mus-02",
       "title": "歌词结构标注与分段",
-      "category": "AI 音乐",
+      "category": "音乐制作",
       "tags": [
         "歌词",
         "结构",
@@ -1911,12 +1911,12 @@
       "copyCount": 0,
       "lastUsedAt": "",
       "createdAt": "2026-11-28T16:47:54.586Z",
-      "updatedAt": "2026-11-28T16:47:54.586Z"
+      "updatedAt": "2026-12-02T01:35:25.575Z"
     },
     {
       "id": "pv-mus-03",
       "title": "竖线分层写法（中文歌 / 国风戏腔）",
-      "category": "AI 音乐",
+      "category": "音乐制作",
       "tags": [
         "国风",
         "戏腔",
@@ -1929,12 +1929,12 @@
       "copyCount": 0,
       "lastUsedAt": "",
       "createdAt": "2026-11-28T19:17:54.586Z",
-      "updatedAt": "2026-11-28T19:17:54.586Z"
+      "updatedAt": "2026-12-02T01:35:25.575Z"
     },
     {
       "id": "pv-nov-01",
       "title": "人物卡生成（欲望 · 恐惧 · 口头禅）",
-      "category": "AI 小说",
+      "category": "小说制作",
       "tags": [
         "人物",
         "设定",
@@ -1947,12 +1947,12 @@
       "copyCount": 0,
       "lastUsedAt": "",
       "createdAt": "2026-11-28T21:47:54.586Z",
-      "updatedAt": "2026-11-28T21:47:54.586Z"
+      "updatedAt": "2026-12-02T01:35:19.515Z"
     },
     {
       "id": "pv-nov-02",
       "title": "全书骨架与卷纲拆解",
-      "category": "AI 小说",
+      "category": "小说制作",
       "tags": [
         "大纲",
         "结构",
@@ -1965,12 +1965,12 @@
       "copyCount": 0,
       "lastUsedAt": "",
       "createdAt": "2026-11-29T00:17:54.586Z",
-      "updatedAt": "2026-11-29T00:17:54.586Z"
+      "updatedAt": "2026-12-02T01:35:19.515Z"
     },
     {
       "id": "pv-nov-03",
       "title": "单章细纲（目标 · 冲突 · 伏笔 · 钩子）",
-      "category": "AI 小说",
+      "category": "小说制作",
       "tags": [
         "章节",
         "细纲",
@@ -1983,12 +1983,12 @@
       "copyCount": 0,
       "lastUsedAt": "",
       "createdAt": "2026-11-29T02:47:54.586Z",
-      "updatedAt": "2026-11-29T02:47:54.586Z"
+      "updatedAt": "2026-12-02T01:35:19.515Z"
     },
     {
       "id": "pv-nov-04",
       "title": "去 AI 味改写",
-      "category": "AI 小说",
+      "category": "小说制作",
       "tags": [
         "改写",
         "文风",
@@ -2001,12 +2001,12 @@
       "copyCount": 0,
       "lastUsedAt": "",
       "createdAt": "2026-11-29T05:17:54.586Z",
-      "updatedAt": "2026-11-29T05:17:54.586Z"
+      "updatedAt": "2026-12-02T01:35:19.515Z"
     },
     {
       "id": "pv-nov-05",
       "title": "世界观铁规则设定",
-      "category": "AI 小说",
+      "category": "小说制作",
       "tags": [
         "世界观",
         "设定",
@@ -2019,12 +2019,12 @@
       "copyCount": 0,
       "lastUsedAt": "",
       "createdAt": "2026-11-29T07:47:54.586Z",
-      "updatedAt": "2026-11-29T07:47:54.586Z"
+      "updatedAt": "2026-12-02T01:35:19.515Z"
     },
     {
       "id": "pv-wri-01",
       "title": "公众号长文结构骨架",
-      "category": "AI 写作",
+      "category": "其他",
       "tags": [
         "长文",
         "结构",
@@ -2037,12 +2037,12 @@
       "copyCount": 0,
       "lastUsedAt": "",
       "createdAt": "2026-11-29T10:17:54.586Z",
-      "updatedAt": "2026-11-29T10:17:54.586Z"
+      "updatedAt": "2026-12-02T01:35:27.720Z"
     },
     {
       "id": "pv-wri-02",
       "title": "风格仿写（按特征而非人名）",
-      "category": "AI 写作",
+      "category": "其他",
       "tags": [
         "仿写",
         "文风",
@@ -2055,12 +2055,12 @@
       "copyCount": 0,
       "lastUsedAt": "",
       "createdAt": "2026-11-29T12:47:54.586Z",
-      "updatedAt": "2026-11-29T12:47:54.586Z"
+      "updatedAt": "2026-12-02T01:35:27.720Z"
     },
     {
       "id": "pv-wri-03",
       "title": "口播稿改写（可念、可听）",
-      "category": "AI 写作",
+      "category": "其他",
       "tags": [
         "口播",
         "短视频",
@@ -2073,12 +2073,12 @@
       "copyCount": 0,
       "lastUsedAt": "",
       "createdAt": "2026-11-29T15:17:54.586Z",
-      "updatedAt": "2026-11-29T15:17:54.586Z"
+      "updatedAt": "2026-12-02T01:35:27.720Z"
     },
     {
       "id": "pv-mp-01",
       "title": "小程序需求澄清 → PRD",
-      "category": "小程序开发",
+      "category": "程序开发",
       "tags": [
         "小程序",
         "PRD",
@@ -2091,12 +2091,12 @@
       "copyCount": 0,
       "lastUsedAt": "",
       "createdAt": "2026-11-29T17:47:54.586Z",
-      "updatedAt": "2026-11-29T17:47:54.586Z"
+      "updatedAt": "2026-12-02T01:33:57.136Z"
     },
     {
       "id": "pv-mp-02",
       "title": "Vibe Coding 启动提示词",
-      "category": "小程序开发",
+      "category": "程序开发",
       "tags": [
         "编程",
         "项目",
@@ -2109,12 +2109,12 @@
       "copyCount": 0,
       "lastUsedAt": "",
       "createdAt": "2026-11-29T20:17:54.586Z",
-      "updatedAt": "2026-11-29T20:17:54.586Z"
+      "updatedAt": "2026-12-02T01:33:57.136Z"
     },
     {
       "id": "pv-mp-03",
       "title": "单页面代码生成（结构 + 交互 + 校验）",
-      "category": "小程序开发",
+      "category": "程序开发",
       "tags": [
         "编程",
         "页面",
@@ -2127,12 +2127,12 @@
       "copyCount": 0,
       "lastUsedAt": "",
       "createdAt": "2026-11-29T22:47:54.586Z",
-      "updatedAt": "2026-11-29T22:47:54.586Z"
+      "updatedAt": "2026-12-02T01:33:57.136Z"
     },
     {
       "id": "pv-mp-04",
       "title": "Bug 定位（先证据后结论）",
-      "category": "小程序开发",
+      "category": "程序开发",
       "tags": [
         "调试",
         "Bug",
@@ -2145,12 +2145,12 @@
       "copyCount": 0,
       "lastUsedAt": "",
       "createdAt": "2026-11-30T01:17:54.586Z",
-      "updatedAt": "2026-11-30T01:17:54.586Z"
+      "updatedAt": "2026-12-02T01:33:57.136Z"
     },
     {
       "id": "pv-ec-01",
       "title": "详情页五屏结构（可直接交设计排版）",
-      "category": "电商文案",
+      "category": "创业经营",
       "tags": [
         "详情页",
         "文案",
@@ -2163,12 +2163,12 @@
       "copyCount": 0,
       "lastUsedAt": "",
       "createdAt": "2026-11-30T03:47:54.586Z",
-      "updatedAt": "2026-11-30T03:47:54.586Z"
+      "updatedAt": "2026-12-02T01:34:58.371Z"
     },
     {
       "id": "pv-ec-02",
       "title": "卖点翻译器（参数 → 用户意义）",
-      "category": "电商文案",
+      "category": "创业经营",
       "tags": [
         "卖点",
         "转化",
@@ -2181,12 +2181,12 @@
       "copyCount": 0,
       "lastUsedAt": "",
       "createdAt": "2026-11-30T06:17:54.586Z",
-      "updatedAt": "2026-11-30T06:17:54.586Z"
+      "updatedAt": "2026-12-02T01:34:58.371Z"
     },
     {
       "id": "pv-ec-03",
       "title": "平台合规改写（去极限词）",
-      "category": "电商文案",
+      "category": "创业经营",
       "tags": [
         "合规",
         "改写",
@@ -2199,12 +2199,12 @@
       "copyCount": 0,
       "lastUsedAt": "",
       "createdAt": "2026-11-30T08:47:54.586Z",
-      "updatedAt": "2026-11-30T08:47:54.586Z"
+      "updatedAt": "2026-12-02T01:34:58.371Z"
     },
     {
       "id": "pv-eci-01",
       "title": "白底主图（平台通用 packshot）",
-      "category": "电商图片",
+      "category": "电商运营",
       "tags": [
         "白底图",
         "主图",
@@ -2217,12 +2217,12 @@
       "copyCount": 0,
       "lastUsedAt": "",
       "createdAt": "2026-11-30T11:17:54.586Z",
-      "updatedAt": "2026-11-30T11:17:54.586Z"
+      "updatedAt": "2026-12-02T01:34:14.081Z"
     },
     {
       "id": "pv-eci-02",
       "title": "场景图：把商品放进生活",
-      "category": "电商图片",
+      "category": "电商运营",
       "tags": [
         "场景图",
         "生活方式",
@@ -2235,12 +2235,12 @@
       "copyCount": 0,
       "lastUsedAt": "",
       "createdAt": "2026-11-30T13:47:54.586Z",
-      "updatedAt": "2026-11-30T13:47:54.586Z"
+      "updatedAt": "2026-12-02T01:34:14.081Z"
     },
     {
       "id": "pv-eci-03",
       "title": "多角度成套图（一次生成一套）",
-      "category": "电商图片",
+      "category": "电商运营",
       "tags": [
         "成套图",
         "多角度",
@@ -2253,12 +2253,12 @@
       "copyCount": 0,
       "lastUsedAt": "",
       "createdAt": "2026-11-30T16:17:54.586Z",
-      "updatedAt": "2026-11-30T16:17:54.586Z"
+      "updatedAt": "2026-12-02T01:34:14.081Z"
     },
     {
       "id": "pv-eci-04",
       "title": "功能卖点长图（详情页竖图）",
-      "category": "电商图片",
+      "category": "电商运营",
       "tags": [
         "详情页",
         "长图",
@@ -2271,7 +2271,7 @@
       "copyCount": 0,
       "lastUsedAt": "",
       "createdAt": "2026-11-30T18:47:54.586Z",
-      "updatedAt": "2026-11-30T18:47:54.586Z"
+      "updatedAt": "2026-12-02T01:34:14.081Z"
     },
     {
       "id": "pv-gam-01",
@@ -2319,7 +2319,7 @@
         "节奏"
       ],
       "scenario": "需要设计 10 关，让难度平滑上升又不劝退",
-      "body": "为这款游戏设计 10 个关卡的难度曲线。\n\n游戏核心机制：{描述}\n玩家单关时长目标：{例如 3-5 分钟}\n\n每个关卡输出：\n- 关卡编号与主题（一句话）\n- 新引入的元素（每关最多一个新机制）\n- 敌人 / 障碍配置（数量与类型）\n- 通关条件\n- 预计失败次数（第 1 关 0-1 次，第 10 关 3-5 次）\n- 给玩家的喘息点在哪里\n\n曲线规则：\n1. 第 1-2 关教学，不惩罚失败\n2. 每 3 关做一次难度小高峰，紧接着给一个缓冲关\n3. 新机制引入后，至少留 2 关让它被充分练习\n4. 第 9-10 关组合已有机制，不再引入新东西\n\n最后标注：哪一关最可能让玩家流失，以及为什么。",
+      "body": "为这款游戏设计 10 个关卡的难度曲线。\n\n游戏核心机制：{描述}\n玩家单关时长目标：{例如 3-5 分钟}\n\n每个关卡输出：\n- 关卡编号与主题（一句话）\n- 新引入的元素（每关最多一个新机制）\n- 敌人 / 障碍配置（数量与类型）\n- 通关条件\n- 预计失败次数（第 1 关 0-1 次，第 10 关 3-5 次）\n- 给玩家的喘息点在哪里\n\n曲线规则：\n1. 第 1-2 关教学，不惩罚失败\n2. 每 3 关做一次难度小高峰，紧接着给一个缓冲关\n3. 新机制引入后，至少留 2 关让它被充分练习\n4. 第 9-10 关组合已有机制，不再引入新东西\n\n最后标注：哪一关最可能让玩家流失，��及为什么。",
       "note": "",
       "favorite": false,
       "copyCount": 0,
