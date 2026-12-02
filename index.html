@@ -3410,7 +3410,9 @@ function cardHTML(p, q, meta){
     (p.tags.length ? '<div class="mini-tags">' + p.tags.map(function(t){ return '<span class="tag">#' + escHTML(t) + '</span>'; }).join('') + '</div>' : '') +
     (meta ? matchHTML(meta) : '') +
     '<div class="card-foot">' +
-      '<span class="time" title="更新于 ' + escHTML(fmtFull(p.updatedAt)) + '">' + fmtTime(p.updatedAt) + (p.copyCount > 0 ? ' · 复用 ' + p.copyCount + ' 次' : '') + '</span>' +
+      '<span class="time" title="更新于 ' + escHTML(fmtFull(p.updatedAt)) + '">' + fmtTime(p.updatedAt) +
+        '<span id="copy-wrap-' + escHTML(p.id) + '"' + (copyCountOf(p) > 0 ? '' : ' style="display:none"') +
+        '> · 复用 <b id="copy-n-' + escHTML(p.id) + '">' + copyCountOf(p) + '</b> 次</span></span>' +
       '<div class="acts">' +
         '<button class="ibtn" data-act="copy" title="一键复制正文" aria-label="复制">' + ICON.copy + '</button>' +
         (READONLY ? '' :
@@ -3536,12 +3538,50 @@ function copyText(text){
     }
   });
 }
+/* 复制计数：本机累计 + 预留全网计数接口
+   COUNT_API 留空则只用本机计数；接上后端后填地址即可切换为全网累计，
+   接口失败时静默降级，绝不影响复制本身 */
+var COUNT_API = '';
+var RO_COUNT_KEY = 'pv_ro_counts';
+function roCounts(){
+  try { return JSON.parse(localStorage.getItem(RO_COUNT_KEY) || '{}') || {}; } catch(e){ return {}; }
+}
+function roBump(id){
+  var m = roCounts();
+  m[id] = (Number(m[id]) || 0) + 1;
+  try { localStorage.setItem(RO_COUNT_KEY, JSON.stringify(m)); } catch(e){}
+  return m[id];
+}
+function copyCountOf(p){
+  if (READONLY || LOCAL_STORE) return roGetCount(p.id);
+  return Number(p.copyCount) || 0;
+}
+function roGetCount(id){
+  var m = roCounts();
+  return Number(m[id]) || 0;
+}
+function reportCopy(id){
+  if (!COUNT_API) return;
+  try {
+    fetch(COUNT_API + (COUNT_API.indexOf('?') > -1 ? '&' : '?') + 'id=' + encodeURIComponent(id),
+      { method: 'POST', mode: 'cors', keepalive: true }).catch(function(){});
+  } catch(e){}
+}
+
 function doCopy(id){
   var p = getPrompt(id);
   if (!p) return;
   copyText(p.body).then(function(ok){
     if (!ok){ toast('复制失败，请在详情里手动选择文本'); return; }
-    if (READONLY){   // 访客复制不改变发布方的计数，只给反馈
+    if (READONLY){   // 访客复制：累计到本机，并上报全网计数（若已接入）
+      var n = roBump(p.id);
+      reportCopy(p.id);
+      var c = document.getElementById('copy-n-' + p.id);
+      if (c) c.textContent = n;
+      var w = document.getElementById('copy-wrap-' + p.id);
+      if (w) w.style.display = '';
+      var d0 = document.getElementById('d-copycount');
+      if (d0) d0.textContent = n;
       toast('已复制「' + truncate(p.title, 12) + '」');
       return;
     }
@@ -3643,7 +3683,7 @@ function openDetail(id){
       (p.note ? '<div class="detail-sec"><h4>备注</h4><p class="txt">' + escHTML(p.note) + '</p></div>' : '') +
       '<div class="meta-line">' +
         '<span>创建：<b>' + escHTML(fmtFull(p.createdAt)) + '</b></span>' +
-        '<span>已复制：<b id="d-copycount">' + p.copyCount + '</b> 次</span>' +
+        '<span>已复制：<b id="d-copycount">' + copyCountOf(p) + '</b> 次</span>' +
         (p.lastUsedAt ? '<span>最近使用：<b>' + escHTML(fmtFull(p.lastUsedAt)) + '</b></span>' : '') +
       '</div>' +
     '</div>' +
