@@ -578,37 +578,20 @@ var READONLY = IS_HTTP && !IS_LOCALHOST && !(function(){
 })();
 var DEFAULT_CATS = ['AI 写作','AI 图像','AI 视频','AI 音乐','AI 小说','电商文案','电商图片','小程序开发','游戏开发','其他'];
 
-/* ===== 分类锁定（2026-12 定稿）：只保留下面这一组，不再新增 =====
-   任何历史叫法都在 lockCat() 里并入这八类，页面上不出现第九类 */
-var LOCKED_CATS = ['电商运营','小说制作','程序开发','游戏开发','创业经营','视频制作','音乐制作','图像制作'];
-var LOCK_ALIAS = {
-  '电商文案': '电商运营', '电商图片': '电商运营', '营销': '电商运营',
-  '其他': '创业经营', 'AI 写作': '创业经营', '通用写作': '创业经营', '写作': '创业经营',
-  '办公': '创业经营', '教学': '创业经营', '分析': '创业经营',
-  'AI 图像': '图像制作',
-  'AI 视频': '视频制作',
-  'AI 音乐': '音乐制作',
-  'AI 小说': '小说制作',
-  '小程序开发': '程序开发', '编程': '程序开发'
-};
+/* ===== 分类自由管理（不再锁定）=====
+   默认给出 8 个常用分类，可以在「管理」里随时新增、改名、删除；
+   条目分类名为空时回落到 FALLBACK_CAT */
+var LOCKED_CATS = ['电商运营','小说制作','程序开发','游戏开发','创业经营','视频制作','音乐制作','图像制作']; // 默认分类（仅作初始清单）
+var FALLBACK_CAT = '创业经营';
+function normalizeCatName(name){
+  return String(name == null ? '' : name).trim().slice(0, 24) || FALLBACK_CAT;
+}
 function lockCat(name){
-  name = String(name == null ? '' : name).trim().slice(0, 24);
-  if (LOCKED_CATS.indexOf(name) >= 0) return name;
-  if (state && Array.isArray(state.cats) && state.cats.indexOf(name) >= 0) return name;  // 手动新增的备用分类
-  if (LOCK_ALIAS[name]) return LOCK_ALIAS[name];
-  return '创业经营';
+  return normalizeCatName(name);   // 兼容旧调用：只做清洗，不再强并
 }
 
-/* 旧分类归一：第一版的默认分类（写作 / 办公 / 教学 / 分析 / 营销 / 编程）
-   按内容语义并入已锁定的八类，条目本身不做任何改动 */
-var CAT_MERGE = {
-  '写作': '创业经营',
-  '办公': '创业经营',
-  '教学': '创业经营',
-  '分析': '创业经营',
-  '营销': '电商运营',
-  '编程': '程序开发'
-};
+/* 分类不再强制归并：所有历史叫法都已清空，保留空映射仅兼容旧逻辑 */
+var CAT_MERGE = {};
 
 /* 幂等：每次加载都跑，已经归过的不再重复处理；返回本次归并的条数 */
 function mergeLegacyCategories(){
@@ -644,14 +627,13 @@ function usedCats(){
   return sortCats(Object.keys(set));
 }
 function allCats(){
-  var extras = (state.cats || []).filter(function(c){ return LOCKED_CATS.indexOf(c) < 0; });
-  return LOCKED_CATS.concat(sortCats(cleanCats(extras)));
+  return sortCats(cleanCats((state.cats || []).concat(usedCats())));
 }
+
 function registerCat(name){
-  name = lockCat(name);
-  if (LOCKED_CATS.indexOf(name) >= 0) return name;   // 锁定类目直接归位
+  name = normalizeCatName(name);
   if (!state.cats) state.cats = [];
-  if (state.cats.indexOf(name) < 0) state.cats.push(name);  // 备用分类记进清单
+  if (state.cats.indexOf(name) < 0) state.cats.push(name);
   return name;
 }
 
@@ -3365,10 +3347,10 @@ function renderFilters(){
   // 分类
   var catMap = {};
   state.prompts.forEach(function(p){ catMap[p.category] = (catMap[p.category] || 0) + 1; });
-  var cats = Object.keys(catMap).sort(function(a, b){ return a.localeCompare(b, 'zh-Hans-CN'); });
+  var cats = allCats();
   var html = '<button class="chip' + (state.filters.category === 'all' ? ' on' : '') + '" data-cat="all">全部 <span class="n">' + state.prompts.length + '</span></button>';
   html += cats.map(function(c){
-    return '<button class="chip' + (state.filters.category === c ? ' on' : '') + '" data-cat="' + escHTML(c) + '">' + escHTML(c) + ' <span class="n">' + catMap[c] + '</span></button>';
+    return '<button class="chip' + (state.filters.category === c ? ' on' : '') + '" data-cat="' + escHTML(c) + '">' + escHTML(c) + ' <span class="n">' + (catMap[c] || 0) + '</span></button>';
   }).join('');
   if (!cats.length) html += '<span class="hint" style="font-size:12px;color:var(--muted)">暂无分类</span>';
   el.catChips.innerHTML = html;
@@ -3886,7 +3868,7 @@ function openEditor(id){
       '<div class="grid2">' +
         '<div class="field"><label>分类</label>' +
           '<select class="sel" id="f-category" style="width:100%"></select>' +
-          '<div class="hint" style="margin-top:4px">分类已锁定，只能从这 8 类里选</div></div>' +
+          '<div class="hint" style="margin-top:4px">分类可在侧栏「管理」里新增或改名</div></div>' +
         '<div class="field"><label>标签</label>' +
           '<input class="f-input" id="f-tags" placeholder="用逗号分隔，如：会议,纪要,结构化">' +
           '<div class="tag-preview" id="tagPreview"></div></div>' +
@@ -4157,14 +4139,14 @@ function manageBodyHTML(){
     '</div>';
 
   var catRows = cats.length
-    ? '<div class="mng-list">' + cats.map(function(c){ return mngRowHTML('cat', c, catMap[c] || 0, true); }).join('') + '</div>'
+    ? '<div class="mng-list">' + cats.map(function(c){ return mngRowHTML('cat', c, catMap[c] || 0); }).join('') + '</div>'
     : '<p class="mng-empty">暂无分类</p>';
   var tagRows = tags.length
     ? '<div class="mng-list">' + tags.map(function(t){ return mngRowHTML('tag', t, tagMap[t]); }).join('') + '</div>'
     : '<p class="mng-empty">暂无标签</p>';
 
   return '<div class="mng-sec"><h3>分类 <span>' + cats.length + ' 个</span></h3>' +
-    '<p class="mng-tip">八个主分类已锁定；下面的输入框留作备用，平时不用，需要时手动加一个即可。改名只能改成现有分类名（等于合并）。</p>' +
+    '<p class="mng-tip">分类可自由新增、改名、删除：改成已有分类名就是合并；删除会把该分类下的条目移入「' + FALLBACK_CAT + '」。输入框留作备用，平时不用。</p>' +
     addRow +
     catRows + '</div>' +
     '<div class="mng-sec" style="margin-top:20px;padding-top:18px;border-top:1px dashed var(--border)">' +
@@ -4175,7 +4157,7 @@ function manageBodyHTML(){
 function paintManage(){
   el.modal.innerHTML =
     '<div class="modal-head"><div><h2>分类与标签管理</h2>' +
-      '<div class="sub">分类已锁定；标签可重命名、合并、删除，改动即时保存</div></div>' +
+      '<div class="sub">分类与标签都可重命名、合并、删除，改动即时保存</div></div>' +
       '<button class="btn icon ghost" data-close aria-label="关闭">' + ICON.x + '</button></div>' +
     '<div class="modal-body" id="mngBody">' + manageBodyHTML() + '</div>' +
     '<div class="modal-foot"><button class="btn ghost" data-close>关闭</button></div>';
@@ -4217,26 +4199,24 @@ function openManage(){
   paintManage();
 }
 
-/* 备用分类：平时不用，需要时手动加；不替代已锁定的八个主分类 */
+/* 分类管理：新增 / 改名 / 删除都自由，不再锁定 */
 function addCategory(name){
-  name = String(name || '').trim().slice(0, 24);
-  if (!name){ toast('请先输入分类名'); return; }
+  var raw = String(name || '').trim().slice(0, 24);
+  if (!raw){ toast('请先输入分类名'); return; }
+  name = normalizeCatName(raw);
   if (allCats().indexOf(name) >= 0){ toast('分类「' + name + '」已存在', { duration: 2000 }); return; }
   if (!state.cats) state.cats = [];
   state.cats.push(name);
   save();
   renderAll();
   paintManage();
-  toast('已新增备用分类「' + name + '」，编辑提示词时可选中');
+  toast('已新增分类「' + name + '」，编辑提示词时可选中');
 }
 
 function renameCategory(orig, next){
+  next = normalizeCatName(next);
   if (!next){ toast('分类名不能为空'); return; }
   if (next === orig){ toast('分类名没有变化', { duration: 1600 }); return; }
-  if (allCats().indexOf(next) < 0){
-    toast('只能改成现有分类名（等于合并）：' + allCats().join(' / '), { duration: 3200 });
-    return;
-  }
   var exists = allCats().indexOf(next) >= 0;
   var now = new Date().toISOString(), n = 0;
   state.prompts.forEach(function(p){
@@ -4251,7 +4231,26 @@ function renameCategory(orig, next){
   toast(exists ? '已合并到「' + next + '」，涉及 ' + n + ' 条' : '已重命名为「' + next + '」，涉及 ' + n + ' 条');
 }
 function dropCategory(orig){
-  toast('分类已锁定，不能删除「' + orig + '」；如果只是不想用它，把条目在编辑里改到别的分类即可', { duration: 3200 });
+  var cat = normalizeCatName(orig);
+  if (!state.prompts.some(function(p){ return p.category === cat; })){
+    // 空分类直接移除，不动任何条目
+    state.cats = (state.cats || []).filter(function(c){ return c !== cat; });
+    save();
+    renderAll();
+    paintManage();
+    toast('已删除空分类「' + cat + '」');
+    return;
+  }
+  var now = new Date().toISOString(), n = 0;
+  state.prompts.forEach(function(p){
+    if (p.category === cat){ p.category = FALLBACK_CAT; p.updatedAt = now; n++; }
+  });
+  state.cats = (state.cats || []).filter(function(c){ return c !== cat; });
+  if (state.filters.category === cat) state.filters.category = 'all';
+  save();
+  renderAll();
+  paintManage();
+  toast('已删除分类「' + cat + '」，' + n + ' 条移入「' + FALLBACK_CAT + '」');
 }
 function renameTag(orig, next){
   next = String(next || '').replace(/^#/, '').trim();
