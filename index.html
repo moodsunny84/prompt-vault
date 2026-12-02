@@ -523,6 +523,7 @@ aside::-webkit-scrollbar-thumb{background:var(--border-strong);border-radius:99p
     <main>
       <div class="listhead">
         <div class="res-meta">共 <b id="totalNum">0</b> 条 · 当前显示 <b id="shownNum">0</b> 条</div>
+        <div class="res-meta" id="gcountHint" style="display:none"></div>
         <div class="res-meta" id="sortHint"></div>
       </div>
       <div class="cards" id="cards"></div>
@@ -3538,11 +3539,12 @@ function copyText(text){
     }
   });
 }
-/* 复制计数：本机累计 + 预留全网计数接口
-   COUNT_API 留空则只用本机计数；接上后端后填地址即可切换为全网累计，
+/* 复制计数：本机累计 + 全网累计（Netlify 函数后端）
+   COUNT_API 留空则只用本机计数；填上后端地址即切换为全网累计，
    接口失败时静默降级，绝不影响复制本身 */
-var COUNT_API = '';
+var COUNT_API = 'https://prompt-vault-count.netlify.app/api/count';
 var RO_COUNT_KEY = 'pv_ro_counts';
+var GCOUNT = { ok: false, total: 0, items: {} };
 function roCounts(){
   try { return JSON.parse(localStorage.getItem(RO_COUNT_KEY) || '{}') || {}; } catch(e){ return {}; }
 }
@@ -3553,18 +3555,64 @@ function roBump(id){
   return m[id];
 }
 function copyCountOf(p){
-  if (READONLY || LOCAL_STORE) return roGetCount(p.id);
+  if (READONLY || LOCAL_STORE){
+    if (GCOUNT.ok) return Number(GCOUNT.items[p.id]) || 0;
+    return roGetCount(p.id);
+  }
   return Number(p.copyCount) || 0;
 }
 function roGetCount(id){
   var m = roCounts();
   return Number(m[id]) || 0;
 }
+function fmtNum(n){
+  n = Number(n) || 0;
+  return n.toLocaleString('zh-CN');
+}
+function paintGlobalCount(){
+  var box = document.getElementById('gcountHint');
+  if (!box) return;
+  if (!GCOUNT.ok){ box.style.display = 'none'; return; }
+  box.style.display = '';
+  box.innerHTML = '全网累计复制 <b>' + fmtNum(GCOUNT.total) + '</b> 次';
+}
+function loadCounts(){
+  if (!COUNT_API || !READONLY) return;
+  fetch(COUNT_API + '?t=' + Date.now(), { cache: 'no-store' })
+    .then(function(r){ return r.json(); })
+    .then(function(d){
+      if (!d || !d.ok) return;
+      GCOUNT.ok = true;
+      GCOUNT.total = Number(d.total) || 0;
+      GCOUNT.items = d.items || {};
+      paintGlobalCount();
+      renderList();
+    })
+    .catch(function(){});
+}
 function reportCopy(id){
   if (!COUNT_API) return;
   try {
-    fetch(COUNT_API + (COUNT_API.indexOf('?') > -1 ? '&' : '?') + 'id=' + encodeURIComponent(id),
-      { method: 'POST', mode: 'cors', keepalive: true }).catch(function(){});
+    fetch(COUNT_API, {
+      method: 'POST',
+      mode: 'cors',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ key: id }),
+      keepalive: true
+    })
+      .then(function(r){ return r.json(); })
+      .then(function(d){
+        if (!d || !d.ok) return;
+        GCOUNT.ok = true;
+        GCOUNT.total = Number(d.total) || 0;
+        GCOUNT.items[id] = Number(d.n) || 0;
+        paintGlobalCount();
+        var c = document.getElementById('copy-n-' + id);
+        if (c) c.textContent = copyCountOf({ id: id });
+        var d0 = document.getElementById('d-copycount');
+        if (d0) d0.textContent = copyCountOf({ id: id });
+      })
+      .catch(function(){});
   } catch(e){}
 }
 
@@ -3574,8 +3622,9 @@ function doCopy(id){
   copyText(p.body).then(function(ok){
     if (!ok){ toast('复制失败，请在详情里手动选择文本'); return; }
     if (READONLY){   // 访客复制：累计到本机，并上报全网计数（若已接入）
-      var n = roBump(p.id);
+      roBump(p.id);
       reportCopy(p.id);
+      var n = copyCountOf(p);
       var c = document.getElementById('copy-n-' + p.id);
       if (c) c.textContent = n;
       var w = document.getElementById('copy-wrap-' + p.id);
@@ -4468,6 +4517,7 @@ function loadDiskData(cb){
     setReadonlyUI();
     state.prompts = seedData();
     renderAll();
+    loadCounts();
     loadRemoteData(function(remote){
       if (remote && remote.length){
         state.prompts = remote;
