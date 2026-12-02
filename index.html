@@ -4604,9 +4604,24 @@ function loadDiskData(cb){
   }
 })();
 
-/* 供排行榜等外部脚本调用的入口 */
-window.openDetail = openDetail;
-window.loadCounts = loadCounts;
+/* 复制排行榜：点条目看详情 / 手动刷新 */
+(function(){
+  var box = document.getElementById('rankBox');
+  if (box){
+    box.addEventListener('click', function(e){
+      var row = e.target.closest('[data-rank-id]');
+      if (!row) return;
+      openDetail(row.getAttribute('data-rank-id'));
+    });
+  }
+  var rb = document.getElementById('btnRankRefresh');
+  if (rb){
+    rb.addEventListener('click', function(){
+      loadCounts();
+      setTimeout(function(){ toast('已刷新排行', { duration: 1400 }); }, 600);
+    });
+  }
+})();
 
 })();
 
@@ -4638,26 +4653,7 @@ window.loadCounts = loadCounts;
   });
 })();
 
-/* ================= 复制排行榜：点击条目看详情 / 手动刷新 ================= */
-(function () {
-  var box = document.getElementById('rankBox');
-  var btn = document.getElementById('btnRankRefresh');
-  if (box){
-    box.addEventListener('click', function (e) {
-      var row = e.target.closest ? e.target.closest('[data-rank-id]') : null;
-      if (!row) return;
-      var id = row.getAttribute('data-rank-id');
-      if (typeof openDetail === 'function') openDetail(id);
-    });
-  }
-  if (btn){
-    btn.addEventListener('click', function () {
-      btn.disabled = true;
-      try { loadCounts(); } catch (e) {}
-      setTimeout(function () { btn.disabled = false; }, 800);
-    });
-  }
-})();
+/* ================= 复制排行榜外部联动已并入主脚本 ================= */
 </script>
 
 </body>
