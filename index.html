@@ -3380,6 +3380,15 @@ function renderStats(){
     catMap[p.category] = (catMap[p.category] || 0) + 1;
     if (!top || p.copyCount > top.copyCount) { if (p.copyCount > 0) top = p; }
   });
+  // 接入全网计数后，累计与最常复用都以全网数据为准
+  if (GCOUNT.ok){
+    copyTotal = GCOUNT.total;
+    var bestN = 0;
+    Object.keys(GCOUNT.items).forEach(function(k){
+      var n = Number(GCOUNT.items[k]) || 0;
+      if (n > bestN){ bestN = n; top = getPrompt(k) || top; }
+    });
+  }
   var arr = Object.keys(catMap).map(function(k){ return [k, catMap[k]]; }).sort(function(a, b){ return b[1] - a[1]; });
   var max = arr.length ? arr[0][1] : 1;
 
@@ -3396,7 +3405,7 @@ function renderStats(){
     '<div class="kpis">' +
       '<div class="kpi"><b>' + total + '</b><span>全部提示词</span></div>' +
       '<div class="kpi"><b>' + (READONLY ? arr.length : fav) + '</b><span>' + (READONLY ? '分类数量' : '已收藏') + '</span></div>' +
-      '<div class="kpi"><b>' + Object.keys(tagSet).length + '</b><span>标签种类</span></div>' +
+      '<div class="kpi"><b>' + (total ? (copyTotal / total).toFixed(1) : '0.0') + '</b><span>平均复用</span></div>' +
       '<div class="kpi"><b>' + copyTotal + '</b><span>累计复制</span></div>' +
     '</div>' +
     '<div class="dist-title">分类分布</div>' +
