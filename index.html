@@ -3373,12 +3373,13 @@ function renderStats(){
   var fav = 0, copyTotal = 0, tagSet = {};
   var catMap = {};
   var top = null;
+  var topN = 0;
   state.prompts.forEach(function(p){
     if (p.favorite) fav++;
     copyTotal += p.copyCount;
     p.tags.forEach(function(t){ tagSet[t.toLowerCase()] = 1; });
     catMap[p.category] = (catMap[p.category] || 0) + 1;
-    if (!top || p.copyCount > top.copyCount) { if (p.copyCount > 0) top = p; }
+    if (!top || p.copyCount > top.copyCount) { if (p.copyCount > 0) { top = p; topN = p.copyCount; } }
   });
   // 接入全网计数后，累计与最常复用都以全网数据为准
   if (GCOUNT.ok){
@@ -3388,6 +3389,7 @@ function renderStats(){
       var n = Number(GCOUNT.items[k]) || 0;
       if (n > bestN){ bestN = n; top = getPrompt(k) || top; }
     });
+    if (bestN > 0) topN = bestN;
   }
   var arr = Object.keys(catMap).map(function(k){ return [k, catMap[k]]; }).sort(function(a, b){ return b[1] - a[1]; });
   var max = arr.length ? arr[0][1] : 1;
@@ -3410,7 +3412,7 @@ function renderStats(){
     '</div>' +
     '<div class="dist-title">分类分布</div>' +
     '<div class="dist">' + (rows || '<span style="font-size:12px;color:var(--muted)">暂无数据</span>') + '</div>' +
-    (top ? '<div class="top-used">最常复用：<b>' + escHTML(truncate(top.title, 14)) + '</b>（' + top.copyCount + ' 次）</div>' : '');
+    (top ? '<div class="top-used">最常复用：<b>' + escHTML(truncate(top.title, 14)) + '</b>（' + topN + ' 次）</div>' : '');
 }
 
 /* ================= 渲染：卡片 ================= */
