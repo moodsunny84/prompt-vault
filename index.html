@@ -6345,6 +6345,22 @@ function syncFavState(){
   var m = roFavs(), list = state.prompts || [];
   for (var i = 0; i < list.length; i++) list[i].favorite = !!m[list[i].id];
 }
+/* 线上「只看收藏 / 收藏置顶」开关也记在当前浏览器，刷新后保持原状 */
+var RO_UI_KEY = 'pv_ro_ui';
+function roUi(){
+  try { return JSON.parse(localStorage.getItem(RO_UI_KEY) || '{}') || {}; } catch(e){ return {}; }
+}
+function roUiSet(k, v){
+  var m = roUi();
+  m[k] = v;
+  try { localStorage.setItem(RO_UI_KEY, JSON.stringify(m)); } catch(e){}
+}
+function restoreRoUi(){
+  if (!READONLY) return;
+  var m = roUi();
+  state.filters.favOnly = !!m.favOnly;
+  state.pinFav = !!m.pinFav;
+}
 function fmtNum(n){
   n = Number(n) || 0;
   return n.toLocaleString('zh-CN');
@@ -7273,6 +7289,7 @@ el.statsBox.addEventListener('click', function(e){
 document.getElementById('btnFlow').addEventListener('click', function(){ openFlows(); });
 el.favOnly.addEventListener('change', function(){
   state.filters.favOnly = el.favOnly.checked;
+  if (READONLY) roUiSet('favOnly', state.filters.favOnly);
   renderList();
 });
 el.sortSel.addEventListener('change', function(){
@@ -7282,6 +7299,7 @@ el.sortSel.addEventListener('change', function(){
 });
 el.pinFav.addEventListener('change', function(){
   state.pinFav = el.pinFav.checked;
+  if (READONLY) roUiSet('pinFav', state.pinFav);
   save();
   renderList();
 });
@@ -7428,6 +7446,7 @@ document.addEventListener('keydown', function(e){
 
 /* ================= 只读浏览（对外分享） ================= */
 function setReadonlyUI(){
+  restoreRoUi();
   var badge = document.getElementById('roBadge');
   if (badge) badge.hidden = false;
   ['btnNew', 'btnImport', 'btnExport', 'btnManage'].forEach(function(id){
