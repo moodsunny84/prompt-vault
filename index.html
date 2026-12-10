@@ -6083,7 +6083,7 @@ function renderStats(){
   el.statsBox.innerHTML =
     '<div class="kpis">' +
       '<div class="kpi"><b>' + total + '</b><span>全部提示词</span></div>' +
-      '<div class="kpi"><b>' + (READONLY ? arr.length : fav) + '</b><span>' + (READONLY ? '分类数量' : '已收藏') + '</span></div>' +
+      '<div class="kpi"><b>' + fav + '</b><span>已收藏</span></div>' +
       '<div class="kpi"><b>' + (total ? (copyTotal / total).toFixed(1) : '0.0') + '</b><span>平均复用</span></div>' +
       '<div class="kpi"><b>' + copyTotal + '</b><span>累计复制</span></div>' +
     '</div>' +
@@ -6135,7 +6135,7 @@ function cardHTML(p, q, meta){
       catBadgeHTML(p) +
       '<span class="card-tags">' +
         toolBadges(p) +
-        (READONLY ? '' : '<button class="star' + (p.favorite ? ' on' : '') + '" data-act="fav" title="' + (p.favorite ? '取消收藏' : '收藏') + '" aria-label="收藏">' + (p.favorite ? ICON.starFill : ICON.star) + '</button>') +
+        '<button class="star' + (p.favorite ? ' on' : '') + '" data-act="fav" title="' + (p.favorite ? '取消收藏' : '收藏') + '" aria-label="收藏">' + (p.favorite ? ICON.starFill : ICON.star) + '</button>' +
       '</span>' +
     '</div>' +
     '<h3>' + hl(p.title, q) + '</h3>' +
@@ -6256,6 +6256,7 @@ function renderRecent(){
   }).join('');
 }
 function renderAll(){
+  syncFavState();
   renderFilters();
   renderStats();
   renderList();
@@ -6326,6 +6327,23 @@ function copyCountOf(p){
 function roGetCount(id){
   var m = roCounts();
   return Number(m[id]) || 0;
+}
+/* 只读模式（线上）收藏：静态站点没有后端，收藏存在当前浏览器的 localStorage，
+   按提示词 id 记住；换浏览器或清缓存会丢，不会写回站长数据 */
+var RO_FAV_KEY = 'pv_ro_favs';
+function roFavs(){
+  try { return JSON.parse(localStorage.getItem(RO_FAV_KEY) || '{}') || {}; } catch(e){ return {}; }
+}
+function roFavGet(id){ var m = roFavs(); return !!m[id]; }
+function roFavSet(id, on){
+  var m = roFavs();
+  if (on) m[id] = 1; else delete m[id];
+  try { localStorage.setItem(RO_FAV_KEY, JSON.stringify(m)); } catch(e){}
+}
+function syncFavState(){
+  if (!READONLY) return;
+  var m = roFavs(), list = state.prompts || [];
+  for (var i = 0; i < list.length; i++) list[i].favorite = !!m[list[i].id];
 }
 function fmtNum(n){
   n = Number(n) || 0;
@@ -6617,6 +6635,7 @@ function openDetail(id, keepNav){
     '<div class="modal-foot">' +
       navHTML +
       '<button class="btn ghost" data-close>关闭</button>' +
+      (READONLY ? '<button class="btn" data-detail-fav title="收藏保存在当前浏览器">' + (p.favorite ? '已收藏 ★' : '收藏') + '</button>' : '') +
       (READONLY ? '' : '<button class="btn" data-detail-edit>编辑</button>') +
       '<button class="btn primary" data-detail-copy>' + ICON.copy + '<span style="margin-left:2px">复制提示词</span></button>' +
     '</div>',
@@ -6628,6 +6647,12 @@ function openDetail(id, keepNav){
       if (hb) hb.onclick = function(){ openHistory(id); };
       var ed = m.querySelector('[data-detail-edit]');
       if (ed) ed.onclick = function(){ closeModal(); setTimeout(function(){ openEditor(id); }, 60); };
+      var df = m.querySelector('[data-detail-fav]');
+      if (df) df.onclick = function(){
+        toggleFav(id);
+        var cur = getPrompt(id);
+        df.innerHTML = (cur && cur.favorite) ? '已收藏 ★' : '收藏';
+      };
       var pv = m.querySelector('[data-nav="prev"]');
       if (pv) pv.onclick = function(){ navDetail(-1); };
       var nx = m.querySelector('[data-nav="next"]');
@@ -6816,6 +6841,14 @@ function removePrompt(id){
 function toggleFav(id){
   var p = getPrompt(id);
   if (!p) return;
+  if (READONLY){
+    var on = !roFavGet(id);
+    roFavSet(id, on);
+    p.favorite = on;
+    renderAll();
+    toast(on ? '已收藏（存在当前浏览器）' : '已取消收藏', { duration: 1600 });
+    return;
+  }
   p.favorite = !p.favorite;
   save();
   renderAll();
@@ -7401,8 +7434,17 @@ function setReadonlyUI(){
     var b = document.getElementById(id);
     if (b) b.hidden = true;
   });
-  var sw = document.querySelector('.switches');   // 收藏类开关对访客无意义
-  if (sw) sw.hidden = true;
+  var sw = document.querySelector('.switches');   // 线上收藏只存本机，但仍可用「只看收藏 / 收藏置顶」
+  if (sw){
+    sw.hidden = false;
+    if (!sw.parentNode.querySelector('.fav-tip')){
+      var tip = document.createElement('div');
+      tip.className = 'fav-tip';
+      tip.style.cssText = 'font-size:11px;line-height:1.5;color:var(--muted,#8a94a6);margin:2px 0 6px';
+      tip.textContent = '线上收藏只保存在当前浏览器，换设备或清缓存会丢';
+      sw.parentNode.insertBefore(tip, sw.nextSibling);
+    }
+  }
   document.documentElement.setAttribute('data-readonly', '1');
 }
 
