@@ -636,6 +636,11 @@ aside::-webkit-scrollbar-thumb{background:var(--border-strong);border-radius:99p
             <span>收藏置顶</span>
           </label>
         </div>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;margin:-2px 0 8px">
+          <button class="linkbtn" id="btnFavExport" type="button">备份收藏到本机</button>
+          <button class="linkbtn" id="btnFavImport" type="button">从本机恢复</button>
+          <input type="file" id="favFile" accept="application/json,.json" hidden>
+        </div>
         <div class="sub-label">排序</div>
         <select class="sel" id="sortSel">
           <option value="updated_desc">最近更新</option>
@@ -6361,6 +6366,52 @@ function restoreRoUi(){
   state.filters.favOnly = !!m.favOnly;
   state.pinFav = !!m.pinFav;
 }
+/* 收藏备份：把收藏 id 清单存成 JSON 落到本机；需要时再读回来合并 */
+function favIdList(){
+  var out = [];
+  (state.prompts || []).forEach(function(p){ if (p.favorite) out.push(p.id); });
+  return out;
+}
+function exportFavBackup(){
+  var ids = favIdList();
+  if (!ids.length){ toast('当前没有收藏，先点卡片右上角的星标'); return; }
+  var payload = {
+    app: 'PromptVault',
+    type: 'favorites',
+    version: 1,
+    exportedAt: new Date().toISOString(),
+    count: ids.length,
+    ids: ids,
+    ui: { favOnly: !!state.filters.favOnly, pinFav: !!state.pinFav }
+  };
+  download(JSON.stringify(payload, null, 2), '收藏备份-' + dateStamp() + '.json', 'application/json;charset=utf-8');
+  toast('已导出 ' + ids.length + ' 条收藏，文件在下载目录');
+}
+function importFavBackup(text){
+  var data;
+  try { data = JSON.parse(text); } catch(e){ toast('恢复失败：文件不是有效的 JSON'); return; }
+  var ids = (data && Array.isArray(data.ids)) ? data.ids : (Array.isArray(data) ? data : null);
+  if (!ids || !ids.length){ toast('恢复失败：文件里没有收藏记录'); return; }
+  var known = {};
+  (state.prompts || []).forEach(function(p){ known[p.id] = 1; });
+  var n = 0, lost = 0;
+  ids.forEach(function(id){
+    if (!known[id]){ lost++; return; }
+    n++;
+    if (READONLY) roFavSet(id, true);
+    else { var p = getPrompt(id); if (p) p.favorite = true; }
+  });
+  if (READONLY && data.ui){
+    if (typeof data.ui.favOnly === 'boolean'){ state.filters.favOnly = data.ui.favOnly; roUiSet('favOnly', data.ui.favOnly); }
+    if (typeof data.ui.pinFav === 'boolean'){ state.pinFav = data.ui.pinFav; roUiSet('pinFav', data.ui.pinFav); }
+  } else if (!READONLY && data.ui){
+    if (typeof data.ui.favOnly === 'boolean') state.filters.favOnly = data.ui.favOnly;
+    if (typeof data.ui.pinFav === 'boolean') state.pinFav = data.ui.pinFav;
+  }
+  if (!READONLY) save();
+  renderAll();
+  toast('已恢复 ' + n + ' 条收藏' + (lost ? '，' + lost + ' 条不在当前库中已跳过' : ''), { duration: 2600 });
+}
 function fmtNum(n){
   n = Number(n) || 0;
   return n.toLocaleString('zh-CN');
@@ -7287,6 +7338,17 @@ el.statsBox.addEventListener('click', function(e){
   renderList();
 });
 document.getElementById('btnFlow').addEventListener('click', function(){ openFlows(); });
+document.getElementById('btnFavExport').addEventListener('click', function(){ exportFavBackup(); });
+document.getElementById('btnFavImport').addEventListener('click', function(){ document.getElementById('favFile').click(); });
+document.getElementById('favFile').addEventListener('change', function(e){
+  var f = e.target.files && e.target.files[0];
+  if (!f) return;
+  var rd = new FileReader();
+  rd.onload = function(){ importFavBackup(String(rd.result || '')); };
+  rd.onerror = function(){ toast('文件读取失败'); };
+  rd.readAsText(f, 'utf-8');
+  e.target.value = '';
+});
 el.favOnly.addEventListener('change', function(){
   state.filters.favOnly = el.favOnly.checked;
   if (READONLY) roUiSet('favOnly', state.filters.favOnly);
@@ -7460,7 +7522,7 @@ function setReadonlyUI(){
       var tip = document.createElement('div');
       tip.className = 'fav-tip';
       tip.style.cssText = 'font-size:11px;line-height:1.5;color:var(--muted,#8a94a6);margin:2px 0 6px';
-      tip.textContent = '线上收藏只保存在当前浏览器，换设备或清缓存会丢';
+      tip.textContent = '线上收藏只保存在当前浏览器，换设备或清缓存会丢；点下方「备份收藏到本机」可存成 JSON 文件';
       sw.parentNode.insertBefore(tip, sw.nextSibling);
     }
   }
