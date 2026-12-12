@@ -138,6 +138,8 @@ aside::-webkit-scrollbar-thumb{background:var(--border-strong);border-radius:99p
 .chip.on{background:var(--accent-soft);border-color:var(--accent);color:var(--accent);font-weight:600}
 .chip .n{opacity:.5;font-size:11px;font-variant-numeric:tabular-nums}
 .chip.on .n{opacity:.8}
+.chip-sub{margin-left:14px;padding:3px 9px;font-size:11.5px;color:var(--muted);background:var(--surface)}
+.chip-sub .n{font-size:10.5px}
 
 /* 标签折叠区：三列网格，折叠时正好 3+3 两行 */
 .tag-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
@@ -225,6 +227,7 @@ aside::-webkit-scrollbar-thumb{background:var(--border-strong);border-radius:99p
   color:hsl(var(--h,255) 62% 40%);background:hsl(var(--h,255) 80% 95%);
 }
 [data-theme="dark"] .cat{color:hsl(var(--h,255) 78% 78%);background:hsl(var(--h,255) 40% 18%)}
+.cat-sub{font-weight:500;color:var(--muted);background:var(--surface-2);border:1px solid var(--border)}
 /* 适配工具徽章：只在标了工具时出现，通用结构型不标 */
 .card-tags{display:flex;align-items:center;gap:6px;flex:none;min-width:0}
 .tool-badge{
@@ -767,6 +770,26 @@ function usedCats(){
 function allCats(){
   return sortCats(cleanCats((state.cats || []).concat(usedCats())));
 }
+/* 某个主分类下实际在用的子目录（从条目里自动汇总） */
+function usedSubs(cat){
+  var set = {};
+  state.prompts.forEach(function(p){
+    if (p.category === cat && p.sub) set[p.sub] = 1;
+  });
+  return Object.keys(set).sort(function(a,b){ return a.localeCompare(b, 'zh-Hans-CN'); });
+}
+/* 某个主分类下可用的子目录：人工清单 ∪ 条目在用清单，去重保序 */
+function subsForCat(cat){
+  var raw = (state.subs && state.subs[cat]) || [];
+  var manual = Array.isArray(raw) ? raw : Object.keys(raw);
+  var out = [], seen = {};
+  manual.concat(usedSubs(cat)).forEach(function(s){
+    s = String(s || '').trim().slice(0, 24);
+    if (!s || seen[s]) return;
+    seen[s] = 1; out.push(s);
+  });
+  return out;
+}
 
 function registerCat(name){
   name = normalizeCatName(name);
@@ -870,12 +893,13 @@ var state = {
   deleted: [],            // 墓碑：记下被删条目的编号与指纹，避免下次同步时又被补回来
   trash: [],              // 回收站：最近删掉的条目（可恢复）
   flows: [],              // 工作流：把几条提示词串成一套按顺序执行
-  filters: { q:'', category:'all', tags:[], favOnly:false, scene:'all' },
+  filters: { q:'', category:'all', sub:'all', tags:[], favOnly:false, scene:'all' },
   sort: 'updated_desc',
   pinFav: false,
   tagExpand: false,
   smart: true,
-  cats: []                // 人工维护的分类清单（其余从条目里自动汇总）
+  cats: [],               // 人工维护的分类清单（其余从条目里自动汇总）
+  subs: {}                // 人工维护的子目录清单：{ 主分类: [子目录,...] }，条目里在用的子目录会自动并入
 };
 
 /* ================= DOM ================= */
@@ -914,6 +938,7 @@ function normalize(p){
     id: safeId(p.id),
     title: String(p.title || '未命名提示词').slice(0, 120),
     category: lockCat(p.category),
+    sub: String(p.sub || '').trim().slice(0, 24),
     tags: tags,
     scenario: String(p.scenario || p.usage || '').slice(0, 400),
     tool: String(p.tool || '').slice(0, 40),
@@ -970,7 +995,7 @@ function packData(){
     deleted: state.deleted,
     trash: (state.trash || []).slice(-200),
     flows: state.flows || [],
-    settings: { sort: state.sort, pinFav: state.pinFav, cats: state.cats }
+    settings: { sort: state.sort, pinFav: state.pinFav, cats: state.cats, subs: state.subs || {} }
   };
 }
 
@@ -1031,6 +1056,7 @@ function load(){
       if (data.settings.sort) state.sort = data.settings.sort;
       state.pinFav = !!data.settings.pinFav;
       if (Array.isArray(data.settings.cats)) state.cats = cleanCats(data.settings.cats);
+      if (data.settings.subs && typeof data.settings.subs === 'object') state.subs = data.settings.subs;
     }
     if (data && Array.isArray(data.deleted)) state.deleted = data.deleted;
     if (data && Array.isArray(data.trash)) state.trash = data.trash;
@@ -6190,6 +6216,7 @@ function visibleList(){
   var q = (f.q || '').trim().toLowerCase();
   var list = state.prompts.filter(function(p){
     if (f.category !== 'all' && p.category !== f.category) return false;
+    if (f.sub && f.sub !== 'all' && p.sub !== f.sub) return false;
     if (f.scene && f.scene !== 'all' && sceneOf(p) !== f.scene) return false;
     if (f.favOnly && !p.favorite) return false;
     if (f.tags.length && !f.tags.some(function(t){ return p.tags.indexOf(t) >= 0; })) return false;
@@ -6374,14 +6401,28 @@ function smartSearch(q){
 
 /* ================= 渲染：筛选面板 ================= */
 function renderFilters(){
-  // 分类
-  var catMap = {};
-  state.prompts.forEach(function(p){ catMap[p.category] = (catMap[p.category] || 0) + 1; });
+  // 分类 + 子目录计数
+  var catMap = {}, subMap = {};
+  state.prompts.forEach(function(p){
+    catMap[p.category] = (catMap[p.category] || 0) + 1;
+    if (p.sub){
+      if (!subMap[p.category]) subMap[p.category] = {};
+      subMap[p.category][p.sub] = (subMap[p.category][p.sub] || 0) + 1;
+    }
+  });
   var cats = allCats();
-  var html = '<button class="chip' + (state.filters.category === 'all' ? ' on' : '') + '" data-cat="all">全部 <span class="n">' + state.prompts.length + '</span></button>';
-  html += cats.map(function(c){
-    return '<button class="chip' + (state.filters.category === c ? ' on' : '') + '" data-cat="' + escHTML(c) + '">' + escHTML(c) + ' <span class="n">' + (catMap[c] || 0) + '</span></button>';
-  }).join('');
+  var activeCat = state.filters.category;
+  var html = '<button class="chip' + (activeCat === 'all' ? ' on' : '') + '" data-cat="all">全部 <span class="n">' + state.prompts.length + '</span></button>';
+  cats.forEach(function(c){
+    var on = activeCat === c;
+    html += '<button class="chip' + (on ? ' on' : '') + '" data-cat="' + escHTML(c) + '">' + escHTML(c) + ' <span class="n">' + (catMap[c] || 0) + '</span></button>';
+    if (on){
+      subsForCat(c).forEach(function(s){
+        var son = state.filters.sub === s;
+        html += '<button class="chip chip-sub' + (son ? ' on' : '') + '" data-cat="' + escHTML(c) + '" data-sub="' + escHTML(s) + '">'+ escHTML(s) + ' <span class="n">' + ((subMap[c] && subMap[c][s]) || 0) + '</span></button>';
+      });
+    }
+  });
   if (!cats.length) html += '<span class="hint" style="font-size:12px;color:var(--muted)">暂无分类</span>';
   el.catChips.innerHTML = html;
 
@@ -6550,8 +6591,11 @@ function toolBadges(p){
   }).join('');
 }
 function catBadgeHTML(p){
-  if (p.category === '新增') return '<span class="cat cat-review">新增</span>';
-  return '<span class="cat" style="--h:' + hue(p.category) + '">' + escHTML(p.category) + '</span>';
+  var cat = p.category === '新增'
+    ? '<span class="cat cat-review">新增</span>'
+    : '<span class="cat" style="--h:' + hue(p.category) + '">' + escHTML(p.category) + '</span>';
+  if (p.sub) cat += ' <span class="cat cat-sub">' + escHTML(p.sub) + '</span>';
+  return cat;
 }
 function cardHTML(p, q, meta){
   var body = p.body || '（暂无正文）';
@@ -7163,11 +7207,11 @@ function openEditor(id){
   var p = id ? getPrompt(id) : null;
   var isNew = !p;
   var d = p ? {
-    title: p.title, category: p.category, tags: p.tags.slice(),
+    title: p.title, category: p.category, sub: p.sub || '', tags: p.tags.slice(),
     scenario: p.scenario, tool: p.tool || '', scene: p.scene || '', body: p.body, note: p.note, favorite: p.favorite
   } : {
     title: '', category: (state.filters.category !== 'all' ? state.filters.category : ''),
-    tags: [], scenario: '', tool: '', scene: '', body: '', note: '', favorite: false
+    sub: '', tags: [], scenario: '', tool: '', scene: '', body: '', note: '', favorite: false
   };
 
   openModal(
@@ -7183,6 +7227,9 @@ function openEditor(id){
         '<div class="field"><label>分类</label>' +
           '<select class="sel" id="f-category" style="width:100%"></select>' +
           '<div class="hint" style="margin-top:4px">分类可在侧栏「管理」里新增或改名</div></div>' +
+        '<div class="field"><label>子目录</label>' +
+          '<select class="sel" id="f-sub" style="width:100%"></select>' +
+          '<div class="hint" style="margin-top:4px">只归到一个子目录；留空则放在主分类下，通用收集条目可不选</div></div>' +
         '<div class="field"><label>标签</label>' +
           '<input class="f-input" id="f-tags" placeholder="用逗号分隔，如：会议,纪要,结构化">' +
           '<div class="tag-preview" id="tagPreview"></div></div>' +
@@ -7210,6 +7257,7 @@ function openEditor(id){
     function(m){
       var fTitle = m.querySelector('#f-title');
       var fCat = m.querySelector('#f-category');
+      var fSub = m.querySelector('#f-sub');
       var fTags = m.querySelector('#f-tags');
       var fTool = m.querySelector('#f-tool');
       var fScene = m.querySelector('#f-scene');
@@ -7227,6 +7275,16 @@ function openEditor(id){
         return '<option value="' + escHTML(c) + '">' + escHTML(c) + '</option>';
       }).join('');
       fCat.value = (d.category && catList.indexOf(d.category) >= 0) ? d.category : (catList[0] || '创业经营');
+      function fillSubs(){
+        var subs = subsForCat(fCat.value);
+        var opts = ['<option value="">（不指定）</option>'].concat(subs.map(function(s){
+          return '<option value="' + escHTML(s) + '">' + escHTML(s) + '</option>';
+        }));
+        fSub.innerHTML = opts.join('');
+        fSub.value = (d.sub && subs.indexOf(d.sub) >= 0) ? d.sub : '';
+      }
+      fillSubs();
+      fCat.addEventListener('change', fillSubs);
       fTags.value = d.tags.join(', ');
       fTool.value = d.tool;
       fScene.innerHTML = '<option value="">（不指定）</option>' +
@@ -7260,6 +7318,7 @@ function openEditor(id){
         var payload = {
           title: title,
           category: fCat.value.trim() || '创业经营',
+          sub: fSub.value.trim(),
           tags: parseTags(fTags.value),
           scenario: fSc.value.trim(),
           tool: fTool.value.trim().slice(0, 40),
@@ -7284,6 +7343,11 @@ function openEditor(id){
           newId = np.id;
         }
         registerCat(payload.category);
+        // 自动并入新用到的子目录到清单（去重保序）
+        if (payload.sub){
+          if (!Array.isArray(state.subs[payload.category])) state.subs[payload.category] = [];
+          if (state.subs[payload.category].indexOf(payload.sub) < 0) state.subs[payload.category].push(payload.sub);
+        }
         if (!save()) return;
         closeModal();
         renderAll();
@@ -7695,7 +7759,16 @@ el.catChips.addEventListener('click', function(e){
   var b = e.target.closest('[data-cat]');
   if (!b) return;
   var c = b.getAttribute('data-cat');
-  state.filters.category = c;
+  var s = b.getAttribute('data-sub');
+  if (s){
+    // 子目录：保持主分类，切换子目录（再点一次取消该子目录）
+    state.filters.category = c;
+    state.filters.sub = (state.filters.sub === s ? 'all' : s);
+  } else {
+    // 主分类：切换分类并清空子目录
+    state.filters.category = c;
+    state.filters.sub = 'all';
+  }
   renderFilters();
   renderList();
 });
@@ -8010,6 +8083,7 @@ function loadDiskData(cb){
         if (pack.settings.sort) state.sort = pack.settings.sort;
         state.pinFav = !!pack.settings.pinFav;
         if (Array.isArray(pack.settings.cats)) state.cats = cleanCats(pack.settings.cats);
+        if (pack.settings.subs && typeof pack.settings.subs === 'object') state.subs = pack.settings.subs;
       }
       state.prompts = pack.prompts.map(normalize);
       state.deleted = Array.isArray(pack.deleted) ? pack.deleted : [];
