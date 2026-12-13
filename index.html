@@ -899,7 +899,8 @@ var state = {
   tagExpand: false,
   smart: true,
   cats: [],               // 人工维护的分类清单（其余从条目里自动汇总）
-  subs: {}                // 人工维护的子目录清单：{ 主分类: [子目录,...] }，条目里在用的子目录会自动并入
+  subs: {},               // 人工维护的子目录清单：{ 主分类: [子目录,...] }，条目里在用的子目录会自动并入
+  diskBase: null          // 最近一次从磁盘读到的 updatedAt：null=还没读到，''=磁盘上还没有数据
 };
 
 /* ================= DOM ================= */
@@ -991,6 +992,7 @@ function packData(){
   return {
     version: 1,
     updatedAt: new Date().toISOString(),
+    baseUpdatedAt: (state.diskBase === null ? null : state.diskBase),
     prompts: state.prompts,
     deleted: state.deleted,
     trash: (state.trash || []).slice(-200),
@@ -1022,19 +1024,86 @@ function pushToDisk(pack){
     saveTimer = null;
     var body = savePending;
     savePending = null;
-    try {
-      fetch('/api/data', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(body)
-      }).then(function(r){
-        if (!r.ok) throw new Error('HTTP ' + r.status);
-        setSyncState(true);
-      }).catch(function(){
-        setSyncState(false);
-      });
-    } catch(e){ setSyncState(false); }
+    postPack(body, false);
   }, 300);
+}
+
+/* 真正发请求。force=true 时跳过版本校验，强行用页面数据覆盖磁盘 */
+function postPack(pack, force){
+  try {
+    if (force){
+      pack.force = true;
+      pack.baseUpdatedAt = null;
+    }
+    fetch('/api/data', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(pack)
+    }).then(function(r){
+      if (r.status === 409){
+        return r.json().then(function(j){ handleSaveConflict(j); }, function(){ setSyncState(false); });
+      }
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      return r.json().then(function(j){
+        if (j && typeof j.updatedAt === 'string') state.diskBase = j.updatedAt;
+        setSyncState(true);
+      });
+    }).catch(function(){
+      setSyncState(false);
+    });
+  } catch(e){ setSyncState(false); }
+}
+
+/* 保存被磁盘版本挡下：磁盘上有页面不知道的新内容，先停下来让人决定，绝不静默覆盖 */
+var conflictOpen = false;
+function handleSaveConflict(info){
+  setSyncState(false);
+  if (conflictOpen) return;
+  conflictOpen = true;
+  var diskCount = (info && info.diskCount) || 0;
+  var pageCount = (info && info.pageCount) || state.prompts.length;
+  var stalePage = info && info.conflict === 'stale-page';
+  var why = stalePage
+    ? '这个页面是很早以前打开的旧版本，浏览器里还是旧数据。现在保存，会把磁盘上更新的内容整个覆盖掉。'
+    : '磁盘上的数据已经被更新过（磁盘 ' + diskCount + ' 条，页面 ' + pageCount + ' 条），页面这一份已经过期。现在保存，会把磁盘上更新的内容整个覆盖掉。';
+  function dismiss(){
+    conflictOpen = false;
+    closeModal();
+  }
+  openModal(
+    '<div class="modal-head"><div><h2>保存被拦下：数据版本不一致</h2><div class="sub">磁盘上有新内容，页面这份是旧的</div></div>' +
+      '<button class="btn icon ghost" data-close aria-label="关闭">' + ICON.x + '</button></div>' +
+    '<div class="modal-body">' +
+      '<p style="margin:0 0 10px;line-height:1.9">' + why + '</p>' +
+      '<p style="margin:0;font-size:13px;line-height:1.85;color:var(--muted)">推荐先刷新页面，看磁盘上的最新内容再改。只有确认页面这份才是全的，才选强制覆盖。</p>' +
+    '</div>' +
+    '<div class="modal-foot"><button class="btn ghost" id="cfKeep">先不存</button>' +
+      '<button class="btn" id="cfReload">刷新页面</button>' +
+      '<button class="btn danger" id="cfForce">强制覆盖</button></div>',
+    function(m){
+      m.querySelectorAll('[data-close]').forEach(function(b){ b.onclick = dismiss; });
+      m.querySelector('#cfKeep').onclick = dismiss;
+      m.querySelector('#cfReload').onclick = function(){ dismiss(); location.reload(); };
+      m.querySelector('#cfForce').onclick = function(){
+        openModal(
+          '<div class="modal-head"><div><h2>确认强制覆盖？</h2><div class="sub">磁盘上比页面多的内容会丢失</div></div>' +
+            '<button class="btn icon ghost" data-close aria-label="关闭">' + ICON.x + '</button></div>' +
+          '<div class="modal-body"><p style="margin:0;line-height:1.9">会用页面这 ' + pageCount + ' 条覆盖磁盘的 ' + diskCount + ' 条。磁盘上多出来的改动不会自动合并，覆盖后只能去 data\\history 的历史快照里找回。</p></div>' +
+          '<div class="modal-foot"><button class="btn ghost" id="cfBack">算了，我刷新页面</button>' +
+            '<button class="btn danger" id="cfYes">确认覆盖</button></div>',
+          function(mm){
+            mm.querySelectorAll('[data-close]').forEach(function(b){ b.onclick = dismiss; });
+            mm.querySelector('#cfBack').onclick = function(){ dismiss(); location.reload(); };
+            mm.querySelector('#cfYes').onclick = function(){
+              dismiss();
+              state.diskBase = null;
+              postPack(packData(), true);
+            };
+          }
+        );
+      };
+    }
+  );
 }
 
 /* 右上角小圆点：绿=已写盘，红=写盘失败只在浏览器里 */
@@ -8939,6 +9008,7 @@ function loadDiskData(cb){
     renderAll();
     loadDiskData(function(pack){
       if (!pack){ setSyncState(false); return; }
+      state.diskBase = (typeof pack.updatedAt === 'string') ? pack.updatedAt : '';
       if (pack.empty || !pack.prompts || !pack.prompts.length){
         // 磁盘上还没有数据（第一次用）：把当前内容写进去
         save();
